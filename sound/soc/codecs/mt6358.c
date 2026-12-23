@@ -6,6 +6,7 @@
 // Author: KaiChieh Chuang <kaichieh.chuang@mediatek.com>
 
 #include <linux/platform_device.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/delay.h>
@@ -23,6 +24,7 @@
 #include "mt6358.h"
 #if IS_ENABLED(CONFIG_SND_SOC_MT6366_ACCDET) || IS_ENABLED(CONFIG_SND_SOC_MT6358_ACCDET)
 #include "mt6358-accdet.h"
+#include <linux/of.h>
 #endif
 
 #if IS_ENABLED(CONFIG_SND_SOC_AW87XXX)

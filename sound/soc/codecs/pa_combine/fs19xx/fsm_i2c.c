@@ -2,6 +2,7 @@
  * Copyright (C) Fourier Semiconductor Inc. 2016-2020. All rights reserved.
  */
 #include "fsm_public.h"
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/gpio.h>
@@ -448,7 +449,7 @@ static int fsm_parse_dts(struct i2c_client *i2c, fsm_dev_t *fsm_dev)
 	fsm_dev->irq_gpio = of_get_named_gpio(np, "irq-gpio", 0);
 	if (gpio_is_valid(fsm_dev->irq_gpio)) {
 		ret = devm_gpio_request_one(&i2c->dev, fsm_dev->irq_gpio,
-			GPIOF_DIR_IN, "FS19XX_IRQ");
+			GPIOF_IN, "FS19XX_IRQ");
 		if (ret)
 			return ret;
 	}

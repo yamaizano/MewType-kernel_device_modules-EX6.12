@@ -10,6 +10,7 @@
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #include <linux/init.h>
 #include <linux/i2c.h>
 #include <linux/delay.h>
@@ -37,6 +38,7 @@
 #include "ak7709_dsp_code.h"
 #ifdef AK7709_IO_CONTROL
 #include "ak7709ctl.h"
+#include <linux/of.h>
 #endif
 
 //#define AK7709_DEBUG                                    //used at debug mode

@@ -5,6 +5,7 @@
 // Copyright (c) 2018 MediaTek Inc.
 // Author: KaiChieh Chuang <kaichieh.chuang@mediatek.com>
 #include <linux/platform_device.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/delay.h>
@@ -26,6 +27,7 @@
 #endif
 #if IS_ENABLED(CONFIG_SND_SOC_MT6359P_ACCDET)
 #include "mt6359p-accdet.h"
+#include <linux/of.h>
 #endif
 
 #define MAX_DEBUG_WRITE_INPUT 256

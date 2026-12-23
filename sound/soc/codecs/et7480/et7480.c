@@ -34,6 +34,7 @@
 #include "../../drivers/power/supply/charger_class.h"
 #include "et7480.h"
 #include <asm/setup.h>
+#include <linux/of.h>
 
 #define USE_POWER_SUPPLY_NOTIFIER    0
 #define USE_TCPC_NOTIFIER            1
@@ -1376,7 +1377,7 @@ const char *et7480_get_cmd(void)
 		if (!bootargs)
 			pr_err("%s: failed to get bootargs\n", __func__);
 		else {
-			strlcpy(__et7480_cmdline, bootargs, COMMAND_LINE_SIZE);
+			strscpy(__et7480_cmdline, bootargs, COMMAND_LINE_SIZE);
 			pr_info("%s: bootargs: %s\n", __func__, bootargs);
 		}
 	} else

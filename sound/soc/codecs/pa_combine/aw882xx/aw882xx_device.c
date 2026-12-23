@@ -37,6 +37,7 @@
 /*#include "aw_afe.h"*/
 #include "aw882xx_bin_parse.h"
 #include "aw882xx_spin.h"
+#include <linux/of.h>
 
 #define AW_DEV_SYSST_CHECK_MAX   (10)
 

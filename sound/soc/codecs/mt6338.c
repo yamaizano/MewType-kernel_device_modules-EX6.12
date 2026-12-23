@@ -6,6 +6,7 @@
 // Author: Ting-Fang Hou <Ting-Fang.Hou@mediatek.com>
 
 #include <linux/i2c.h>
+#include <linux/of.h>
 #include <linux/init.h>
 #include <linux/platform_device.h>
 #include <linux/module.h>
@@ -30,6 +31,7 @@
 
 #if IS_ENABLED(CONFIG_MT6685_AUDCLK)
 #include <linux/mfd/mt6685-audclk.h>
+#include <linux/of.h>
 #endif
 
 #define MTKAIFV4_SUPPORT

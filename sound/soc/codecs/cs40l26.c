@@ -10,6 +10,7 @@
 #define PREVENT_WAKEUP_BY_DAI_OPS
 
 #include <linux/mfd/cs40l26.h>
+#include <linux/platform_device.h>
 
 static int cs40l26_set_dai_fmt(struct snd_soc_dai *codec_dai, unsigned int fmt);
 static int cs40l26_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
@@ -1674,7 +1675,7 @@ static int cs40l26_codec_driver_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int cs40l26_codec_driver_remove(struct platform_device *pdev)
+static void cs40l26_codec_driver_remove(struct platform_device *pdev)
 {
 	struct cs40l26_codec *codec = dev_get_drvdata(&pdev->dev);
 
@@ -1684,7 +1685,7 @@ static int cs40l26_codec_driver_remove(struct platform_device *pdev)
 
 	snd_soc_unregister_component(codec->dev);
 
-	return 0;
+	return;
 }
 
 static struct platform_driver cs40l26_codec_driver = {

@@ -6,6 +6,8 @@
 
 #ifndef __RT5509_H
 #define __RT5509_H
+
+struct platform_device;
 #include <linux/atomic.h>
 #include <linux/extdev_io_class.h>
 #include <linux/semaphore.h>

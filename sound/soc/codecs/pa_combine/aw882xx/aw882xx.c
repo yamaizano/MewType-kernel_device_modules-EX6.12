@@ -41,6 +41,7 @@
 
 #include "../fs19xx/fsm_public.h"
 #include "../fs19xx/fsm-dev.h"
+#include <linux/of.h>
 
 #define AW882XX_DRIVER_VERSION "v2.0.2.1"
 #define AW882XX_I2C_NAME "aw882xx_smartpa"
@@ -2328,7 +2329,7 @@ static int aw882xx_gpio_request(struct aw882xx *aw882xx)
 
 	if (gpio_is_valid(aw882xx->irq_gpio)) {
 		ret = devm_gpio_request_one(aw882xx->dev, aw882xx->irq_gpio,
-			GPIOF_DIR_IN, "aw882xx_int");
+			GPIOF_IN, "aw882xx_int");
 		if (ret) {
 			aw_dev_err(aw882xx->dev, "int request failed");
 			return ret;

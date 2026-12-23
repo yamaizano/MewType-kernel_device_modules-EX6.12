@@ -6,6 +6,7 @@
 
 //#define DEBUG
 #include "frsm-dev.h"
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/delay.h>
 #ifdef CONFIG_OF

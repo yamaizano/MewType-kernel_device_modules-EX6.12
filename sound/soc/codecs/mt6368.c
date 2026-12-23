@@ -5,6 +5,7 @@
 // Copyright (c) 2018 MediaTek Inc.
 // Author: Tina Tsai <tina.tsai@mediatek.com>
 #include <linux/platform_device.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/delay.h>
@@ -25,6 +26,7 @@
 #endif
 #if IS_ENABLED(CONFIG_MT6685_AUDCLK)
 #include <linux/mfd/mt6685-audclk.h>
+#include <linux/of.h>
 #endif
 
 #define MAX_DEBUG_WRITE_INPUT 256

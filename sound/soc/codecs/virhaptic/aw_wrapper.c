@@ -41,8 +41,8 @@
 #include <linux/workqueue.h>
 #include "./include/aw_wrapper.h"
 
-#include "../../../../../kernel_device_modules-6.6/drivers/input/misc/aw8693x_haptic/haptic_hv.h"
-#include "../../../../../kernel_device_modules-6.6/drivers/input/misc/aw8693x_haptic/ringbuffer.h"
+#include "../../../../../kernel_device_modules-6.12/drivers/input/misc/aw8693x_haptic/haptic_hv.h"
+#include "../../../../../kernel_device_modules-6.12/drivers/input/misc/aw8693x_haptic/ringbuffer.h"
 
 static atomic_t is_work_loop;
 static struct snd_pcm_substream *g_substream;

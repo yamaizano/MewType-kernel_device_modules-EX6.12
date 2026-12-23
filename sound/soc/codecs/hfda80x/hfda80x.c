@@ -7,6 +7,7 @@
  */
 
 #include <linux/init.h>
+#include <linux/mod_devicetable.h>
 #include <linux/device.h>
 #include <linux/gpio.h>
 #include <linux/i2c.h>

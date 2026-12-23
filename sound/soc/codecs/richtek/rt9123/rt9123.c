@@ -13,6 +13,7 @@
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+#include <linux/of.h>
 
 #define RT9123_REG_DEVID		0x0
 #define RT9123_REG_SYSCTL		0x1

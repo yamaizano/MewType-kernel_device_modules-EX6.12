@@ -14,6 +14,7 @@
 
 #include "mt6660.h"
 #include <mtk-sp-spk-amp.h>
+#include <linux/of.h>
 
 struct reg_size_table {
 	u32 addr;
