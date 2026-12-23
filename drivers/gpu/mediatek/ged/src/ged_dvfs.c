@@ -4,6 +4,7 @@
  */
 
 #include <linux/slab.h>
+#include <linux/of.h>
 #include <linux/sched.h>
 #include <linux/module.h>
 
@@ -41,6 +42,7 @@
 #if !IS_ENABLED(CONFIG_MTK_LEGACY_THERMAL) && !IS_ENABLED(CONFIG_MTK_PLAT_POWER_6781) && \
 	!IS_ENABLED(CONFIG_MTK_GPU_MT6771_SUPPORT)
 #include "thermal_interface.h"
+#include <linux/of.h>
 #endif
 #define MTK_DEFER_DVFS_WORK_MS          10000
 #define MTK_DVFS_SWITCH_INTERVAL_MS     50

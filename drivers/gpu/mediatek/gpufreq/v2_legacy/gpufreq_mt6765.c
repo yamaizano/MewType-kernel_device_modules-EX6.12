@@ -12,6 +12,7 @@
  * ===============================================
  */
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/ioport.h>
 #include <linux/err.h>
@@ -67,6 +68,7 @@
 
 #if IS_ENABLED(CONFIG_MTK_PBM)
 #include "mtk_pbm.h"
+#include <linux/of.h>
 #endif
 
 /**
@@ -119,7 +121,7 @@ static int __gpufreq_init_clk(struct platform_device *pdev);
 static int __gpufreq_init_pmic(struct platform_device *pdev);
 static int __gpufreq_init_platform_info(struct platform_device *pdev);
 static int __gpufreq_pdrv_probe(struct platform_device *pdev);
-static int __gpufreq_pdrv_remove(struct platform_device *pdev);
+static void __gpufreq_pdrv_remove(struct platform_device *pdev);
 
 /*low power*/
 static void __gpufreq_kick_pbm(int enable);
@@ -2306,7 +2308,7 @@ done:
 	return ret;
 }
 /* API: gpufreq driver remove */
-static int __gpufreq_pdrv_remove(struct platform_device *pdev)
+static void __gpufreq_pdrv_remove(struct platform_device *pdev)
 {
 	dev_pm_domain_detach(g_mtcmos->pd_mfg, true);
 	dev_pm_domain_detach(g_mtcmos->pd_mfg_async, true);
@@ -2317,7 +2319,7 @@ static int __gpufreq_pdrv_remove(struct platform_device *pdev)
 	kfree(g_pmic);
 	kfree(g_mtcmos);
 	kfree(g_power_table);
-	return GPUFREQ_SUCCESS;
+	return;
 }
 /* API: register gpufreq platform driver */
 static int __init __gpufreq_init(void)

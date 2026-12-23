@@ -240,10 +240,10 @@ static int g_gpufreq_mfg5_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int g_gpufreq_mfg_remove(struct platform_device *pdev)
+static void g_gpufreq_mfg_remove(struct platform_device *pdev)
 {
 	pm_runtime_disable(&pdev->dev);
-	return 0;
+	return;
 }
 
 static struct platform_driver g_mfg2_pdrv = {

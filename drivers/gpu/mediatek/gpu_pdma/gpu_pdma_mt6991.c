@@ -24,6 +24,7 @@
 #include <mtk_gpufreq.h>
 #include <ghpm_wrapper.h>
 #include <ged_gpu_slc.h>
+#include <linux/of.h>
 
 /* define */
 #define PDMA_DEVNAME "gpu_pdma_driver"
@@ -658,14 +659,14 @@ static int gpu_pdma_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int gpu_pdma_remove(struct platform_device *dev)
+static void gpu_pdma_remove(struct platform_device *dev)
 {
 	int ret;
 
 	ret = 0;
 	__delete_file();
 
-	return ret;
+	return;
 }
 
 static struct platform_driver gpu_pdma_driver = {

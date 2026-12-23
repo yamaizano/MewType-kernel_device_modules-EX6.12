@@ -33,6 +33,7 @@
 #include "gpueb_debug.h"
 #include "gpueb_common.h"
 #include "gpueb_timesync.h"
+#include <linux/platform_device.h>
 
 
 static bool __is_gpueb_exist(void);

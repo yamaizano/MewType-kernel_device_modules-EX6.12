@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/slab.h>
 #include <linux/fb.h>
 #include <linux/kernel.h>
@@ -19,6 +20,7 @@
 #include <gpufreq_v2.h>
 #else
 #include <ged_gpufreq_v1.h>
+#include <linux/of.h>
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
 
 static unsigned int g_dcs_enable;

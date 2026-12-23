@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 #include <linux/semaphore.h>
+#include <linux/of.h>
 #include <linux/time.h>
 #include <linux/jiffies.h>
 #include <linux/workqueue.h>
@@ -51,6 +52,7 @@
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_DRM_MEDIATEK)
 #include "mtk_drm_arr.h"
+#include <linux/of.h>
 #endif
 
 #ifdef MTK_GED_KPI

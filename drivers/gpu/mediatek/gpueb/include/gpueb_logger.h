@@ -6,6 +6,8 @@
 #ifndef __GPUEB_LOGGER_H__
 #define __GPUEB_LOGGER_H__
 
+
+struct platform_device;
 #include <linux/poll.h>
 
 #define ROUNDUP(a, b)       (((a) + ((b)-1)) & ~((b)-1))

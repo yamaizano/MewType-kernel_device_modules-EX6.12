@@ -14,6 +14,7 @@
  * ===============================================
  */
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/of_address.h>
 #include <linux/of_device.h>
@@ -41,6 +42,7 @@
 #endif
 #if IS_ENABLED(CONFIG_DEVAPC_ARCH_MULTI)
 #include <linux/soc/mediatek/devapc_public.h>
+#include <linux/of.h>
 #endif
 
 /**

@@ -3,6 +3,7 @@
  * Copyright (C) 2023 MediaTek Inc.
  */
 #include <linux/mm.h>
+#include <linux/mod_devicetable.h>
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/errno.h>
@@ -24,10 +25,10 @@ static int gpu_iommu_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int gpu_iommu_remove(struct platform_device *pdev)
+static void gpu_iommu_remove(struct platform_device *pdev)
 {
 	pr_info("[gpu_iommu] %s\n", __func__);
-	return 0;
+	return;
 }
 
 static const struct of_device_id match_table[] = {

@@ -4,6 +4,7 @@
  */
 
 #include <linux/version.h>
+#include <linux/vmalloc.h>
 #include <linux/io.h>
 #include <linux/mm.h>
 #include <linux/pagemap.h>

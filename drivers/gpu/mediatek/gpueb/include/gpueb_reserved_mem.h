@@ -6,6 +6,8 @@
 #ifndef __GPUEB_RESERVED_MEM_H__
 #define __GPUEB_RESERVED_MEM_H__
 
+
+struct platform_device;
 #define DRAM_BUF_LEN    (1 * 1024 * 1024)
 #define GPUEB_MEM_RESERVED_KEY "mediatek,reserve-memory-gpueb_share"
 #define MEMORY_TBL_ELEM_NUM (2) // Two column

@@ -28,6 +28,7 @@
 #include "gpueb_ipi.h"
 #include "ghpm_wrapper.h"
 #include "ghpm_debug.h"
+#include <linux/platform_device.h>
 
 static struct ghpm_platform_fp *ghpm_fp;
 unsigned int g_ghpm_support;

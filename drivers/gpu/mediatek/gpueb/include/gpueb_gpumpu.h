@@ -6,6 +6,8 @@
 #ifndef __GPUEB_GPUMPU_H__
 #define __GPUEB_GPUMPU_H__
 
+
+struct platform_device;
 /**************************************************
  * IMPORTANT:
  * This file must be aligned with GPUEB gpumpu_ipi.h

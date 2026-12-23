@@ -6,6 +6,8 @@
 #ifndef __GHPM_WRAPPER_H__
 #define __GHPM_WRAPPER_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 #define GHPM_TEST                          (0)       /* use proc node to test ghpm on/off */

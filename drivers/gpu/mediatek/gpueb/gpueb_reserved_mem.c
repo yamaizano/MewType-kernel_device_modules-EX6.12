@@ -9,6 +9,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/vmalloc.h>
 #include <linux/delay.h>
 #include <linux/slab.h>
 #include <linux/proc_fs.h>

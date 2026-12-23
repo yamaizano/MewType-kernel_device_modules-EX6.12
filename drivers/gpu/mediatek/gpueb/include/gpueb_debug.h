@@ -6,6 +6,8 @@
 #ifndef __GPUEB_DEBUG_H__
 #define __GPUEB_DEBUG_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 /**************************************************

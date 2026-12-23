@@ -14,6 +14,7 @@
  * ===============================================
  */
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/ioport.h>
 #include <linux/err.h>
@@ -51,6 +52,7 @@
 #if IS_ENABLED(CONFIG_COMMON_CLK_MT6893)
 #include <clk-fmeter.h>
 #include <clk-mt6893-fmeter.h>
+#include <linux/of.h>
 #endif
 
 /**

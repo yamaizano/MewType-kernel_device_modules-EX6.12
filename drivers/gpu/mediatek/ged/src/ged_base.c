@@ -7,6 +7,7 @@
 #include "ged_global.h"
 #include <asm/page.h>
 #include <linux/version.h>
+#include <linux/pid.h>
 #include <linux/vmalloc.h>
 #include <linux/slab.h>
 #include <linux/sched/clock.h>

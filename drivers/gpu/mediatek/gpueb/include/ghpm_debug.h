@@ -6,6 +6,8 @@
 #ifndef __GHPM_DEBUG_H__
 #define __GHPM_DEBUG_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 #if defined(CONFIG_PROC_FS)

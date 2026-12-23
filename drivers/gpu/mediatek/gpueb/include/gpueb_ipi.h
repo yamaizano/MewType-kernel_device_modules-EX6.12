@@ -6,6 +6,8 @@
 #ifndef __GPUEB_IPI_H__
 #define __GPUEB_IPI_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 // Common implementation
