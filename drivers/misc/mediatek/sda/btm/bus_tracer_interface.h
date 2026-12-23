@@ -6,6 +6,8 @@
 #ifndef __BUS_TRACER_H__
 #define __BUS_TRACER_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/pm.h>
 #include <linux/compiler.h>

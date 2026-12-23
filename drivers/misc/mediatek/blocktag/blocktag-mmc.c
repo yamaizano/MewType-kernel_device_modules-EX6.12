@@ -23,6 +23,7 @@
 #include "queue.h"
 #include "blocktag-internal.h"
 #include "blocktag-mmc.h"
+#include <linux/of.h>
 
 /* ring trace for debugfs, eMMC & SD */
 struct mtk_blocktag *mmc_mtk_btag;

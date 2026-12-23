@@ -26,6 +26,8 @@
 #include <mt-plat/aee.h>
 #include "sda.h"
 #include "dbg_error_flag.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 struct DBG_ERROR_FLAG_DESC dbg_error_flag_desc[DBG_ERROR_FLAG_TOTAL] = {
 	[VLP_TRACE_HALT_IRQ] = {
@@ -700,7 +702,7 @@ static int dbg_error_flag_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int dbg_error_flag_remove(struct platform_device *pdev)
+static void dbg_error_flag_remove(struct platform_device *pdev)
 {
 	int i;
 
@@ -709,7 +711,7 @@ static int dbg_error_flag_remove(struct platform_device *pdev)
 	for (i = 0; i < dbg_error_flag.nr_error_flag; i++)
 		flush_work(&dbg_error_flag.err_flag_str[i].wk);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id dbg_error_flag_of_ids[] = {

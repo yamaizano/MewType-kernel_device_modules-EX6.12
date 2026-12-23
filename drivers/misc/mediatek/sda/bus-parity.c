@@ -26,6 +26,7 @@
 #include <mt-plat/aee.h>
 #include "sda.h"
 #include "dbg_error_flag.h"
+#include <linux/of.h>
 
 #define MCU_BP_IRQ_TRIGGER_THRESHOLD	(2)
 #define INFRA_BP_IRQ_TRIGGER_THRESHOLD	(2)
@@ -635,14 +636,14 @@ static int bus_parity_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int bus_parity_remove(struct platform_device *pdev)
+static void bus_parity_remove(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev, "driver removed\n");
 
 	flush_work(&mcu_bp.wk);
 	flush_work(&infra_bp.wk);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id bus_parity_of_ids[] = {

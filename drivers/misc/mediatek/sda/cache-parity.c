@@ -24,6 +24,7 @@
 #include <mt-plat/aee.h>
 #include <aed.h>
 #include "cputype.h"
+#include <linux/of.h>
 
 #define ECC_UE_BIT			(0x1 << 29)
 #define ECC_CE_BIT			(0x3 << 24)
@@ -952,13 +953,13 @@ static int cache_parity_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int cache_parity_remove(struct platform_device *pdev)
+static void cache_parity_remove(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev, "driver removed\n");
 
 	flush_work(&cache_parity.work);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id cache_parity_of_ids[] = {

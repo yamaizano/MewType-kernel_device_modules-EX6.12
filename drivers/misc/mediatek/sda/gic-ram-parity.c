@@ -22,6 +22,8 @@
 #include <linux/workqueue.h>
 #include <mt-plat/aee.h>
 #include <linux/regmap.h>
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 /* GICT related reg offset for error record 1 */
 #define GICT_ERR1STATUS	(0x50)
@@ -364,13 +366,13 @@ static int gic_ram_parity_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int gic_ram_parity_remove(struct platform_device *pdev)
+static void gic_ram_parity_remove(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev, "driver removed\n");
 
 	flush_work(&gic_ram_parity.work);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id gic_ram_parity_of_ids[] = {

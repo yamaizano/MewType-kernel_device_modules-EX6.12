@@ -12,6 +12,8 @@
 
 #include "../bus_tracer_interface.h"
 #include "bus_tracer_v1.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static int start(struct bus_tracer_plt *plt)
 {
