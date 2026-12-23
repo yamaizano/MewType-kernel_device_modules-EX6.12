@@ -21,6 +21,7 @@
 
 /* ext policies */
 #include "ext/mkp_pcpu.h"
+#include <linux/of.h>
 
 static int __init mkp_init(void)
 {

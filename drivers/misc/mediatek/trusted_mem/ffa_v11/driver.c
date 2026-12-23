@@ -44,6 +44,7 @@
 #include "arm_ffa.h"
 
 #include "common.h"
+#include <linux/of.h>
 
 #define FFA_DRIVER_VERSION	FFA_VERSION_1_1
 #define FFA_MIN_VERSION		FFA_VERSION_1_0

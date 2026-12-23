@@ -670,7 +670,7 @@ int sec_ssmr_init(struct platform_device *pdev)
 	int i;
 
 	sec_ssmr_dev = &pdev->dev;
-	pdev->dev.coherent_dma_mask = 0xFFFFFFFFFFFFFFFF; //DMA_BIT_MASK(64);
+	pdev->dev.coherent_dma_mask = 0xFFFFFFFFFFFFFFFF; //~0ULL;
 
 	/* setup secure feature size */
 	setup_feature_size();
@@ -702,7 +702,7 @@ int sec_ssmr_init(struct platform_device *pdev)
 int apmd_ssmr_init(struct platform_device *pdev)
 {
 	apmd_ssmr_dev = &pdev->dev;
-	pdev->dev.coherent_dma_mask = 0xFFFFFFFFFFFFFFFF; //DMA_BIT_MASK(64);
+	pdev->dev.coherent_dma_mask = 0xFFFFFFFFFFFFFFFF; //~0ULL;
 
 	memory_ssmr_init_feature(_ssmr_feats[SSMR_FEAT_AP_MD_SHM].feat_name,
 						_ssmr_feats[SSMR_FEAT_AP_MD_SHM].req_size,
@@ -722,7 +722,7 @@ int apscp_ssmr_init(struct platform_device *pdev)
 	struct reserved_mem *rmem;
 
 	apscp_ssmr_dev = &pdev->dev;
-	pdev->dev.coherent_dma_mask = 0xFFFFFFFFFFFFFFFF; //DMA_BIT_MASK(64);
+	pdev->dev.coherent_dma_mask = 0xFFFFFFFFFFFFFFFF; //~0ULL;
 
 	memory_ssmr_init_feature(_ssmr_feats[SSMR_FEAT_AP_SCP_SHM].feat_name,
 						_ssmr_feats[SSMR_FEAT_AP_SCP_SHM].req_size,

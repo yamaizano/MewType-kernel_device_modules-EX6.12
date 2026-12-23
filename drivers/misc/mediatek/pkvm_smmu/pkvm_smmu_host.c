@@ -778,7 +778,7 @@ static int mtk_kvm_arm_smmu_v3_init(void)
 	if (ret)
 		pr_info("topup_hyp_memcache failed ret=%d\n", ret);
 
-	ret = kvm_iommu_init_hyp(ksym_ref_addr_nvhe(smmu_ops), &atomic_mc, 0);
+	ret = kvm_iommu_init_hyp(ksym_ref_addr_nvhe(smmu_ops), &atomic_mc);
 	if (ret)
 		pr_info("kvm_iommu_init_hyp ret=%d\n", ret);
 
@@ -790,14 +790,15 @@ static int mtk_kvm_arm_smmu_v3_init(void)
 	return ret;
 }
 
-pkvm_handle_t mtk_kvm_arm_smmu_v3_id(struct device *dev)
+pkvm_handle_t mtk_kvm_arm_smmu_v3_id(struct device_node *np)
 {
+	(void)np;
 	return 0;
 }
 
 struct kvm_iommu_driver kvm_smmu_v3_ops = {
 	.init_driver = mtk_kvm_arm_smmu_v3_init,
-	.get_iommu_id = mtk_kvm_arm_smmu_v3_id,
+	.get_iommu_id_by_of = mtk_kvm_arm_smmu_v3_id,
 };
 
 static int __init smmu_nvhe_init(void)

@@ -28,6 +28,7 @@
 
 #include <public/trusted_mem_api.h>
 #include <private/ssheap_priv.h>
+#include <linux/of.h>
 
 #define independent_ssheap 0
 
@@ -68,7 +69,7 @@ int ssheap_init(struct platform_device *pdev)
 
 	ssheap_set_dev(&pdev->dev);
 
-	pdev->dev.coherent_dma_mask = DMA_BIT_MASK(64);
+	pdev->dev.coherent_dma_mask = ~0ULL;
 
 #if IS_ENABLED(CONFIG_TEST_MTK_TRUSTED_MEMORY)
 	create_ssheap_ut_device();
@@ -79,10 +80,10 @@ int ssheap_init(struct platform_device *pdev)
 	return 0;
 }
 
-int ssheap_exit(struct platform_device *pdev)
+void ssheap_exit(struct platform_device *pdev)
 {
 	pr_info("%s:%d\n", __func__, __LINE__);
-	return 0;
+	return;
 }
 
 #if independent_ssheap

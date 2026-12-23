@@ -4,6 +4,7 @@
  */
 
 #include "helper.h"
+#include <linux/vmalloc.h>
 
 DEBUG_SET_LEVEL(DEBUG_LEVEL_ERR);
 

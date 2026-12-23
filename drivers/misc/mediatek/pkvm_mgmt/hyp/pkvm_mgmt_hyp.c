@@ -50,17 +50,6 @@ int lookup_hvc(u64 smc_id)
 	return -1;
 }
 
-static bool is_ffa_call(u64 func_id)
-{
-	/* remove maximum bit from the function num field */
-	func_id &= ~0x8000UL;
-
-	return ARM_SMCCC_IS_FAST_CALL(func_id) &&
-	       ARM_SMCCC_OWNER_NUM(func_id) == ARM_SMCCC_OWNER_STANDARD &&
-	       ARM_SMCCC_FUNC_NUM(func_id) >= FFA_MIN_FUNC_NUM &&
-	       ARM_SMCCC_FUNC_NUM(func_id) <= FFA_MAX_FUNC_NUM;
-}
-
 bool mtk_smc_handler(struct user_pt_regs *ctxt)
 {
 	u64 smc_id = ctxt->regs[0] & ~ARM_SMCCC_CALL_HINTS;

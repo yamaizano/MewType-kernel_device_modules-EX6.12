@@ -71,6 +71,7 @@ static DEFINE_TIMER(mkp_trace_event_timer, mkp_trace_event_func);
 #endif
 
 #include <debug_kinfo.h>
+#include <linux/platform_device.h>
 #define DEBUG_COMPATIBLE "mediatek,aee_debug_kinfo"
 
 const char *mkp_trace_print_array(void)

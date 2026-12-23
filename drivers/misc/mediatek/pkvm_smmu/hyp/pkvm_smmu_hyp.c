@@ -1729,7 +1729,7 @@ static int mtk_iommu_host_dabt_handler(struct user_pt_regs *regs, u64 esr,
 	return 0;
 }
 
-static int mtk_smmu_init(unsigned long init_arg)
+static int mtk_smmu_init(void)
 {
 	return 0;
 }
@@ -1739,7 +1739,7 @@ static struct kvm_hyp_iommu *mtk_smmu_id_to_iommu(pkvm_handle_t smmu_id)
 	return 0;
 }
 
-int mtk_smmu_alloc_domain(struct kvm_hyp_iommu_domain *domain, u32 type)
+int mtk_smmu_alloc_domain(struct kvm_hyp_iommu_domain *domain, int type)
 {
 	return 0;
 }
@@ -1749,7 +1749,7 @@ void mtk_smmu_free_domain(struct kvm_hyp_iommu_domain *domain)
 }
 
 static int mtk_smmu_attach_dev(struct kvm_hyp_iommu *iommu, struct kvm_hyp_iommu_domain *domain,
-			   u32 sid, u32 pasid, u32 pasid_bits)
+			   u32 sid, u32 pasid, u32 pasid_bits, unsigned long flags)
 {
 	return 0;
 }
@@ -1760,9 +1760,9 @@ static int mtk_smmu_detach_dev(struct kvm_hyp_iommu *iommu, struct kvm_hyp_iommu
 	return 0;
 }
 
-bool mtk_smmu_dabt_handler(struct kvm_cpu_context *host_ctxt, u64 esr, u64 addr)
+bool mtk_smmu_dabt_handler(struct user_pt_regs *regs, u64 esr, u64 addr)
 {
-	mtk_iommu_host_dabt_handler(&host_ctxt->regs, esr, addr);
+	mtk_iommu_host_dabt_handler(regs, esr, addr);
 	return true;
 }
 

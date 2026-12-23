@@ -502,10 +502,10 @@ int masp_probe(struct platform_device *dev)
 }
 
 
-int masp_remove(struct platform_device *dev)
+void masp_remove(struct platform_device *dev)
 {
 	sec_exit();
-	return 0;
+	return;
 }
 
 static struct platform_driver masp_driver = {

@@ -704,7 +704,7 @@ int ssmr_probe(struct platform_device *pdev)
 	pr_info("memory_ssmr driver probe done\n");
 
 	ssmr_dev = &pdev->dev;
-	pdev->dev.coherent_dma_mask = DMA_BIT_MASK(64);
+	pdev->dev.coherent_dma_mask = ~0ULL;
 
 	/* setup secure feature size */
 	setup_feature_size();

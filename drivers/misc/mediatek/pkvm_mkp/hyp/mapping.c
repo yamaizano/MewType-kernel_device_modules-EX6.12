@@ -13,14 +13,16 @@ static void __mkp_lookup_mapping_entry(u64 ipa, u64 *entry_level, u64 *permissio
 {
 	// int ret;
 	u64 descriptor = 0;
+	s8 level = 0;
 
 	/* Clear entry_size and permission */
 	*entry_level = 0;
 	*permission = 0x0;
 
 	/* Query corresponding descriptor */
-	// ret = module_ops->host_stage2_get_leaf(ipa, &descriptor, (u32 *)entry_level);
-	module_ops->host_stage2_get_leaf(ipa, &descriptor, (u32 *)entry_level);
+	// ret = module_ops->host_stage2_get_leaf(ipa, &descriptor, &level);
+	module_ops->host_stage2_get_leaf(ipa, &descriptor, &level);
+	*entry_level = level;
 
 	//if (ret)
 	//	trace_hyp_printk("[MKP] __mkp_lookup_mapping_entry: failed to get pte");
