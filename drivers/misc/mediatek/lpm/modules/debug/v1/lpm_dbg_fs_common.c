@@ -23,6 +23,7 @@
 #include <lpm_call_type.h>
 /* FIXME */
 #include <gs/v1/lpm_power_gs.h>
+#include <linux/of.h>
 
 
 #undef lpm_dbg_log

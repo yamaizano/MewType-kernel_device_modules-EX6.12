@@ -21,6 +21,7 @@
 #include <mtk_lpm_sysfs.h>
 #include <mtk_lp_sysfs.h>
 #include <lpm_timer.h>
+#include <linux/of.h>
 
 #define HWREQ_RES_NAME		(8)
 #define LPM_HWREQ_NAME	"hwreq"

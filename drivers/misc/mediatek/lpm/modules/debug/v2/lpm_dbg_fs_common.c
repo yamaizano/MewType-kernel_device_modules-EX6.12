@@ -21,6 +21,7 @@
 #include <linux/suspend.h>
 #include <lpm_call.h>
 #include <lpm_call_type.h>
+#include <linux/of.h>
 
 #undef lpm_dbg_log
 #define lpm_dbg_log(fmt, args...) \

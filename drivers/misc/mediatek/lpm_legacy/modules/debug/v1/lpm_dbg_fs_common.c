@@ -4,6 +4,7 @@
  */
 
 #include <linux/console.h>
+#include <linux/of.h>
 #include <linux/fs.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
@@ -26,6 +27,7 @@
 #include <mtk_power_gs_api.h>
 #else
 #include <gs/v1/lpm_power_gs.h>
+#include <linux/of.h>
 #endif
 
 #undef lpm_dbg_log

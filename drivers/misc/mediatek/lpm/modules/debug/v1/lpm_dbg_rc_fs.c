@@ -20,6 +20,7 @@
 #include <mtk_lpm_sysfs.h>
 #include <mtk_lp_sysfs.h>
 #include <lpm_timer.h>
+#include <linux/of.h>
 
 #define SPM_RC_UPDATE_COND_ID_MASK	0xffff
 #define SPM_RC_UPDATE_COND_RC_ID_MASK	0xffff

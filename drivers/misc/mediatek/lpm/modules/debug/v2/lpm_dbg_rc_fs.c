@@ -20,6 +20,7 @@
 #include <mtk_lpm_sysfs.h>
 #include <mtk_lp_sysfs.h>
 #include <lpm_timer.h>
+#include <linux/of.h>
 
 /* these definitions must be the same as TF-A common code */
 #define SPM_COND_BLOCKED_CG_IDX		(0)

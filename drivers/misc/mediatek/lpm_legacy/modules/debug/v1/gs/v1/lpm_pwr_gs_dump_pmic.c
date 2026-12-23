@@ -11,6 +11,7 @@
 #include <lpm.h>
 #include <gs/lpm_pwr_gs.h>
 #include <gs/v1/lpm_power_gs.h>
+#include <linux/platform_device.h>
 #define PER_LINE_TO_PRINT 8
 #define DEBUG_BUF_SIZE 2048
 static char buf[DEBUG_BUF_SIZE] = { 0 };
