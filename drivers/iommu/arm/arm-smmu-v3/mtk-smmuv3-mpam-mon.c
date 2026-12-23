@@ -743,7 +743,7 @@ static int smmu_mpam_mon_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int smmu_mpam_mon_remove(struct platform_device *pdev)
+static void smmu_mpam_mon_remove(struct platform_device *pdev)
 {
 	struct smmu_mpam_mon_list *mpam_mon_list;
 	struct smmu_mpam_mon *mpam_mon;
@@ -758,7 +758,7 @@ static int smmu_mpam_mon_remove(struct platform_device *pdev)
 		cpuhp_state_remove_instance_nocalls(cpuhp_state_num, &mpam_mon->node);
 	}
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_OF

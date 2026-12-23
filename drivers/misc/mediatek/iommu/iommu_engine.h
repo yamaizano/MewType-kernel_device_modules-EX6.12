@@ -5,6 +5,8 @@
 #ifndef IOMMU_ENGINE_H
 #define IOMMU_ENGINE_H
 
+
+struct platform_device;
 #include <linux/iommu.h>
 #include <linux/platform_device.h>
 

@@ -63,8 +63,7 @@ static void __arm_lpae_clear_pte(arm_lpae_iopte *ptep, struct io_pgtable_cfg *cf
 static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 			       struct iommu_iotlb_gather *gather,
 			       unsigned long iova, size_t size,
-			       int lvl, arm_lpae_iopte *ptep,
-			       struct io_pgtable_walker *walker);
+			       int lvl, arm_lpae_iopte *ptep);
 
 static arm_lpae_iopte __arm_lpae_pte_to_cont(arm_lpae_iopte pte)
 {
@@ -142,8 +141,7 @@ static int arm_lpae_init_pte(struct arm_lpae_io_pgtable *data,
 	for (i = 0; i < num_entries; i++)
 		if (iopte_leaf(ptep[i], lvl, data->iop.fmt)) {
 			/* We require an unmap first */
-			WARN_ON(!selftest_running);
-			return -EEXIST;
+			return arm_lpae_map_exists();
 		} else if (iopte_type(ptep[i]) == ARM_LPAE_PTE_TYPE_TABLE) {
 			/*
 			 * We need to unmap and free the old table before
@@ -154,7 +152,7 @@ static int arm_lpae_init_pte(struct arm_lpae_io_pgtable *data,
 
 			tblp = ptep - ARM_LPAE_LVL_IDX(iova, lvl, data);
 			if (__arm_lpae_unmap(data, NULL, iova + i * sz, sz,
-					     lvl, tblp, NULL) != sz) {
+					     lvl, tblp) != sz) {
 				WARN_ON(1);
 				return -EINVAL;
 			}
@@ -230,13 +228,13 @@ int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
 	/* Grab a pointer to the next level */
 	pte = READ_ONCE(*ptep);
 	if (!pte) {
-		cptep = __arm_lpae_alloc_pages(tblsz, gfp, cfg);
+		cptep = __arm_lpae_alloc_pages(tblsz, gfp, cfg, data->iop.cookie);
 		if (!cptep)
 			return -ENOMEM;
 
 		pte = arm_lpae_install_table(cptep, ptep, 0, data);
 		if (pte)
-			__arm_lpae_free_pages(cptep, tblsz, cfg);
+			__arm_lpae_free_pages(cptep, tblsz, cfg, data->iop.cookie);
 	} else if (!cfg->coherent_walk && !(pte & ARM_LPAE_PTE_SW_SYNC)) {
 		__arm_lpae_sync_pte(ptep, 1, cfg);
 	}
@@ -245,8 +243,7 @@ int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
 		cptep = iopte_deref(pte, data);
 	} else if (pte) {
 		/* We require an unmap first */
-		WARN_ON(!selftest_running);
-		return -EEXIST;
+		return arm_lpae_map_exists();
 	}
 
 	/* Rinse, repeat */
@@ -391,15 +388,14 @@ void __arm_lpae_free_pgtable(struct arm_lpae_io_pgtable *data, int lvl,
 		__arm_lpae_free_pgtable(data, lvl + 1, iopte_deref(pte, data));
 	}
 
-	__arm_lpae_free_pages(start, table_size, &data->iop.cfg);
+	__arm_lpae_free_pages(start, table_size, &data->iop.cfg, data->iop.cookie);
 }
 
 static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 				       struct iommu_iotlb_gather *gather,
 				       unsigned long iova, size_t size,
 				       arm_lpae_iopte blk_pte, int lvl,
-				       arm_lpae_iopte *ptep,
-				       struct io_pgtable_walker *walker)
+				       arm_lpae_iopte *ptep)
 {
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
 	arm_lpae_iopte pte, *tablep;
@@ -412,7 +408,7 @@ static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 	if (WARN_ON(lvl == ARM_LPAE_MAX_LEVELS))
 		return 0;
 
-	tablep = __arm_lpae_alloc_pages(tablesz, GFP_ATOMIC, cfg);
+	tablep = __arm_lpae_alloc_pages(tablesz, GFP_ATOMIC, cfg, data->iop.cookie);
 	if (!tablep)
 		return 0; /* Bytes unmapped */
 
@@ -431,23 +427,14 @@ static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 
 	for (i = 0; i < ptes_per_table; i++, blk_paddr += split_sz) {
 		/* Unmap! */
-		if (i >= unmap_idx_start && i < (unmap_idx_start + num_entries)) {
-			if (walker && walker->cb) {
-				struct io_pgtable_ctxt ctx = {
-					.arg	= walker->arg,
-					.addr	= blk_paddr,
-					.size	= split_sz,
-				};
-				walker->cb(&ctx);
-			}
+		if (i >= unmap_idx_start && i < (unmap_idx_start + num_entries))
 			continue;
-		}
 		__arm_lpae_init_pte(data, blk_paddr, pte, lvl, 1, &tablep[i]);
 	}
 
 	pte = arm_lpae_install_table(tablep, ptep, blk_pte, data);
 	if (pte != blk_pte) {
-		__arm_lpae_free_pages(tablep, tablesz, cfg);
+		__arm_lpae_free_pages(tablep, tablesz, cfg, data->iop.cookie);
 		/*
 		 * We may race against someone unmapping another part of this
 		 * block, but anything else is invalid. We can't misinterpret
@@ -464,14 +451,13 @@ static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 		return num_entries * size;
 	}
 
-	return __arm_lpae_unmap(data, gather, iova, size, lvl, tablep, walker);
+	return __arm_lpae_unmap(data, gather, iova, size, lvl, tablep);
 }
 
 static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 			       struct iommu_iotlb_gather *gather,
 			       unsigned long iova, size_t size,
-			       int lvl, arm_lpae_iopte *ptep,
-			       struct io_pgtable_walker *walker)
+			       int lvl, arm_lpae_iopte *ptep)
 {
 	struct arm_lpae_io_pgtable_ext *data_ext = io_pgtable_to_data_ext(data);
 	size_t block_size = ARM_LPAE_BLOCK_SIZE(lvl, data);
@@ -520,14 +506,6 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 			} else {
 				if (!iommu_iotlb_gather_queued(gather))
 					io_pgtable_tlb_add_page(iop, gather, iova + i * size, size);
-				if (walker && walker->cb) {
-					struct io_pgtable_ctxt ctx = {
-						.arg	= walker->arg,
-						.addr	= iopte_to_paddr(pte, data),
-						.size	= size,
-					};
-					walker->cb(&ctx);
-				}
 			}
 			ptep++;
 			i++;
@@ -544,19 +522,18 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 		 * minus the part we want to unmap
 		 */
 		return arm_lpae_split_blk_unmap(data, gather, iova, size, pte,
-						lvl + 1, ptep, walker);
+						lvl + 1, ptep);
 	}
 
 	/* Keep on walkin' */
 	ptep = iopte_deref(pte, data);
-	return __arm_lpae_unmap(data, gather, iova, size, lvl + 1, ptep, walker);
+	return __arm_lpae_unmap(data, gather, iova, size, lvl + 1, ptep);
 }
 
 
 size_t __arm_lpae_unmap_pages(struct io_pgtable_ops *ops, unsigned long iova,
 			      size_t pgsize, size_t pgcount,
-			      struct iommu_iotlb_gather *gather,
-			      struct io_pgtable_walker *walker)
+			      struct iommu_iotlb_gather *gather)
 {
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
@@ -575,7 +552,7 @@ size_t __arm_lpae_unmap_pages(struct io_pgtable_ops *ops, unsigned long iova,
 
 	while (pgcount--) {
 		ret = __arm_lpae_unmap(data, gather, iova, pgsize,
-				       data->start_level, ptep, walker);
+				       data->start_level, ptep);
 		if (!ret)
 			break;
 
@@ -626,15 +603,7 @@ size_t arm_lpae_unmap_pages(struct io_pgtable_ops *ops, unsigned long iova,
 			    size_t pgsize, size_t pgcount,
 			    struct iommu_iotlb_gather *gather)
 {
-	return __arm_lpae_unmap_pages(ops, iova, pgsize, pgcount, gather, NULL);
-}
-
-size_t arm_lpae_unmap_pages_walk(struct io_pgtable_ops *ops, unsigned long iova,
-				 size_t pgsize, size_t pgcount,
-				 struct iommu_iotlb_gather *gather,
-				 struct io_pgtable_walker *walker)
-{
-	return __arm_lpae_unmap_pages(ops, iova, pgsize, pgcount, gather, walker);
+	return __arm_lpae_unmap_pages(ops, iova, pgsize, pgcount, gather);
 }
 
 static void arm_lpae_restrict_pgsizes(struct io_pgtable_cfg *cfg)
@@ -711,7 +680,6 @@ int arm_lpae_init_pgtable(struct io_pgtable_cfg *cfg,
 		.map_pages		= arm_lpae_map_pages,
 		.unmap_pages		= arm_lpae_unmap_pages,
 		.iova_to_phys		= arm_lpae_iova_to_phys,
-		.unmap_pages_walk	= arm_lpae_unmap_pages_walk,
 	};
 
 	return 0;

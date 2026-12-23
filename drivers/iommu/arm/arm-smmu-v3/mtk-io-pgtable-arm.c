@@ -24,14 +24,27 @@
 
 #include "mtk-io-pgtable-arm.h"
 
-bool selftest_running;
+static bool selftest_running;
+
+int arm_lpae_map_exists(void)
+{
+	WARN_ON(!selftest_running);
+	return -EEXIST;
+}
+
+void arm_lpae_unmap_empty(void)
+{
+	WARN_ON(!selftest_running);
+}
 
 static dma_addr_t __arm_lpae_dma_addr(void *pages)
 {
 	return (dma_addr_t)virt_to_phys(pages);
 }
 
-void *__arm_lpae_alloc_pages(size_t size, gfp_t gfp, struct io_pgtable_cfg *cfg)
+void *__arm_lpae_alloc_pages(size_t size, gfp_t gfp,
+			     struct io_pgtable_cfg *cfg,
+			     void *cookie)
 {
 	struct device *dev = cfg->iommu_dev;
 	int order = get_order(size);
@@ -43,11 +56,16 @@ void *__arm_lpae_alloc_pages(size_t size, gfp_t gfp, struct io_pgtable_cfg *cfg)
 		gfp &= ~__GFP_HIGHMEM;
 		WARN_ON_ONCE(1);
 	}
-	p = alloc_pages_node(dev_to_node(dev), gfp | __GFP_ZERO, order);
-	if (!p)
+	if (cfg->alloc) {
+		pages = cfg->alloc(cookie, size, gfp);
+	} else {
+		p = alloc_pages_node(dev_to_node(dev), gfp | __GFP_ZERO, order);
+		if (!p)
+			return NULL;
+		pages = page_address(p);
+	}
+	if (!pages)
 		return NULL;
-
-	pages = page_address(p);
 	if (!cfg->coherent_walk) {
 		dma = dma_map_single(dev, pages, size, DMA_TO_DEVICE);
 		if (dma_mapping_error(dev, dma))
@@ -67,16 +85,24 @@ out_unmap:
 	dev_err(dev, "Cannot accommodate DMA translation for IOMMU page tables\n");
 	dma_unmap_single(dev, dma, size, DMA_TO_DEVICE);
 out_free:
-	__free_pages(p, order);
+	if (cfg->free)
+		cfg->free(cookie, pages, size);
+	else
+		free_pages((unsigned long)pages, order);
 	return NULL;
 }
 
-void __arm_lpae_free_pages(void *pages, size_t size, struct io_pgtable_cfg *cfg)
+void __arm_lpae_free_pages(void *pages, size_t size,
+			   struct io_pgtable_cfg *cfg,
+			   void *cookie)
 {
 	if (!cfg->coherent_walk)
 		dma_unmap_single(cfg->iommu_dev, __arm_lpae_dma_addr(pages),
 				 size, DMA_TO_DEVICE);
-	free_pages((unsigned long)pages, get_order(size));
+	if (cfg->free)
+		cfg->free(cookie, pages, size);
+	else
+		free_pages((unsigned long)pages, get_order(size));
 }
 
 void __arm_lpae_sync_pte(arm_lpae_iopte *ptep, int num_entries,
@@ -112,7 +138,7 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 
 	/* Looking good; allocate a pgd */
 	data->pgd = __arm_lpae_alloc_pages(ARM_LPAE_PGD_SIZE(data),
-					   GFP_KERNEL, cfg);
+					   GFP_KERNEL, cfg, cookie);
 	if (!data->pgd)
 		goto out_free_data;
 
@@ -132,16 +158,11 @@ out_free_data:
 	return NULL;
 }
 
-static int arm_64_lpae_configure_s1(struct io_pgtable_cfg *cfg, size_t *pgd_size)
+static int arm_64_lpae_configure_s1(struct io_pgtable_cfg *cfg)
 {
-	int ret;
 	struct arm_lpae_io_pgtable data = {};
 
-	ret = arm_lpae_init_pgtable_s1(cfg, &data);
-	if (ret)
-		return ret;
-	*pgd_size = sizeof(arm_lpae_iopte) << data.pgd_bits;
-	return 0;
+	return arm_lpae_init_pgtable_s1(cfg, &data);
 }
 
 struct io_pgtable_init_fns mtk_io_pgtable_arm_64_lpae_s1_contig_fns = {

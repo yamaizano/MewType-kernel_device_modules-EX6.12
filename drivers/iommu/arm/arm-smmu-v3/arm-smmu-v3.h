@@ -342,7 +342,7 @@ struct arm_smmu_impl {
 	int (*report_device_fault)(struct arm_smmu_device *smmu,
 				   struct arm_smmu_master *master,
 				   u64 *evt,
-				   struct iommu_fault_event *fault_evt);
+				   struct iopf_fault *fault_evt);
 	void (*smmu_setup_features)(struct arm_smmu_master *master,
 				    u32 sid, __le64 *dst);
 	int (*def_domain_type)(struct device *dev);
@@ -390,7 +390,7 @@ int arm_smmu_update_gbpa(struct arm_smmu_device *smmu, u32 set, u32 clr);
 int arm_smmu_device_disable(struct arm_smmu_device *smmu);
 bool arm_smmu_capable(struct device *dev, enum iommu_cap cap);
 struct iommu_group *arm_smmu_device_group(struct device *dev);
-int arm_smmu_of_xlate(struct device *dev, struct of_phandle_args *args);
+int arm_smmu_of_xlate(struct device *dev, const struct of_phandle_args *args);
 
 struct platform_device;
 int arm_smmu_fw_probe(struct platform_device *pdev,

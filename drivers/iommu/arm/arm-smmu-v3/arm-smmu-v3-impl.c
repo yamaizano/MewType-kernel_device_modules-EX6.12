@@ -5,6 +5,7 @@
  */
 
 #include "arm-smmu-v3.h"
+#include <linux/of.h>
 
 struct arm_smmu_device *arm_smmu_v3_impl_init(struct arm_smmu_device *smmu)
 {

@@ -24,6 +24,7 @@
 #include "arm-smmu-v3.h"
 #include "mtk-smmu-v3.h"
 #include "mtk-iommu-util.h"
+#include <linux/of.h>
 
 #define US_TO_NS(usec)			((usec) * 1000)
 #define SMMU_PMU_MAX_COUNTERS		64

@@ -6,6 +6,7 @@
 #define pr_fmt(fmt)    "mtk_iommu: debug " fmt
 
 #include <linux/bitfield.h>
+#include <linux/vmalloc.h>
 #include <linux/bits.h>
 #include <linux/iova.h>
 #include <linux/io-pgtable-arm.h>

@@ -44,6 +44,7 @@
 #endif
 
 #include "mtk_iommu.h"
+#include <linux/of.h>
 
 #define REG_MMU_PT_BASE_ADDR			0x000
 
@@ -1756,8 +1757,6 @@ static void mtk_iommu_domain_free(struct iommu_domain *domain)
 
 static int mtk_iommu_set_dev_dma(struct device *dev)
 {
-	int ret = 0;
-
 	if (!dev)
 		return -EINVAL;
 
@@ -1769,12 +1768,7 @@ static int mtk_iommu_set_dev_dma(struct device *dev)
 			return -ENOMEM;
 	}
 
-	ret = dma_set_max_seg_size(dev,
-				   (unsigned int)DMA_BIT_MASK(34));
-	if (ret) {
-		dev_info(dev, "Failed to set DMA segment size\n");
-		return ret;
-	}
+	dma_set_max_seg_size(dev, (unsigned int)DMA_BIT_MASK(34));
 
 	return 0;
 }
@@ -1970,7 +1964,7 @@ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
 				       dom->data);
 }
 
-static void mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
+static int mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
 			       size_t size)
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
@@ -1979,7 +1973,7 @@ static void mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
 	if (iova > (iova + size)) {
 		pr_err("map invalid iova range : 0x%lx ~ 0x%lx\n",
 		       iova, iova + size);
-		return;
+		return 0;
 	}
 
 #if IS_ENABLED(CONFIG_MTK_IOMMU_MISC_DBG)
@@ -1998,6 +1992,8 @@ static void mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
 	}
 
 	mtk_iommu_tlb_flush_range_sync(iova, size, size, dom->data);
+
+	return 0;
 }
 
 static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
@@ -2021,10 +2017,16 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 	struct mtk_iommu_data *data;
 	unsigned int larbid, larbidx, i;
 
-	if (!fwspec || fwspec->ops != &mtk_iommu_ops)
-		return ERR_PTR(-ENODEV); /* Not a iommu client device */
+	if (!fwspec) {
+		dev_info(dev, "Get iommu fwspec fail\n");
+		return ERR_PTR(-ENODEV);
+	}
 
 	data = dev_iommu_priv_get(dev);
+	if (!data) {
+		dev_info(dev, "Get iommu data fail\n");
+		return ERR_PTR(-ENODEV);
+	}
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, LEGACY_MULTI_LARB))
 		return &data->iommu;
@@ -2109,7 +2111,7 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	return group;
 }
 
-static int mtk_iommu_of_xlate(struct device *dev, struct of_phandle_args *args)
+static int mtk_iommu_of_xlate(struct device *dev, const struct of_phandle_args *args)
 {
 	struct platform_device *m4updev;
 
