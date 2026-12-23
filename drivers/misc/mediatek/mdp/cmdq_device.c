@@ -21,6 +21,7 @@
 #include <linux/vmalloc.h>
 #include <linux/slab.h>
 #include <linux/clk-provider.h>
+#include <linux/platform_device.h>
 
 struct CmdqDeviceStruct {
 	struct device *pDev;

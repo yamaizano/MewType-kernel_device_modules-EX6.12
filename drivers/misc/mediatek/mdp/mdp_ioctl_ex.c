@@ -4,6 +4,8 @@
  */
 
 #include <linux/cdev.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/dma-buf.h>
 #include <linux/errno.h>
 #include <linux/fs.h>
@@ -35,6 +37,8 @@
 
 #ifdef CMDQ_SECURE_PATH_SUPPORT
 #include "mtk_heap.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 #endif
 
 #define MDP_TASK_PAENDING_TIME_MAX	100000000
@@ -1626,7 +1630,7 @@ static int mdpsys_con_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mdpsys_con_remove(struct platform_device *pdev)
+static void mdpsys_con_remove(struct platform_device *pdev)
 {
 	CMDQ_LOG("%s\n", __func__);
 
@@ -1636,7 +1640,7 @@ static int mdpsys_con_remove(struct platform_device *pdev)
 
 	CMDQ_LOG("%s done\n", __func__);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mdpsyscon_of_ids[] = {

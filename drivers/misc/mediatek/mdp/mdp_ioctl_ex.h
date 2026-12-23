@@ -6,6 +6,8 @@
 #ifndef __MDP_IOCTL_EX_H__
 #define __MDP_IOCTL_EX_H__
 
+
+struct platform_device;
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
 

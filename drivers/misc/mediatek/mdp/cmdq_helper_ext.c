@@ -4,6 +4,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/of.h>
 #include <linux/memblock.h>
 #include <linux/memory.h>
 #include <linux/workqueue.h>
@@ -31,6 +32,7 @@
 #endif
 #ifdef CMDQ_SECURE_PATH_SUPPORT
 #include <cmdq-sec.h>
+#include <linux/of.h>
 #endif
 
 #define CMDQ_GET_COOKIE_CNT(thread) \

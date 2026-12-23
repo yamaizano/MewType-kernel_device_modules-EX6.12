@@ -133,6 +133,8 @@ static struct icc_path *path_l11_img_wpe_rdma0[MDP_TOTAL_THREAD];
 static struct icc_path *path_l11_img_wpe_wdma[MDP_TOTAL_THREAD];
 
 #include "cmdq_device.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 struct CmdqMdpModuleBaseVA {
 	long MDP_RDMA0;
 	long MDP_RDMA1;
@@ -2872,13 +2874,13 @@ static u32 mdp_get_group_wpe_plat(void)
 	return CMDQ_GROUP_WPE;
 }
 
-static const char **const mdp_get_engine_group_name(void)
+static const char **mdp_get_engine_group_name(void)
 {
 	static const char *const engineGroupName[] = {
 		CMDQ_FOREACH_GROUP(GENERATE_STRING)
 	};
 
-	return (const char **const)engineGroupName;
+	return (const char **)engineGroupName;
 }
 
 phys_addr_t *mdp_engine_base_get(void)

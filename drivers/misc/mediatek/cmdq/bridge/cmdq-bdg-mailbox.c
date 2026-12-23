@@ -4,6 +4,7 @@
  */
 
 #include <linux/mailbox/mtk-cmdq-mailbox-ext.h>
+#include <linux/mod_devicetable.h>
 #include <linux/soc/mediatek/mtk-cmdq-ext.h>
 #include <linux/mailbox_controller.h>
 #include <linux/sched/clock.h>
@@ -21,6 +22,7 @@
 #include "cmdq-bdg.h"
 #if IS_ENABLED(CONFIG_MTK_CMDQ_V3)
 #include "cmdq_helper_ext.h"
+#include <linux/platform_device.h>
 #endif
 
 #define SYSREG_IRQ_CTRL2	0x1c
@@ -1091,9 +1093,9 @@ static int cmdq_bdg_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int cmdq_bdg_remove(struct platform_device *pdev)
+static void cmdq_bdg_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id cmdq_bdg_of_ids[] = {

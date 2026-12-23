@@ -4,6 +4,7 @@
  */
 
 #include "linux/stddef.h"
+#include <linux/of.h>
 #include <linux/completion.h>
 #include <linux/errno.h>
 #include <linux/of_address.h>
@@ -36,6 +37,7 @@ struct cmdq_util_helper_fp *cmdq_util_helper;
 
 #ifdef CMDQ_SECURE_SUPPORT
 #include "cmdq-sec.h"
+#include <linux/of.h>
 struct cmdq_sec_helper_fp *cmdq_sec_helper;
 #endif
 

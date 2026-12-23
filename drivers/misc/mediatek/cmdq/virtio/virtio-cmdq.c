@@ -28,6 +28,7 @@
 #include "proto.h"
 #include "cmdq-util.h"
 #include "virtio_ids.h"
+#include <linux/of.h>
 
 #define CMDQ_THR_BASE			0x100
 #define CMDQ_THR_SIZE			0x80
@@ -707,9 +708,10 @@ static struct platform_driver virtio_cmdq_mbox_driver = {
 
 static int virtio_cmdq_probe(struct virtio_device *vdev)
 {
-	vq_callback_t *vq_cbs[VIRTIO_CMDQ_VQ_MAX] = { cmdq_request_done,
-						      cmdq_evt_done };
-	const char *names[VIRTIO_CMDQ_VQ_MAX] = { "request", "event" };
+	struct virtqueue_info vqs_info[VIRTIO_CMDQ_VQ_MAX] = {
+		{ "request", cmdq_request_done, false },
+		{ "event", cmdq_evt_done, false },
+	};
 	struct virtio_cmdq *cmdq;
 	int err = -EINVAL;
 	static u8 hwid;
@@ -722,7 +724,7 @@ static int virtio_cmdq_probe(struct virtio_device *vdev)
 	spin_lock_init(&cmdq->lock);
 	spin_lock_init(&cmdq->evt_lock);
 
-	err = virtio_find_vqs(vdev, VIRTIO_CMDQ_VQ_MAX, cmdq->vqs, vq_cbs, names,
+	err = virtio_find_vqs(vdev, VIRTIO_CMDQ_VQ_MAX, cmdq->vqs, vqs_info,
 			      NULL);
 	if (err)
 		goto err;

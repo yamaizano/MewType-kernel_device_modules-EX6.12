@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/delay.h>
 #include <linux/debugfs.h>
 #include <linux/dma-mapping.h>
@@ -21,6 +22,7 @@
 #include "cmdq-sec-mailbox.h"
 #if IS_ENABLED(CONFIG_VHOST_CMDQ)
 #include "cmdq.h"
+#include <linux/of.h>
 #endif
 
 #define CMDQ_THR_SPR3(base, id)		((base) + (0x80 * (id)) + 0x16c)
@@ -1925,14 +1927,14 @@ static int cmdq_test_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int cmdq_test_remove(struct platform_device *pdev)
+static void cmdq_test_remove(struct platform_device *pdev)
 {
 	struct cmdq_test *test = (struct cmdq_test *)platform_get_drvdata(pdev);
 
 	cmdq_mbox_destroy(test->clt);
 	cmdq_mbox_destroy(test->loop);
 	cmdq_mbox_destroy(test->sec);
-	return 0;
+	return;
 }
 
 static const struct of_device_id cmdq_test_of_ids[] = {

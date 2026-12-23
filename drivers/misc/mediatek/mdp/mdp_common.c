@@ -4,6 +4,7 @@
  */
 
 #include "mdp_common.h"
+#include <linux/of.h>
 #include "cmdq_device.h"
 #include "cmdq_record.h"
 #include "cmdq_reg.h"
@@ -15,6 +16,7 @@
 #endif
 
 #include <linux/slab.h>
+#include <linux/vmalloc.h>
 #include <linux/pm_qos.h>
 #include <linux/math64.h>
 #include "mdp_pmqos.h"
@@ -59,6 +61,8 @@
 
 #if IS_ENABLED(CONFIG_MTK_PMQOS)
 #include <mmdvfs_pmqos.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #define MMDVFS_DEFAULT_FREQ_STEP 700
 static struct mtk_pm_qos_request mdp_clk_qos_request[MDP_TOTAL_THREAD];
 static struct mtk_pm_qos_request isp_clk_qos_request[MDP_TOTAL_THREAD];
@@ -3559,7 +3563,7 @@ static u32 mdp_get_dummy_wpe(void)
 	return 0;
 }
 
-static const char **const mdp_get_engine_group_name(void)
+static const char **mdp_get_engine_group_name(void)
 {
 	return NULL;
 }

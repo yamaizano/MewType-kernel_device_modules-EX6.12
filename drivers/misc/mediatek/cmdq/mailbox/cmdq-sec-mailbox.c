@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
 #include <linux/io.h>
@@ -32,6 +33,9 @@ static atomic_t m4u_init = ATOMIC_INIT(0);
 
 #if IS_ENABLED(CONFIG_MMPROFILE)
 #include <mmprofile.h>
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 #endif
 
 #define CMDQ_SEC_DRV_NAME	"cmdq_sec_mbox"
@@ -2018,12 +2022,12 @@ cmdq_sec_probe_mtee_end:
 	return 0;
 }
 
-static int cmdq_sec_remove(struct platform_device *pdev)
+static void cmdq_sec_remove(struct platform_device *pdev)
 {
 	struct cmdq_sec *cmdq = platform_get_drvdata(pdev);
 
 	mbox_controller_unregister(&cmdq->mbox);
-	return 0;
+	return;
 }
 
 static struct platform_driver cmdq_sec_drv = {

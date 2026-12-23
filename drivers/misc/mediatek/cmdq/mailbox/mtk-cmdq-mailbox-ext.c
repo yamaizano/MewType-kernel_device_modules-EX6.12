@@ -4,6 +4,7 @@
  */
 
 #include <linux/bitops.h>
+#include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/dma-mapping.h>
@@ -37,6 +38,9 @@
 
 #if IS_ENABLED(CONFIG_MTK_CMDQ_MBOX_EXT)
 #include "cmdq-util.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 struct cmdq_util_controller_fp *cmdq_util_controller;
 #endif
 
@@ -3161,13 +3165,13 @@ static int cmdq_resume(struct device *dev)
 	return 0;
 }
 
-static int cmdq_remove(struct platform_device *pdev)
+static void cmdq_remove(struct platform_device *pdev)
 {
 	struct cmdq *cmdq = platform_get_drvdata(pdev);
 
 	destroy_workqueue(cmdq->buf_dump_wq);
 	mbox_controller_unregister(&cmdq->mbox);
-	return 0;
+	return;
 }
 
 static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)

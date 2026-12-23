@@ -6,6 +6,8 @@
 #ifndef __MDP_COMMON_H__
 #define __MDP_COMMON_H__
 
+
+struct platform_device;
 #include "mdp_def.h"
 #include "mdp_def_ex.h"
 #include "cmdq_helper_ext.h"
@@ -136,7 +138,7 @@ typedef void (*MdpQosClearAll) (u32 thread_id);
 
 typedef u32 (*MdpGetGroup) (void);
 
-typedef const char **const (*MdpGetEngineGroupName) (void);
+typedef const char **(*MdpGetEngineGroupName) (void);
 
 typedef phys_addr_t *(*MdpGetEngineBase) (void);
 

@@ -6,6 +6,8 @@
 #ifndef __CMDQ_DEVICE_H__
 #define __CMDQ_DEVICE_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/device.h>
 #include "mdp_def.h"

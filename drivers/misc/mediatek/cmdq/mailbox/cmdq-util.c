@@ -4,6 +4,7 @@
  */
 
 #include <linux/mailbox_controller.h>
+#include <linux/vmalloc.h>
 #include <linux/kernel.h>
 #include <linux/io.h>
 #include <linux/debugfs.h>
