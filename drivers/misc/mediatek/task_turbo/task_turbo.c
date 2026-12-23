@@ -19,6 +19,7 @@
 #include <linux/input.h>
 #include <linux/cpumask.h>
 #include <linux/sched/signal.h>
+#include <linux/arch_topology.h>
 #include <linux/of.h>
 
 #include <kernel/futex/futex.h>
@@ -139,7 +140,7 @@ static struct task_struct *inherited_rwsem_owners[INHERITED_RWSEM_COUNT] = {NULL
 static struct cgroup_subsys_state *top_app_css;
 
 static bool is_turbo_task(struct task_struct *p);
-static void set_load_weight(struct task_struct *p, bool update_load);
+static void tt_set_load_weight(struct task_struct *p, bool update_load);
 static void rwsem_stop_turbo_inherit(struct rw_semaphore *sem);
 static void rwsem_list_add(struct task_struct *task, struct list_head *entry,
 				struct list_head *head);
@@ -1110,7 +1111,7 @@ static void probe_android_rvh_prepare_prio_fork(void *ignore, struct task_struct
 		else {
 			p->static_prio = NICE_TO_PRIO(turbo_data->nice_backup);
 			p->prio = p->normal_prio = p->static_prio;
-			set_load_weight(p, false);
+			tt_set_load_weight(p, false);
 		}
 		trace_turbo_prepare_prio_fork(turbo_data, p);
 	}
@@ -1157,7 +1158,7 @@ static void probe_android_rvh_rtmutex_prepare_setprio(void *ignore, struct task_
 
 				p->static_prio = NICE_TO_PRIO(backup);
 				p->prio = p->normal_prio = p->static_prio;
-				set_load_weight(p, false);
+				tt_set_load_weight(p, false);
 
 				if (queued)
 					activate_task(rq, p,
@@ -1173,17 +1174,13 @@ static void probe_android_rvh_rtmutex_prepare_setprio(void *ignore, struct task_
 }
 
 static void probe_android_rvh_set_user_nice(void *ignore, struct task_struct *p,
-						long *nice, bool *allowed)
+						long *nice)
 {
 	struct task_turbo_t *turbo_data;
 	bool p_turbo;
 
-	if ((*nice < MIN_NICE || *nice > MAX_NICE) && !task_turbo_nice(*nice)) {
-		*allowed = false;
+	if ((*nice < MIN_NICE || *nice > MAX_NICE) && !task_turbo_nice(*nice))
 		return;
-	} else
-		*allowed = true;
-
 
 	turbo_data = get_task_turbo_t(p);
 	/* for general use, backup it */
@@ -1536,7 +1533,7 @@ cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost)
 		util = max(util, util_est);
 	}
 
-	return min(util, capacity_orig_of(cpu));
+	return min(util, arch_scale_cpu_capacity(cpu));
 }
 
 static inline unsigned long task_util(struct task_struct *p)
@@ -1610,31 +1607,28 @@ int select_turbo_cpu(struct task_struct *p)
 	return target_cpu;
 }
 
-/* copy from sched/core.c */
-static void set_load_weight(struct task_struct *p, bool update_load)
+/* copy from sched/core.c; set_load_weight is not exported to modules */
+static void tt_set_load_weight(struct task_struct *p, bool update_load)
 {
 	int prio = p->static_prio - MAX_RT_PRIO;
-	struct load_weight *load = &p->se.load;
+	struct load_weight lw;
 
-	/*
-	 * SCHED_IDLE tasks get minimal weight:
-	 */
 	if (task_has_idle_policy(p)) {
-		load->weight = scale_load(WEIGHT_IDLEPRIO);
-		load->inv_weight = WMULT_IDLEPRIO;
-		return;
+		lw.weight = scale_load(WEIGHT_IDLEPRIO);
+		lw.inv_weight = WMULT_IDLEPRIO;
+	} else {
+		lw.weight = scale_load(sched_prio_to_weight[prio]);
+		lw.inv_weight = sched_prio_to_wmult[prio];
 	}
 
 	/*
 	 * SCHED_OTHER tasks have to update their load when changing their
 	 * weight
 	 */
-	if (update_load && p->sched_class == &fair_sched_class) {
-		reweight_task(p, prio);
-	} else {
-		load->weight = scale_load(sched_prio_to_weight[prio]);
-		load->inv_weight = sched_prio_to_wmult[prio];
-	}
+	if (update_load && p->sched_class->reweight_task)
+		p->sched_class->reweight_task(task_rq(p), p, &lw);
+	else
+		p->se.load = lw;
 }
 
 #if IS_ENABLED(CONFIG_ARM64)
@@ -2262,9 +2256,13 @@ static void remove_turbo_list(struct task_struct *p)
 	spin_unlock(&TURBO_SPIN_LOCK);
 }
 
-static void probe_android_vh_cgroup_set_task(void *ignore, int ret, struct task_struct *p)
+static void probe_android_vh_cgroup_set_task(void *ignore, int ret, struct cgroup *cgrp,
+					     struct task_struct *p, bool threadgroup)
 {
 	struct task_turbo_t *turbo_data;
+
+	(void)cgrp;
+	(void)threadgroup;
 
 	if (ret)
 		return;

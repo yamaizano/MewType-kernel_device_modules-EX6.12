@@ -22,7 +22,7 @@ TRACE_EVENT(game_main_trace,
 	),
 
 	TP_fast_assign(
-	__assign_str(buf, buf);
+	__assign_str(buf);
 	),
 
 	TP_printk("%s",
@@ -42,7 +42,7 @@ TRACE_EVENT(loom_main_trace,
 	),
 
 	TP_fast_assign(
-	__assign_str(buf, buf);
+	__assign_str(buf);
 	),
 
 	TP_printk("%s",
@@ -62,7 +62,7 @@ TRACE_EVENT(loom_systrace,
 	),
 
 	TP_fast_assign(
-	__assign_str(buf, buf);
+	__assign_str(buf);
 	),
 
 	TP_printk("%s",

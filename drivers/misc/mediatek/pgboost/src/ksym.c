@@ -82,7 +82,7 @@ unsigned long __init *tools_krb_addr(void)
 			 * _text is equal to kimage_vaddr. If we find the
 			 * value, this position is krb addr.
 			 */
-			if (*pos == kimage_vaddr)
+			if (*pos == mtk_kimage_vaddr())
 				return pos;
 		}
 		ssa = abt_addr + 1;
