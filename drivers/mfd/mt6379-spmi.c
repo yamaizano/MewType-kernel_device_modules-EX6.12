@@ -7,7 +7,7 @@
  * Author: ChiYuan Huang <cy_huang@richtek.com>
  */
 
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include <linux/delay.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
@@ -20,6 +20,7 @@
 #include <linux/spmi.h>
 
 #include "mt6379.h"
+#include <linux/of.h>
 
 #define MT6379_WRRD_WAIT_US	8
 #define MT6379_REG_SPMI_RCS1	0x26

@@ -4,6 +4,7 @@
  */
 
 #include <linux/gpio/consumer.h>
+#include <linux/of.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/i2c.h>
@@ -19,6 +20,7 @@
 #if IS_ENABLED(CONFIG_LEDS_MTK)
 #define LEDS_BRIGHTNESS_CHANGED
 #include <linux/leds-mtk.h>
+#include <linux/of.h>
 #endif
 
 /*****************************************************************************

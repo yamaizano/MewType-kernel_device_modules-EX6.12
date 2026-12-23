@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/mfd/richtek,rt9490.h>
+#include <linux/mod_devicetable.h>
 #include <linux/bits.h>
 #include <linux/i2c.h>
 #include <linux/interrupt.h>

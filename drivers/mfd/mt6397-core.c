@@ -4,6 +4,7 @@
  * Author: Flora Fu, MediaTek
  */
 
+#include <linux/of.h>
 #include <linux/interrupt.h>
 #include <linux/ioport.h>
 #include <linux/module.h>
@@ -24,6 +25,7 @@
 #include <linux/mfd/mt6397/registers.h>
 
 #include <linux/printk.h>
+#include <linux/platform_device.h>
 
 #define MT6323_RTC_BASE		0x8000
 #define MT6323_RTC_SIZE		0x40

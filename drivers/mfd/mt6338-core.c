@@ -14,6 +14,7 @@
 
 #include <linux/mfd/mt6338.h>
 #include <linux/mfd/mt6338-private.h>
+#include <linux/of.h>
 bool mt6338_probe_done;
 EXPORT_SYMBOL_GPL(mt6338_probe_done);
 

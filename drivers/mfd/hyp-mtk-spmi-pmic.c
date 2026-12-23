@@ -22,6 +22,8 @@
 #include <linux/regmap.h>
 #include <linux/spmi.h>
 #include "hyp-spmi.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 #define MTK_SPMI_PMIC_REG_WIDTH	8
 #define PMIC_SWCID		0xB

@@ -16,6 +16,7 @@
 
 #include <linux/mfd/mt6681.h>
 #include <linux/mfd/mt6681-private.h>
+#include <linux/of.h>
 
 struct pinctrl *codec_pinctrl;
 

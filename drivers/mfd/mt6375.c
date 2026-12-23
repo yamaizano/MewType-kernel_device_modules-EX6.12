@@ -17,6 +17,7 @@
 #include <linux/of_platform.h>
 #include <linux/regmap.h>
 #include <linux/atomic.h>
+#include <linux/of.h>
 
 #define MT6375_SLAVEID_TCPC	0x4E
 #define MT6375_SLAVEID_PMU	0x34

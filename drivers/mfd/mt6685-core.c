@@ -6,6 +6,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/mod_devicetable.h>
 #include <linux/mfd/core.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>

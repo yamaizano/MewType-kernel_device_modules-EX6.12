@@ -13,6 +13,8 @@
 #include <aee.h>
 #endif
 #include <mtk_ccci_common.h>
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 #define NOTIFY_TIMES_MAX	2
 

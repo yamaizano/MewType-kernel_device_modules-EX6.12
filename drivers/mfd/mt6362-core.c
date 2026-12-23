@@ -11,6 +11,7 @@
 #include <linux/of_platform.h>
 #include <linux/regmap.h>
 #include <linux/spmi.h>
+#include <linux/of.h>
 
 #define MT6362_IRQ_SET			(0x0D)
 #define MT6362_REG_TM_PASCODE1		(0x07)

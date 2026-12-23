@@ -8,6 +8,8 @@
 #include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/spmi.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define SWINF_IDLE	0x00
 #define SWINF_WFVLDCLR	0x06
@@ -544,13 +546,13 @@ err_put_ctrl:
 	return err;
 }
 
-static int mtk_spmi_remove(struct platform_device *pdev)
+static void mtk_spmi_remove(struct platform_device *pdev)
 {
 	struct spmi_controller *ctrl = platform_get_drvdata(pdev);
 
 	spmi_controller_remove(ctrl);
 	spmi_controller_put(ctrl);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_spmi_match_table[] = {
