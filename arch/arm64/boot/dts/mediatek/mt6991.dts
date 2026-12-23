@@ -270,6 +270,7 @@
 		bootargs = "console=tty0 root=/dev/ram \
 			    nosoftlockup kasan.page_alloc.sample=1 \
 			    8250.nr_uarts=6 \
+			    android_arch_task_struct_size=512 \
 			    androidboot.hardware=mt6991 log_buf_len=8m\
 			    vmalloc=400M swiotlb=noforce\
 			    firmware_class.path=/vendor/firmware,/odm/firmware \

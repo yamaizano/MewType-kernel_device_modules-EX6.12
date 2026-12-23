@@ -34,7 +34,7 @@ kernel_dtstree(
         ],
     ) + [
         "mediatek/Makefile",
-        "//kernel_device_modules-6.6:mgk_dt-bindings",
+        "//kernel_device_modules-6.12:mgk_dt-bindings",
     ],
     visibility = ["//visibility:public"],
 )
@@ -42,7 +42,7 @@ kernel_dtstree(
 filegroup(
     name = "mtk_dtbo",
     srcs = [
-        "//kernel_device_modules-6.6:mgk_64_k66.user/mediatek/dash.dtbo",
+        "//kernel_device_modules-6.12:mgk_64_k612.user/mediatek/dash.dtbo",
     ],
     visibility = ["//visibility:public"],
 )
