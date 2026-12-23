@@ -21,7 +21,7 @@ TRACE_EVENT(binder_prio_proc_transaction_finish,
 	),
 
 	TP_fast_assign(
-		__assign_str(msg, msg);
+		__assign_str(msg);
 	),
 
 	TP_printk("%s", __get_str(msg))
@@ -38,7 +38,7 @@ TRACE_EVENT(binder_prio_proc_default_prio,
 			),
 
 			TP_fast_assign(
-					__assign_str(msg, msg);
+					__assign_str(msg);
 					__entry->rt = rt;
 			),
 

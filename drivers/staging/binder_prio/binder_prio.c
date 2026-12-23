@@ -8,8 +8,8 @@
 #include <uapi/linux/sched/types.h>
 #include <linux/sched/prio.h>
 #include <linux/sched/cputime.h>
-#include <../../../../kernel-6.6/drivers/android/binder_internal.h>
-#include <../../../../kernel-6.6/kernel/sched/sched.h>
+#include <../../../../kernel-6.12/drivers/android/binder_internal.h>
+#include <../../../../kernel-6.12/kernel/sched/sched.h>
 #include <linux/string.h>
 
 #define CREATE_TRACE_POINTS
