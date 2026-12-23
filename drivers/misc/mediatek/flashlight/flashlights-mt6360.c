@@ -843,7 +843,7 @@ static int mt6360_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mt6360_remove(struct platform_device *pdev)
+static void mt6360_remove(struct platform_device *pdev)
 {
 	struct mt6360_platform_data *pdata = dev_get_platdata(&pdev->dev);
 	int i;
@@ -870,7 +870,7 @@ static int mt6360_remove(struct platform_device *pdev)
 
 	pr_debug("Remove done.\n");
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_OF

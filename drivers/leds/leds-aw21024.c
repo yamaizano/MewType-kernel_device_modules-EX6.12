@@ -29,6 +29,7 @@
 #include <linux/leds.h>
 #include "leds-aw21024.h"
 #include "leds-aw21024-reg.h"
+#include <linux/of.h>
 
 /******************************************************
  *

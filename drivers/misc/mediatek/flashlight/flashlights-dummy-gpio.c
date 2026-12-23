@@ -437,7 +437,7 @@ err:
 	return err;
 }
 
-static int dummy_remove(struct platform_device *pdev)
+static void dummy_remove(struct platform_device *pdev)
 {
 	struct dummy_platform_data *pdata = dev_get_platdata(&pdev->dev);
 	int i;
@@ -459,7 +459,7 @@ static int dummy_remove(struct platform_device *pdev)
 
 	pr_debug("Remove done.\n");
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_OF

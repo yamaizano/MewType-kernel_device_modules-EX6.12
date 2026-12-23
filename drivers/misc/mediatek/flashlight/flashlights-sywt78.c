@@ -491,7 +491,7 @@ err:
 	return err;
 }
 
-static int sywt78_remove(struct platform_device *pdev)
+static void sywt78_remove(struct platform_device *pdev)
 {
 	struct sywt78_platform_data *pdata = dev_get_platdata(&pdev->dev);
 	int i;
@@ -513,7 +513,7 @@ static int sywt78_remove(struct platform_device *pdev)
 
 	PK_DBG("Remove done.\n");
 
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

@@ -4,6 +4,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/types.h>
@@ -947,7 +948,7 @@ static int aw3644_probe(struct platform_device *dev)
 	return 0;
 }
 
-static int aw3644_remove(struct platform_device *dev)
+static void aw3644_remove(struct platform_device *dev)
 {
 	pr_debug("Remove start.\n");
 
@@ -955,7 +956,7 @@ static int aw3644_remove(struct platform_device *dev)
 
 	pr_debug("Remove done.\n");
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_OF

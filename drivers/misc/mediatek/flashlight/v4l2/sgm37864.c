@@ -2,6 +2,7 @@
 // Copyright (c) 2019 MediaTek Inc.
 
 #include <linux/delay.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/i2c.h>
 #include <linux/slab.h>
@@ -18,6 +19,7 @@
 #include "flashlight-core.h"
 
 #include <linux/power_supply.h>
+#include <linux/of.h>
 #endif
 
 #define SGM37864_NAME	"sgm37864"

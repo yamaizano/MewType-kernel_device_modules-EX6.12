@@ -21,6 +21,7 @@
 #endif
 
 #include "lm3643.h"
+#include <linux/of.h>
 
 #define LM3643_NAME	"lm3643"
 #define LM3643_I2C_ADDR	(0x63)

@@ -21,6 +21,7 @@
 #endif
 
 #include "lm3644.h"
+#include <linux/of.h>
 
 #define LM3644_NAME	"lm3644"
 #define LM3644_I2C_ADDR	(0x63)
