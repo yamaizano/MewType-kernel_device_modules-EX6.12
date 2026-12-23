@@ -5,6 +5,7 @@
  * Copyright (C) 2021 OpenSynergy GmbH
  */
 #include <linux/moduleparam.h>
+#include <linux/of.h>
 #include <linux/virtio_config.h>
 #include <linux/debugfs.h>
 
