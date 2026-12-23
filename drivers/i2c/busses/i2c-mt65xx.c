@@ -30,6 +30,7 @@
 #include <linux/spinlock.h>
 #include <linux/sched/clock.h>
 #include <linux/pm_qos.h>
+#include <linux/of.h>
 
 #define I2C_CONFERR			(1 << 9)
 #define I2C_RS_TRANSFER			(1 << 4)
@@ -2833,7 +2834,7 @@ static int mtk_i2c_probe(struct platform_device *pdev)
 		clk = i2c->clk_pmic;
 	}
 
-	strlcpy(i2c->adap.name, I2C_DRV_NAME, sizeof(i2c->adap.name));
+	strscpy(i2c->adap.name, I2C_DRV_NAME, sizeof(i2c->adap.name));
 
 	if (i2c->ch_offset_i2c == i2c->i2c_offset_scp) {
 		if (i2c->clk_src_in_hz)
@@ -2907,7 +2908,7 @@ static int mtk_i2c_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_i2c_remove(struct platform_device *pdev)
+static void mtk_i2c_remove(struct platform_device *pdev)
 {
 	struct mtk_i2c *i2c = platform_get_drvdata(pdev);
 
@@ -2928,7 +2929,7 @@ static int mtk_i2c_remove(struct platform_device *pdev)
 		pm_runtime_disable(&pdev->dev);
 	i2c_del_adapter(&i2c->adap);
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_PM_SLEEP
