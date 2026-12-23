@@ -12,6 +12,7 @@
 
 #include "clk-fmeter.h"
 #include "clk-mt6761-fmeter.h"
+#include <linux/of.h>
 
 #define FM_TIMEOUT		30
 //static DEFINE_SPINLOCK(meter_lock);

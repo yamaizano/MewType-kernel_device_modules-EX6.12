@@ -14,6 +14,7 @@
 #include "clk-mt6877-fmeter.h"
 #include "clkchk.h"
 #include "clkdbg.h"
+#include <linux/of.h>
 
 #define SUBSYS_PLL_NUM			4
 

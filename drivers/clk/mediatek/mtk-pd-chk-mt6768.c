@@ -5,6 +5,7 @@
  * Author: Owen Chen <owen.chen@mediatek.com>
  */
 #include <linux/io.h>
+#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <dt-bindings/power/mt6768-power.h>

@@ -9,6 +9,8 @@
 #ifndef __MTK_CLK_CHK_H
 #define __MTK_CLK_CHK_H
 
+
+struct platform_device;
 #define CLK_NULL		0
 #define PD_NULL		-1
 #define VCORE_NULL	-1

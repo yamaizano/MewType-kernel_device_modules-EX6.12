@@ -28,6 +28,7 @@
 #include "clk-mtk.h"
 #include "clkchk.h"
 #include "mt-plat/aee.h"
+#include <linux/platform_device.h>
 
 #define MAX_CLK_NUM			2048
 #define PLL_LEN				20

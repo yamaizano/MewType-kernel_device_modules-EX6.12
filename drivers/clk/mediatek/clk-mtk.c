@@ -21,6 +21,7 @@
 
 #include "clk-mtk.h"
 #include "clk-gate.h"
+#include <linux/platform_device.h>
 
 #define MTK_POLL_HWV_VOTE_CNT		(2500)
 #define MTK_POLL_HWV_VOTE_US		2

@@ -12,6 +12,7 @@
 
 #include "clk-fmeter.h"
 #include "clk-mt6899-fmeter.h"
+#include <linux/of.h>
 
 #define FM_TIMEOUT			30
 #define SUBSYS_PLL_NUM			4

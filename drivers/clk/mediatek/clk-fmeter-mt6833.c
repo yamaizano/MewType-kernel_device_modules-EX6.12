@@ -12,6 +12,7 @@
 
 #include "clk-fmeter.h"
 #include "clk-mt6833-fmeter.h"
+#include <linux/of.h>
 
 #define FM_TIMEOUT		30
 

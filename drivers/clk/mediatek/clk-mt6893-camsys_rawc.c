@@ -12,6 +12,7 @@
 #include "clk-gate.h"
 
 #include <dt-bindings/clock/mt6893-clk.h>
+#include <linux/of.h>
 
 #define MT_CLKMGR_MODULE_INIT	0
 

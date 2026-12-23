@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk-provider.h>
+#include <linux/mod_devicetable.h>
 #include <linux/syscore_ops.h>
 #include <linux/version.h>
 #include <linux/io.h>

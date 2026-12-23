@@ -50,6 +50,7 @@ enum {
  */
 
 #include <linux/delay.h>
+#include <linux/platform_device.h>
 
 #ifndef GENMASK
 #define GENMASK(h, l)	(((1U << ((h) - (l) + 1)) - 1) << (l))

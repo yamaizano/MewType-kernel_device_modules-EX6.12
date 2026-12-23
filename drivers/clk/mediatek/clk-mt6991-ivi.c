@@ -4,6 +4,7 @@
  * Author: xiufeng Li <xiufeng.li@mediatek.com>
  */
 
+#include <linux/of.h>
 #include <linux/clk-provider.h>
 #include <linux/module.h>
 #include <linux/of_device.h>

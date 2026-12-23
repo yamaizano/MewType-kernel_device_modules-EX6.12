@@ -13,6 +13,7 @@
 #include "clkdbg.h"
 #include "mt6761_clkmgr.h"
 #include "clk-fmeter.h"
+#include <linux/platform_device.h>
 
 /*
  * clkdbg dump_state
