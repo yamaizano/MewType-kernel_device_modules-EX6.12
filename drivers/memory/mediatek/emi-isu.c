@@ -500,7 +500,7 @@ static int emiisu_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int emiisu_remove(struct platform_device *pdev)
+static void emiisu_remove(struct platform_device *pdev)
 {
 	del_timer(&check_isu_timer);
 
@@ -508,7 +508,7 @@ static int emiisu_remove(struct platform_device *pdev)
 
 	global_emi_isu = NULL;
 
-	return 0;
+	return;
 }
 
 static struct platform_driver emiisu_drv = {
