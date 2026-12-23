@@ -6,11 +6,13 @@
 #define pr_fmt(fmt) "sap " fmt
 
 #include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/io.h>
 #include <linux/soc/mediatek/mtk-mbox.h>
 #include <linux/soc/mediatek/mtk_tinysys_ipi.h>
 #include "scp_helper.h"
 #include "sap.h"
+#include <linux/platform_device.h>
 
 #define B_SAP_CACHE_DBG_EN		(1 << 30)
 
@@ -632,9 +634,9 @@ static int sap_device_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int sap_device_remove(struct platform_device *dev)
+static void sap_device_remove(struct platform_device *dev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id sap_of_ids[] = {

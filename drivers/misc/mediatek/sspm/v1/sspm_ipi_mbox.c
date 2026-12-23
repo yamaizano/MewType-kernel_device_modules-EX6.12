@@ -30,6 +30,7 @@
 /* #define GET_IPI_TIMESTAMP */
 #ifdef GET_IPI_TIMESTAMP
 #include <linux/cpu.h>
+#include <linux/platform_device.h>
 #define IPI_TS_TEST_MAX		20
 #define IPI_TS_TEST_PIN		IPI_ID_PMIC_WRAP
 u64 ipi_t0[IPI_TS_TEST_MAX];

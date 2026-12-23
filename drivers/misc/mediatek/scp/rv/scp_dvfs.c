@@ -4,6 +4,7 @@
  */
 
 #include <linux/arm-smccc.h>
+#include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/delay.h>
@@ -18,6 +19,7 @@
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/printk.h>
 #include <linux/proc_fs.h>
@@ -2926,11 +2928,11 @@ DTS_INIT_FAILED:
 /***************************************
  * this function should never be called
  ****************************************/
-static int mt_scp_dvfs_pdrv_remove(struct platform_device *pdev)
+static void mt_scp_dvfs_pdrv_remove(struct platform_device *pdev)
 {
 	if (!scp_dvfs_feature_enable()) {
 		pr_notice("bypass scp dvfs pdrv remove\n");
-		return 0;
+		return;
 	}
 
 	kfree(g_dvfs_dev.opp);
@@ -2939,7 +2941,7 @@ static int mt_scp_dvfs_pdrv_remove(struct platform_device *pdev)
 	kfree(g_dvfs_dev.ulposc_hw.cali_freq);
 	kfree(g_dvfs_dev.ulposc_hw.cali_configs);
 
-	return 0;
+	return;
 }
 
 static struct platform_driver mt_scp_dvfs_pdrv __refdata = {

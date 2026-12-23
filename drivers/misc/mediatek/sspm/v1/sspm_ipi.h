@@ -6,6 +6,8 @@
 #ifndef __SSPM_IPI_H__
 #define __SSPM_IPI_H__
 
+
+struct platform_device;
 #include <linux/ioport.h>
 #include <linux/io.h>
 #include <linux/semaphore.h>

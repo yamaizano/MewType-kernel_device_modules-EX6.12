@@ -23,6 +23,7 @@ bool has_reserved_memory;
 bool skip_logger;
 #if IS_ENABLED(CONFIG_MTK_EMI_LEGACY)
 #include <soc/mediatek/emi.h>
+#include <linux/platform_device.h>
 
 #define MUCPM_MPU_REGION_ID	19
 #define MUCPM_MPU_DOMAIN_ID	14
@@ -631,11 +632,11 @@ static int mcupm_device_probe(struct platform_device *pdev)
 
 	return 0;
 }
-static int mcupm_device_remove(struct platform_device *pdev)
+static void mcupm_device_remove(struct platform_device *pdev)
 {
 	//Todo implement remove ipi interface and memory
 	mcupm_plt_module_exit();
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_PM)

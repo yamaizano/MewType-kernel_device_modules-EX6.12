@@ -28,6 +28,7 @@ bool skip_logger;
 #if IS_ENABLED(CONFIG_MEDIATEK_EMI)
 #include <mt-plat/sync_write.h>
 #include <memory/mediatek/emi.h>
+#include <linux/platform_device.h>
 #endif
 
 

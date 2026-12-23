@@ -19,6 +19,7 @@
 #include <linux/fs.h>
 #include <linux/seq_file.h>
 #include <linux/input.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/io.h>
 #include <linux/regmap.h>
@@ -1654,9 +1655,9 @@ fail:
 /***************************************
  * this function should never be called
  ****************************************/
-static int mt_scp_dvfs_pdrv_remove(struct platform_device *pdev)
+static void mt_scp_dvfs_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct dev_pm_ops mt_scp_dvfs_pm_ops = {

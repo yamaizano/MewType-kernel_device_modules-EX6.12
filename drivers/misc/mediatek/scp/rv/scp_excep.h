@@ -6,6 +6,8 @@
 #ifndef __SCP_EXCEP_H__
 #define __SCP_EXCEP_H__
 
+
+struct platform_device;
 #include <linux/sizes.h>
 #include "scp_helper.h"
 #include "scp_ipi_pin.h"

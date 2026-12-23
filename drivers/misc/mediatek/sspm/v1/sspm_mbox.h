@@ -6,6 +6,8 @@
 #ifndef __SSPM_MBOX_H__
 #define __SSPM_MBOX_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 enum SSPM_MBOX_SIZE {

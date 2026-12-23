@@ -6,6 +6,8 @@
 #ifndef __SSPM_RESERVED_H__
 #define __SSPM_RESERVED_H__
 
+
+struct platform_device;
 #include <linux/types.h>
 #include "sspm_define.h"
 
