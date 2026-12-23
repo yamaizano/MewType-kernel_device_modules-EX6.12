@@ -34,7 +34,6 @@
 
 static u32 mrdump_ka_done;
 
-static unsigned long *mrdump_ka;
 static int *mrdump_ko;
 static unsigned long _mrdump_krb;
 static unsigned int _mrdump_kns;
@@ -53,7 +52,6 @@ static unsigned long p_init_begin;
 #define KALLS_ALGN	4
 #endif
 
-#if IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE)
 unsigned long aee_get_kns_addr(void);
 
 unsigned long aee_get_kn_off(void)
@@ -87,7 +85,6 @@ unsigned long aee_get_kti_off(void)
 
 	return (unsigned long)mrdump_kti - aee_get_kns_addr();
 }
-#endif
 
 unsigned long aee_get_ka_off(void)
 {
@@ -185,9 +182,6 @@ tail:
 
 static unsigned long mrdump_idx2addr(int idx)
 {
-	if (!IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE))
-		return *(mrdump_ka + idx);
-
 	if (!IS_ENABLED(CONFIG_KALLSYMS_ABSOLUTE_PERCPU))
 		return _mrdump_krb + (u32)(*(mrdump_ko + idx));
 
