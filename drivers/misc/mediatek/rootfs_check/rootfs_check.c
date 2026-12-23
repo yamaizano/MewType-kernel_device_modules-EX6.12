@@ -3,6 +3,7 @@
  * Copyright (C) 2018 MediaTek Inc.
  */
 #include <linux/async.h>
+#include <linux/of.h>
 #include <linux/ctype.h>
 #include <linux/delay.h>
 #include <linux/device.h>
@@ -77,6 +78,7 @@ struct ubi_ec_hdr {
 
 #if IS_ENABLED(CONFIG_MTD)
 #include <linux/mtd/mtd.h>
+#include <linux/of.h>
 int get_rootfs_mtd_num(void)
 {
 	char *cmdline = saved_command_line;

@@ -9,6 +9,7 @@
 #include <asm/stacktrace.h>
 
 extern void *aee_log_buf_addr_get(void);
+extern unsigned long aee_get_text(void);
 extern unsigned long aee_get_stext(void);
 extern unsigned long aee_get_etext(void);
 extern unsigned long aee_get_init_begin(void);
