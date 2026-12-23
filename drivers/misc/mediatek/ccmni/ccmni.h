@@ -13,6 +13,7 @@
 #include <linux/etherdevice.h>
 #include <linux/skbuff.h>
 #include <linux/bitops.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/spinlock.h>
 #include <linux/interrupt.h>

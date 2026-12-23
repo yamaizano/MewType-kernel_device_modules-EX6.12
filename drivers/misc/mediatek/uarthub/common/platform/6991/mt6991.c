@@ -3,6 +3,7 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 #include <linux/kernel.h>
+#include <linux/of.h>
 
 #include "uarthub_drv_core.h"
 #include "uarthub_drv_export.h"

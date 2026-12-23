@@ -12,6 +12,7 @@
 
 #include "btif_dma_priv.h"
 #include "mtk_btif.h"
+#include <linux/of.h>
 
 #define DMA_USER_ID "btif_driver"
 

@@ -6,6 +6,7 @@
 #define DFT_TAG "[CONN_MD_DMP]"
 
 #include "conn_md_log.h"
+#include <linux/vmalloc.h>
 #include "conn_md_dump.h"
 
 struct conn_md_dmp_msg_log *conn_md_dmp_init(void)

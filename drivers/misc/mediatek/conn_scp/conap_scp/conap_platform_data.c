@@ -8,6 +8,7 @@
 #include <linux/of_device.h>
 #include <linux/types.h>
 #include "conap_platform_data.h"
+#include <linux/platform_device.h>
 
 #define CONNSCP_DEFAULT_MAX_MSG_SIZE	1024
 

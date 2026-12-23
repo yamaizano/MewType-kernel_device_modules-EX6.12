@@ -6,6 +6,8 @@
 #ifndef __CONAP_SCP_PLATFORM_DATA_H__
 #define __CONAP_SCP_PLATFORM_DATA_H__
 
+
+struct platform_device;
 #include <linux/of.h>
 #include <linux/platform_device.h>
 

@@ -6,6 +6,8 @@
 #ifndef UARTHUB_DRV_CORE_H
 #define UARTHUB_DRV_CORE_H
 
+
+struct platform_device;
 #include "common_def_id.h"
 #include <linux/platform_device.h>
 #include <linux/types.h>

@@ -6,6 +6,8 @@
 #ifndef MT6991_H
 #define MT6991_H
 
+
+struct platform_device;
 #define MT6991_UARTHUB_DUMP_VERSION    "20230807"
 
 #define UARTHUB_SUPPORT_FPGA           0

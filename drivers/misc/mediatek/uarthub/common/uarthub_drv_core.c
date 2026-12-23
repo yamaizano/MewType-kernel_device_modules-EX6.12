@@ -3,6 +3,7 @@
  * Copyright (c) 2022 MediaTek Inc.
  */
 #include <linux/kernel.h>
+#include <linux/of.h>
 
 #include "uarthub_drv_core.h"
 #include "uarthub_drv_export.h"
@@ -32,6 +33,7 @@
 #include <linux/ratelimit.h>
 #include <linux/sched/clock.h>
 #include <linux/timer.h>
+#include <linux/platform_device.h>
 
 struct uarthub_ops_struct *g_plat_ic_ops;
 struct uarthub_core_ops_struct *g_plat_ic_core_ops;
@@ -64,7 +66,7 @@ struct mutex g_uarthub_reset_lock;
 #define ISR_CLEAR_ALL_IRQ 1
 
 static int mtk_uarthub_probe(struct platform_device *pdev);
-static int mtk_uarthub_remove(struct platform_device *pdev);
+static void mtk_uarthub_remove(struct platform_device *pdev);
 static int mtk_uarthub_suspend(struct device *dev);
 static int mtk_uarthub_resume(struct device *dev);
 static int uarthub_core_init(void);
@@ -147,7 +149,7 @@ static int mtk_uarthub_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_uarthub_remove(struct platform_device *pdev)
+static void mtk_uarthub_remove(struct platform_device *pdev)
 {
 	pr_info("[%s] DO UARTHUB REMOVE\n", __func__);
 
@@ -158,7 +160,7 @@ static int mtk_uarthub_remove(struct platform_device *pdev)
 		g_uarthub_pdev = NULL;
 
 	atomic_set(&g_uarthub_probe_called, 0);
-	return 0;
+	return;
 }
 
 static int mtk_uarthub_resume(struct device *dev)

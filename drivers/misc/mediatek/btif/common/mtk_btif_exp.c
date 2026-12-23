@@ -10,6 +10,7 @@
 
 /*#include "mtk_btif_exp.h"*/
 #include "mtk_btif.h"
+#include <linux/vmalloc.h>
 
 /*---------------------------------Function----------------------------------*/
 

@@ -7,6 +7,7 @@
 /*                     E X T E R N A L   R E F E R E N C E S                   */
 /*******************************************************************************/
 #include <linux/cdev.h>
+#include <linux/vmalloc.h>
 #include <linux/device.h>
 #include <linux/delay.h>
 #include <linux/io.h>

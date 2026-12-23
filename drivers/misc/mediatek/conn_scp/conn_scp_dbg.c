@@ -4,6 +4,7 @@
  */
 
 #include <linux/io.h>
+#include <linux/vmalloc.h>
 #include <linux/uaccess.h>
 #include <linux/proc_fs.h>
 #include "aoltest_core.h"

@@ -6,6 +6,8 @@
 #ifndef __HAL_BTIF_PUB_H_
 #define __HAL_BTIF_PUB_H_
 
+
+struct platform_device;
 #include "plat_common.h"
 
 /*Enum Defination*/

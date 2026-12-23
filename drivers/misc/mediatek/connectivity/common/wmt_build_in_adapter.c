@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 #include <linux/kernel.h>
+#include <linux/of.h>
 
 #include "wmt_build_in_adapter.h"
 #include <linux/string.h>
