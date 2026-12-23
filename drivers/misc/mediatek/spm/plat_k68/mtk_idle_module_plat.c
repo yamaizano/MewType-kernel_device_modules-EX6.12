@@ -9,6 +9,7 @@
 #include "mtk_idle_module_plat.h"
 #include "mtk_idle_profile.h"
 #include <linux/module.h>
+#include <linux/of.h>
 
 static int mtk_idle_module_get_init_data(struct mtk_idle_init_data *pData)
 {

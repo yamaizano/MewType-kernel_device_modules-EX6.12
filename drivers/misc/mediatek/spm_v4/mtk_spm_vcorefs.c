@@ -4,6 +4,7 @@
  */
 
 #include <linux/init.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/mfd/mt6397/core.h>
 #include <linux/of_platform.h>
@@ -43,6 +44,7 @@
 #include <linux/io.h>
 #if IS_ENABLED(CONFIG_MTK_MMDVFS)
 #include <mmdvfs_mgr.h>
+#include <linux/platform_device.h>
 #endif
 
 #define is_dvfs_in_progress()    (spm_read(DVFSRC_LEVEL) & 0xFFFF)

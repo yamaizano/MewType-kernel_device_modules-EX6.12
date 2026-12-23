@@ -18,6 +18,8 @@
 #include <soc/mediatek/mmdvfs_v3.h>
 
 #include <mt-plat/mtk-vmm-notifier.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 
 #define ISP_LOGI(fmt, args...) \

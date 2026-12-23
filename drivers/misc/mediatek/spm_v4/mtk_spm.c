@@ -51,6 +51,7 @@
 #endif
 /* TODO: fix */
 #if !defined(SPM_K414_EARLY_PORTING)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -438,9 +439,9 @@ static int spm_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int spm_remove(struct platform_device *pdev)
+static void spm_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id spm_of_ids[] = {

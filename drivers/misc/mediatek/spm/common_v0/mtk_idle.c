@@ -18,6 +18,7 @@
 #include "mtk_idle_fs/mtk_idle_sysfs.h"
 
 #include "mtk_lp_dts.h"
+#include <linux/of.h>
 /* Change sodi3 */
 bool mtk_idle_screen_off_sodi3 = MTK_IDLE_ADJUST_CHECK_ORDER ? 1 : 0;
 struct timespec64 pre_dpidle_time;

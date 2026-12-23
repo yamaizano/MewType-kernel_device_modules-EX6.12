@@ -6,6 +6,8 @@
 #ifndef __MTK_SPM_INTERNAL_H__
 #define __MTK_SPM_INTERNAL_H__
 
+
+struct platform_device;
 #include <linux/kernel.h>
 #include <linux/spinlock.h>
 #include <linux/io.h>

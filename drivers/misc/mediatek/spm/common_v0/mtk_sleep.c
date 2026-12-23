@@ -21,6 +21,7 @@
 #include "mtk_mcdi_api.h"
 
 #include "mtk_lp_dts.h"
+#include <linux/of.h>
 static DEFINE_SPINLOCK(slp_lock);
 
 unsigned long slp_dp_cnt[NR_CPUS] = {0};
