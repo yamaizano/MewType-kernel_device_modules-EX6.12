@@ -11,6 +11,8 @@
 #ifndef __MTK_SRCLKEN_RC_HW_H__
 #define __MTK_SRCLKEN_RC_HW_H__
 
+
+struct platform_device;
 #define SRCLKEN_DBG				0
 #define RC_GPIO_DBG_ENABLE			0
 

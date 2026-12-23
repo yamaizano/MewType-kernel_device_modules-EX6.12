@@ -19,6 +19,7 @@
 #include "mtk-srclken-rc.h"
 #include "mtk-srclken-rc-common.h"
 #include "mtk-srclken-rc-hw.h"
+#include <linux/of.h>
 
 bool is_srclken_initiated;
 

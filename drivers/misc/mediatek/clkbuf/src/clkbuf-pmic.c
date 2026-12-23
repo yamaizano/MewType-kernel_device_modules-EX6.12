@@ -15,6 +15,7 @@
 #include "clkbuf-util.h"
 #include "clkbuf-ctrl.h"
 #include "clkbuf-pmic.h"
+#include <linux/of_platform.h>
 
 struct match_pmic {
 	char *name;

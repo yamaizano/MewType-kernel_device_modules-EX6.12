@@ -14,6 +14,7 @@
 #include "clkbuf-util.h"
 #include "clkbuf-ctrl.h"
 #include "srclken.h"
+#include <linux/of_platform.h>
 
 struct match_srclken {
 	char *name;

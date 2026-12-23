@@ -14,6 +14,7 @@
 #include "clkbuf-util.h"
 #include "clkbuf-ctrl.h"
 #include "clkbuf-pmif.h"
+#include <linux/of_platform.h>
 
 struct match_pmif {
 	char *name;
