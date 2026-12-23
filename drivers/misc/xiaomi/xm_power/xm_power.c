@@ -15,6 +15,7 @@
 #include <linux/log2.h>
 #include <linux/math64.h>
 #include <linux/module.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/rtc.h>
 #include <linux/rtmutex.h>

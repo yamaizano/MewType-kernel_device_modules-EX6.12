@@ -13,6 +13,7 @@
 #include <linux/memcontrol.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/proc_fs.h>
 #include <linux/rcupdate.h>

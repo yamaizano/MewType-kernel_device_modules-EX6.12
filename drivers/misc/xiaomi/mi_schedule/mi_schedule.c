@@ -14,7 +14,7 @@
 #include <linux/topology.h>
 #include <linux/ktime.h>
 #include <linux/interrupt.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include <trace/hooks/sched.h>
 #include "kernel/sched/sched.h"
 #include "mi_schedule.h"

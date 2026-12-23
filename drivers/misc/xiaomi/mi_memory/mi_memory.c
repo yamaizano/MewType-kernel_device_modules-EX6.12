@@ -25,7 +25,7 @@
 #include <linux/sysfs.h>
 #include <linux/workqueue.h>
 
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 
 #include <scsi/scsi_cmnd.h>
 #include <scsi/scsi_common.h>

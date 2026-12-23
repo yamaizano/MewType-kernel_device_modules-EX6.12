@@ -639,7 +639,7 @@ static int gpio_mi_t1_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int gpio_mi_t1_remove(struct platform_device *pdev)
+static void gpio_mi_t1_remove(struct platform_device *pdev)
 {
 	struct mi_t1_gpio_data *mi_t1_data = platform_get_drvdata(pdev);
        remove_proc_entry(MI_T1_GPIO_PROC_NAME,NULL);
@@ -648,7 +648,7 @@ static int gpio_mi_t1_remove(struct platform_device *pdev)
 
 	mutex_destroy(&mi_t1_data->lock);
 
-	return 0;
+	return;
 }
 
 

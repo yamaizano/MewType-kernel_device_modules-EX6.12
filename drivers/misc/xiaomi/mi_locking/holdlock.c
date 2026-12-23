@@ -72,8 +72,8 @@ bool xm_stack_trace_record_for_opt_lock(struct task_struct* tsk, struct xm_stack
 	if (nr_stack_entries >= MAX_STACE_TRACE_ENTRIES)
 		return false;
 
-	strlcpy(stack_trace->curr_comms[nr_stack_entries], current->comm, TASK_COMM_LEN);
-	strlcpy(stack_trace->parent_comms[nr_stack_entries], current->group_leader->comm, TASK_COMM_LEN);
+	strscpy(stack_trace->curr_comms[nr_stack_entries], current->comm, TASK_COMM_LEN);
+	strscpy(stack_trace->parent_comms[nr_stack_entries], current->group_leader->comm, TASK_COMM_LEN);
 	stack_trace->pids[nr_stack_entries] = tsk->pid;
 	stack_trace->duration[nr_stack_entries] = duration;
 	stack_trace->timestamp[nr_stack_entries] = sched_clock();
