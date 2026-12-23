@@ -19,7 +19,7 @@ TRACE_EVENT(swpm_power_idx,
 		__string(power_idx_str, power_idx)
 	),
 	TP_fast_assign(
-		__assign_str(power_idx_str, power_idx);
+		__assign_str(power_idx_str);
 	),
 	TP_printk("%s", __get_str(power_idx_str))
 );

@@ -6,6 +6,8 @@
 #ifndef __MT_PWM_HAL_PUB_H__
 #define __MT_PWM_HAL_PUB_H__
 
+
+struct platform_device;
 #include <linux/types.h>
 #include <linux/platform_device.h>
 

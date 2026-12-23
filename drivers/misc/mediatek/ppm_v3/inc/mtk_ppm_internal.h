@@ -6,6 +6,8 @@
 #ifndef __MT_PPM_INTERNAL_H__
 #define __MT_PPM_INTERNAL_H__
 
+
+struct platform_device;
 #ifdef __cplusplus
 extern "C" {
 #endif
