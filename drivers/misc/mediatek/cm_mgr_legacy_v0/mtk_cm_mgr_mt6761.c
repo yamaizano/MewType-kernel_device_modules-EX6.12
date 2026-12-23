@@ -1352,7 +1352,7 @@ ERROR:
 	return ret;
 }
 
-static int platform_cm_mgr_remove(struct platform_device *pdev)
+static void platform_cm_mgr_remove(struct platform_device *pdev)
 {
 	cm_mgr_work_ready = 0;
 
@@ -1362,7 +1362,7 @@ static int platform_cm_mgr_remove(struct platform_device *pdev)
 	kfree(cm_mgr_cpu_opp_to_dram);
 	kfree(cm_mgr_buf);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id platform_cm_mgr_of_match[] = {
