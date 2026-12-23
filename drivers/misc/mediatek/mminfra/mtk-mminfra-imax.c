@@ -15,6 +15,8 @@
 #include <iommu_debug.h>
 
 #include "cmdq-util.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define mminfra_read(addr)			readl_relaxed(addr)
 #define mminfra_write(addr, val)		writel(val, addr)

@@ -1,3 +1,4 @@
+#include <linux/vmalloc.h>
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2020 MediaTek Inc.

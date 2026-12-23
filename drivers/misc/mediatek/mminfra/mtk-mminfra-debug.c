@@ -38,6 +38,8 @@
 
 #include "mtk-mminfra-debug.h"
 #include "mtk-hw-semaphore.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define MMINFRA_MAX_CLK_NUM	(4)
 #define MAX_SMI_COMM_NUM	(3)

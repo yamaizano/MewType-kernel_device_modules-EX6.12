@@ -4,6 +4,8 @@
  * Author: Ming-Fan Chen <ming-fan.chen@mediatek.com>
  */
 #include <linux/debugfs.h>
+#include <linux/of.h>
+#include <linux/version.h>
 #include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/limits.h>
@@ -28,6 +30,7 @@
 //#include <dt-bindings/memory/mtk-smi-larb-port.h>
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_ARM_SMMU_V3)
 #include <mtk-smmu-v3.h>
+#include <linux/of.h>
 #endif
 
 #define DRV_NAME	"mtk-smi-dbg"
@@ -1274,10 +1277,16 @@ static void smi_dbg_init_v2(struct mtk_smi_dbg_node *node)
 {
 	u32 id, i = 0;
 	struct device *dev = node->dev;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 	struct property *prop;
 	const __be32 *cur;
+#endif
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+	of_property_for_each_u32(dev->of_node, "smi-user-id", id) {
+#else
 	of_property_for_each_u32(dev->of_node, "smi-user-id", prop, cur, id) {
+#endif
 		if (i == ARRAY_SIZE(node->user)) {
 			dev_notice(dev, "%s: user exceed max limit!\n", __func__);
 			break;
