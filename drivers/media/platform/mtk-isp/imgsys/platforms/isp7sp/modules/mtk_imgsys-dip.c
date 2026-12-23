@@ -13,6 +13,7 @@
 #include <linux/remoteproc.h>
 #include "mtk_imgsys-dip.h"
 #include "mtk-hcp.h"
+#include <linux/of.h>
 
 const struct mtk_imgsys_init_array mtk_imgsys_dip_init_ary[] = {
 	{0x0AC, 0x80000000}, /* DIPCTL_D1A_DIPCTL_INT2_EN */

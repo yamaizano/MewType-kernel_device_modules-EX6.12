@@ -9,6 +9,8 @@
 #ifndef _MTK_DIP_DEV_H_
 #define _MTK_DIP_DEV_H_
 
+
+struct platform_device;
 #include <linux/completion.h>
 #include <linux/types.h>
 #include <linux/time.h>

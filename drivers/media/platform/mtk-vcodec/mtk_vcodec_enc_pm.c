@@ -5,6 +5,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/clk-provider.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
@@ -35,6 +36,8 @@
 
 #if IS_ENABLED(CONFIG_MTK_EMI) && !IS_ENABLED(CONFIG_MTK_EMI_LEGACY)
 #include "emi.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 /*

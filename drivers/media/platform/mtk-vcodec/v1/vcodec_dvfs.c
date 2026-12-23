@@ -6,6 +6,7 @@
 
 
 #include <linux/time.h>
+#include <linux/vmalloc.h>
 #include <linux/ktime.h>
 #include <linux/timekeeping.h>
 #include <linux/types.h>

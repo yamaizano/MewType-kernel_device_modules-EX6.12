@@ -24,6 +24,7 @@
 #define M4U_PORT_DUMMY_LITE (2)
 
 #include "mtk_imgsys-wpe.h"
+#include <linux/of.h>
 
 #define WPE_A_BASE        (0x15200000)
 const unsigned int mtk_imgsys_wpe_base_ofst[] = {0x0, 0x300000, 0x400000};

@@ -10,6 +10,7 @@
 #include <linux/platform_device.h>
 #include "./platforms/isp7sp/mtk_imgsys-data-7sp.h"
 #include "mtk_imgsys-probe.h"
+#include <linux/of.h>
 
 static const struct dev_pm_ops mtk_imgsys_pm_ops = {
 	SET_RUNTIME_PM_OPS(mtk_imgsys_runtime_suspend,

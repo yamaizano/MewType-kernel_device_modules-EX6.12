@@ -36,6 +36,7 @@
 #include "mtk-smmu-v3.h"
 
 #include <linux/dma-buf.h>
+#include <linux/of.h>
 
 static struct mtk_jpeg_fmt mtk_jpeg_enc_formats[] = {
 	{
@@ -929,7 +930,7 @@ static int mtk_jpeg_qbuf(struct file *file, void *priv, struct v4l2_buffer *buf)
 	}
 
 	vq = v4l2_m2m_get_vq(fh->m2m_ctx, buf->type);
-	if (buf->index >= vq->num_buffers) {
+	if (buf->index >= vq->max_num_buffers) {
 		pr_info("%s %d buf num is over %d\n", __func__, __LINE__, buf->index);
 		return -EINVAL;
 	}
@@ -2244,7 +2245,7 @@ err_req_irq:
 	return ret;
 }
 
-static int mtk_jpeg_remove(struct platform_device *pdev)
+static void mtk_jpeg_remove(struct platform_device *pdev)
 {
 	struct mtk_jpeg_dev *jpeg = platform_get_drvdata(pdev);
 
@@ -2255,7 +2256,7 @@ static int mtk_jpeg_remove(struct platform_device *pdev)
 	v4l2_device_unregister(&jpeg->v4l2_dev);
 	mtk_jpeg_clk_release(jpeg);
 
-	return 0;
+	return;
 }
 
 static __maybe_unused int mtk_jpeg_pm_suspend(struct device *dev)

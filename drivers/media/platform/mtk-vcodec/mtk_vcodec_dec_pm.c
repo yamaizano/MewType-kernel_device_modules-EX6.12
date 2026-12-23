@@ -5,6 +5,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/clk-provider.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
@@ -28,6 +29,8 @@
 
 #if IS_ENABLED(CONFIG_MTK_IOMMU_MISC_DBG)
 #include "iommu_debug.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 static char *dec_port_name[NUM_MAX_VDEC_M4U_PORT+1] = {

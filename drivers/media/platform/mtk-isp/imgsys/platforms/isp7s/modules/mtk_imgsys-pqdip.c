@@ -19,6 +19,7 @@
 // Local header file
 #include "mtk_imgsys-pqdip.h"
 #include "mtk-hcp.h"
+#include <linux/of.h>
 
 /********************************************************************
  * Global Define

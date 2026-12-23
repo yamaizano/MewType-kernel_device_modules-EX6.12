@@ -8,6 +8,8 @@
 #ifndef _MTK_VCODEC_DRV_H_
 #define _MTK_VCODEC_DRV_H_
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/videodev2.h>
 #include <linux/semaphore.h>

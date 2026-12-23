@@ -34,6 +34,7 @@
 #include "mtk_aie.h"
 #include "mtk_dma_contig.h"
 #include "mem/aie_videobuf2-dma-contig.h"
+#include <linux/of.h>
 
 #define FLD
 #define AIE_QOS_MAX 4
@@ -1529,11 +1530,8 @@ static int mtk_aie_probe(struct platform_device *pdev)
 			return -ENOMEM;
 	}
 
-	if (dev->dma_parms) {
-		ret = dma_set_max_seg_size(dev, UINT_MAX);
-		if (ret)
-			dev_info(dev, "Failed to set DMA segment size\n");
-	}
+	if (dev->dma_parms)
+		dma_set_max_seg_size(dev, UINT_MAX);
 
 	dev_set_drvdata(dev, fd);
 	fd->dev = dev;
@@ -1646,7 +1644,7 @@ err_destroy_mutex:
 	return ret;
 }
 
-static int mtk_aie_remove(struct platform_device *pdev)
+static void mtk_aie_remove(struct platform_device *pdev)
 {
 	struct mtk_aie_dev *fd = dev_get_drvdata(&pdev->dev);
 
@@ -1660,7 +1658,7 @@ static int mtk_aie_remove(struct platform_device *pdev)
 	fd->frame_done_wq = NULL;
 	mutex_destroy(&fd->vfd_lock);
 
-	return 0;
+	return;
 }
 
 static int mtk_aie_runtime_suspend(struct device *dev)

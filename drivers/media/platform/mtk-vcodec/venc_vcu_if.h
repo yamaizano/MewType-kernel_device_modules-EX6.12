@@ -7,6 +7,8 @@
 #ifndef _VENC_VCU_IF_H_
 #define _VENC_VCU_IF_H_
 
+
+struct platform_device;
 #include "mtk_vcu.h"
 #include "mtk_vcodec_drv.h"
 #include "venc_ipi_msg.h"

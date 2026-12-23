@@ -14,6 +14,7 @@
 #include "mtk_imgsys-debug.h"
 /* TODO */
 #include "smi.h"
+#include <linux/of.h>
 
 #define DL_CHECK_ENG_NUM 11
 #define WPE_HW_SET    3

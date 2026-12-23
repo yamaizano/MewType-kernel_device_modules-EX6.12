@@ -5,6 +5,8 @@
 #ifndef __MTK_AIE_H__
 #define __MTK_AIE_H__
 
+
+struct platform_device;
 #include <linux/completion.h>
 #include <linux/io.h>
 #include <linux/platform_device.h>

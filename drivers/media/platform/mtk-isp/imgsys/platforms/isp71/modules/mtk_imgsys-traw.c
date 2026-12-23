@@ -23,6 +23,7 @@
 
 // Local header file
 #include "mtk_imgsys-traw.h"
+#include <linux/of.h>
 
 /********************************************************************
  * Global Define

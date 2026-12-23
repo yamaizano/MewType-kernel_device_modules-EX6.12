@@ -20,6 +20,7 @@
 
 // Local header file
 #include "mtk_imgsys-adl.h"
+#include <linux/of.h>
 
 static bool have_adl;
 static void __iomem *g_adl_a_va;

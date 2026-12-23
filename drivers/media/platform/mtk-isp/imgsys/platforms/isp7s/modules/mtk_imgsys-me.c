@@ -25,6 +25,7 @@
 #include <dt-bindings/memory/mt6985-larb-port.h>
 #elif defined(WPE_TF_DUMP_7S_2)
 #include <dt-bindings/memory/mt6886-larb-port.h>
+#include <linux/of.h>
 #endif
 
 

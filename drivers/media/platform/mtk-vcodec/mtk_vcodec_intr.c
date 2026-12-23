@@ -10,6 +10,7 @@
 
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
+#include <linux/platform_device.h>
 
 int g_dec_irq[MTK_VDEC_IRQ_NUM] = { 0 };
 

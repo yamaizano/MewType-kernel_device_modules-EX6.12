@@ -15,6 +15,7 @@
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
 #include <linux/iommu.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/delay.h>
 #include <linux/suspend.h>
@@ -32,6 +33,7 @@
 #include "mtk-smmu-v3.h"
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
 #include "vcp_status.h"
+#include <linux/platform_device.h>
 #endif
 
 module_param(mtk_v4l2_dbg_level, int, 0644);
@@ -672,11 +674,8 @@ static int mtk_vcodec_dec_probe(struct platform_device *pdev)
 		pdev->dev.dma_parms =
 			devm_kzalloc(dev->smmu_dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
-	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(dev->smmu_dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			dev_info(&pdev->dev, "Failed to set DMA segment size\n");
-	}
+	if (pdev->dev.dma_parms)
+		dma_set_max_seg_size(dev->smmu_dev, (unsigned int)DMA_BIT_MASK(34));
 
 	mtk_vdec_translation_fault_callback_setting(dev);
 #endif
@@ -784,7 +783,7 @@ static const struct of_device_id mtk_vcodec_match[] = {
 
 MODULE_DEVICE_TABLE(of, mtk_vcodec_match);
 
-static int mtk_vcodec_dec_remove(struct platform_device *pdev)
+static void mtk_vcodec_dec_remove(struct platform_device *pdev)
 {
 	struct mtk_vcodec_dev *dev = platform_get_drvdata(pdev);
 
@@ -815,7 +814,7 @@ static int mtk_vcodec_dec_remove(struct platform_device *pdev)
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
 	vdec_vcp_remove(dev);
 #endif
-	return 0;
+	return;
 }
 
 static const struct dev_pm_ops mtk_vcodec_dec_pm_ops = {

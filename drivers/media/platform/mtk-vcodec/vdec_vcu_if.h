@@ -7,6 +7,8 @@
 #ifndef _VDEC_VCU_IF_H_
 #define _VDEC_VCU_IF_H_
 
+
+struct platform_device;
 #include <linux/dma-buf.h>
 #include "mtk_vcu.h"
 #include "vdec_ipi_msg.h"

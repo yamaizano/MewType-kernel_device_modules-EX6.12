@@ -5,6 +5,7 @@
  */
 
 #include <linux/of_address.h>
+#include <linux/vmalloc.h>
 #include <linux/of_platform.h>
 #include <soc/mediatek/smi.h>
 #include <linux/slab.h>
@@ -26,6 +27,8 @@
 //#include <linux/interconnect-provider.h>
 #include "mtk-interconnect.h"
 #include "vcodec_bw.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 //#define VDEC_PRINT_DTS_INFO
 #if DEC_EMI_BW

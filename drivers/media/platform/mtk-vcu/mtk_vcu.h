@@ -7,6 +7,8 @@
 #ifndef MTK_VCU_H
 #define MTK_VCU_H
 
+
+struct platform_device;
 #include <aee.h>
 #include <linux/fdtable.h>
 #include <linux/platform_device.h>

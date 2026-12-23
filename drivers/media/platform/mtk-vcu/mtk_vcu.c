@@ -6,6 +6,7 @@
 
 #include <asm/cacheflush.h>
 #include <linux/cdev.h>
+#include <linux/vmalloc.h>
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
 #include <linux/file.h>
@@ -29,6 +30,7 @@
 #include <linux/compat.h>
 #include <linux/freezer.h>
 #include <linux/pm_runtime.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/soc/mediatek/mtk-cmdq-ext.h>
 #include <linux/mailbox/mtk-cmdq-mailbox-ext.h>
@@ -49,6 +51,8 @@
 #include "vcp_status.h"
 #include "mtk_heap.h"
 #include "iommu_pseudo.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /**
  * VCU (Video Communication/Controller Unit) is a tiny processor
@@ -3128,11 +3132,8 @@ static int mtk_vcu_probe(struct platform_device *pdev)
 		pdev->dev.dma_parms =
 			devm_kzalloc(&pdev->dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
-	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			dev_info(&pdev->dev, "Failed to set DMA segment size\n");
-	}
+	if (pdev->dev.dma_parms)
+		dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
 #endif
 
 	if (vcuid == 2)
@@ -3418,7 +3419,7 @@ static const struct of_device_id mtk_vcu_match[] = {
 
 MODULE_DEVICE_TABLE(of, mtk_vcu_match);
 
-static int mtk_vcu_remove(struct platform_device *pdev)
+static void mtk_vcu_remove(struct platform_device *pdev)
 {
 	struct mtk_vcu *vcu = platform_get_drvdata(pdev);
 
@@ -3432,7 +3433,7 @@ static int mtk_vcu_remove(struct platform_device *pdev)
 	cdev_del(vcu->vcu_cdev);
 	unregister_chrdev_region(vcu->vcu_devno, 1);
 
-	return 0;
+	return;
 }
 
 static const struct dev_pm_ops mtk_vcu_pm_ops = {
@@ -3499,11 +3500,8 @@ static int mtk_vcu_io_probe(struct platform_device *pdev)
 		pdev->dev.dma_parms =
 			devm_kzalloc(&pdev->dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
-	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			dev_info(&pdev->dev, "Failed to set DMA segment size\n");
-	}
+	if (pdev->dev.dma_parms)
+		dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
 #endif
 
 	dev_dbg(dev, "[VCU][IO] initialization completed\n");
@@ -3517,9 +3515,9 @@ static const struct of_device_id mtk_vcu_io_match[] = {
 
 MODULE_DEVICE_TABLE(of, mtk_vcu_io_match);
 
-static int mtk_vcu_io_remove(struct platform_device *pdev)
+static void mtk_vcu_io_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static struct platform_driver mtk_vcu_io_driver = {

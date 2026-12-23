@@ -8,6 +8,8 @@
 #ifndef __MTK_IMG_TRACE_H__
 #define __MTK_IMG_TRACE_H__
 
+
+struct platform_device;
 int mtk_imgsys_runtime_resume(struct device *dev);
 int mtk_imgsys_runtime_suspend(struct device *dev);
 

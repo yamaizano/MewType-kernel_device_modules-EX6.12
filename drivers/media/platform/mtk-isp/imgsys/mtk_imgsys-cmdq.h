@@ -8,6 +8,8 @@
 #ifndef _MTK_IMGSYS_CMDQ_H_
 #define _MTK_IMGSYS_CMDQ_H_
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-cmdq-ext.h>
 #include <linux/dma-fence.h>

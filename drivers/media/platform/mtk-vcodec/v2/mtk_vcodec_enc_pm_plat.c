@@ -4,6 +4,8 @@
  * Author: Tiffany Lin <tiffany.lin@mediatek.com>
  */
 #include <linux/module.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
@@ -37,6 +39,8 @@
 
 #if IS_ENABLED(CONFIG_MTK_TASK_TURBO)
 #include "task_turbo_v.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 //#define VENC_PRINT_DTS_INFO

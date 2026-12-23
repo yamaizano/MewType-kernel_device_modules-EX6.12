@@ -5,6 +5,8 @@
  */
 
 #include <linux/of_address.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <linux/delay.h>
@@ -34,6 +36,8 @@
 #include "mtk-interconnect.h"
 #include "vcodec_bw.h"
 #include "mtk-smi-dbg.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 //#define VENC_PRINT_DTS_INFO

@@ -6,6 +6,7 @@
 */
 
 #include <linux/module.h>
+#include <linux/vmalloc.h>
 #include <linux/dma-resv.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
@@ -25,6 +26,7 @@
 #include "vdec_drv_if.h"
 #include "venc_drv_if.h"
 #include "group.h"
+#include <linux/of.h>
 
 #define LOG_PARAM_INFO_SIZE 64
 #define MAX_SUPPORTED_LOG_PARAMS_COUNT 12
