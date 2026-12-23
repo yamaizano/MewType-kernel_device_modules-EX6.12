@@ -20,6 +20,7 @@
 #include "mtk_cpufreq_platform.h"
 #include "../mtk_cpufreq_hybrid.h"
 #include <mtk_ppm_api.h>
+#include <linux/platform_device.h>
 
 static struct regulator *regulator_proc1;
 static struct regulator *regulator_proc2;

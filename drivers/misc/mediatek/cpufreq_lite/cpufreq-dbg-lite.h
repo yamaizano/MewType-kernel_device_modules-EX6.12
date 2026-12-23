@@ -1,3 +1,4 @@
+struct platform_device;
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * cpufreq-dbg-lite.c - eem debug driver

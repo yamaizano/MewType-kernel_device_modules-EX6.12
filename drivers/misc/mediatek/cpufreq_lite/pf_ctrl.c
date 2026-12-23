@@ -20,6 +20,7 @@
 
 #define CREATE_TRACE_POINTS
 #include "pf_ctrl_trace.h"
+#include <linux/of.h>
 
 #define DEFAULT_PF_MIN_FREQ		1000000
 #define DEFAULT_PF_MAX_FREQ		1500000

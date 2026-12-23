@@ -30,6 +30,7 @@
 #include "cpufreq-dbg-lite.h"
 #include "sugov/cpufreq.h"
 #include "pf_ctrl.h"
+#include <linux/of.h>
 
 #ifdef pr_fmt
 #undef pr_fmt

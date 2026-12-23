@@ -19,6 +19,7 @@
 
 #include "mtk_cpufreq_platform.h"
 #include "../mtk_cpufreq_hybrid.h"
+#include <linux/platform_device.h>
 
 
 static struct regulator *regulator_proc1;

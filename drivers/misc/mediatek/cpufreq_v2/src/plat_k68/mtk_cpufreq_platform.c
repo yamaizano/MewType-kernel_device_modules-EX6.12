@@ -19,6 +19,7 @@
 #include "../mtk_cpufreq_hybrid.h"
 /* #include "mt-plat/mtk_devinfo.h" */	//not ready
 #include <linux/nvmem-consumer.h>
+#include <linux/platform_device.h>
 static struct regulator *regulator_proc11;
 static struct regulator *regulator_proc12;
 static struct regulator *regulator_sram11;

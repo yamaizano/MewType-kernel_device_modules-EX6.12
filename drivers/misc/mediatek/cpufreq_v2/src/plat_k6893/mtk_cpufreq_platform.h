@@ -6,6 +6,8 @@
 #ifndef __MTK_CPUFREQ_PLATFORM_H__
 #define __MTK_CPUFREQ_PLATFORM_H__
 
+
+struct platform_device;
 #include "mtk_cpufreq_internal.h"
 
 #define GOV_PER_POLICY

@@ -5,6 +5,7 @@
 
 /* system includes */
 #include <linux/kernel.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/sched.h>
 #include <linux/init.h>
@@ -83,6 +84,7 @@ __weak unsigned int cpumssv_get_state(void) { return 0; }
 
 #ifdef HYBRID_CPU_DVFS
 #include <linux/of_address.h>
+#include <linux/of.h>
 u32 *g_dbg_repo;
 static u32 dvfsp_probe_done;
 void __iomem *log_repo;
@@ -982,9 +984,9 @@ static int _mt_dvfsp_pdrv_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int _mt_dvfsp_pdrv_remove(struct platform_device *pdev)
+static void _mt_dvfsp_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

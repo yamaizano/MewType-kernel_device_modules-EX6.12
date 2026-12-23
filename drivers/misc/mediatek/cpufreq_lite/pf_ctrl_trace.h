@@ -43,7 +43,7 @@ TRACE_EVENT(set_pf_ctrl_enable,
 		__entry->pf_ctrl_enable = pf_ctrl_enable;
 		__entry->enable = enable;
 		__entry->user = user;
-		__assign_str(caller, caller);
+		__assign_str(caller);
 	),
 	TP_printk("pf_ctrl_enable=%d enable=%d user=%u caller=%s",
 		__entry->pf_ctrl_enable,
