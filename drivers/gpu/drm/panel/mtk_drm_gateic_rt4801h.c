@@ -7,6 +7,7 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include "mtk_drm_gateic.h"
+#include <linux/of.h>
 
 struct mtk_gateic_data ctx_rt4801h;
 
@@ -265,11 +266,11 @@ error:
 	return ret;
 }
 
-static int rt4801h_drv_remove(struct platform_device *pdev)
+static void rt4801h_drv_remove(struct platform_device *pdev)
 {
 	DDPMSG("%s\n", __func__);
 
-	return 0;
+	return;
 }
 
 

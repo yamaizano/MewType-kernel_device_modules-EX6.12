@@ -36,6 +36,7 @@
 #include "../mediatek/mediatek_v2/mtk_corner_pattern/mtk_data_hw_roundedpattern.h"
 #endif
 #include "panel-samsung-op-cmd.h"
+#include <linux/of.h>
 
 #define HFP (40)
 #define HSA (10)

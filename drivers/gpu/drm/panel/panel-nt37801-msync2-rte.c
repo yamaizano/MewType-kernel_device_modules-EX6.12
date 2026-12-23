@@ -41,6 +41,7 @@
  ****************TPS65132***********/
 #include <linux/i2c-dev.h>
 #include <linux/i2c.h>
+#include <linux/of.h>
 //#include "lcm_i2c.h"
 
 static char bl_tb0[] = {0x51, 0x3, 0xff};

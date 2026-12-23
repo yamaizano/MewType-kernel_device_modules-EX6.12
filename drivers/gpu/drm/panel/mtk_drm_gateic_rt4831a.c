@@ -4,11 +4,13 @@
  */
 
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include "mtk_drm_gateic.h"
 #if IS_ENABLED(CONFIG_LEDS_MTK)
 #include <linux/leds-mtk.h>
+#include <linux/of.h>
 #define LEDS_BRIGHTNESS_CHANGED
 #endif
 
@@ -474,14 +476,14 @@ error:
 	return ret;
 }
 
-static int rt4831a_drv_remove(struct platform_device *pdev)
+static void rt4831a_drv_remove(struct platform_device *pdev)
 {
 	DDPMSG("%s\n", __func__);
 #ifdef LEDS_BRIGHTNESS_CHANGED
 	mtk_leds_unregister_notifier(&rt4831a_leds_init_notifier);
 #endif
 
-	return 0;
+	return;
 }
 
 

@@ -8,6 +8,8 @@
 #include <linux/types.h>
 #include <linux/of.h>
 #include "mtk_drm_panel_helper.h"
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 
 /* parsing of struct mtk_panel_cm_params */
 static void parse_lcm_dsi_cm_params(struct device_node *np,

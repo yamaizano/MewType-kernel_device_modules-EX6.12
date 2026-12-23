@@ -4,6 +4,8 @@
  */
 
 #include "mtk_drm_panel_cust.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static struct cust_lcm_params cust_params;
 static struct cust_lcm_ops_table cust_ops_dsi;
@@ -449,14 +451,14 @@ static int simple_lcm_cust_drv_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int simple_lcm_cust_drv_remove(struct platform_device *pdev)
+static void simple_lcm_cust_drv_remove(struct platform_device *pdev)
 {
 	int ret = 0;
 
 	ret = mtk_simple_lcm_cust_drv_deinit(MTK_LCM_FUNC_DSI);
 
 	DDPMSG("%s, ret:%d\n", __func__, ret);
-	return ret;
+	return;
 }
 
 static const struct of_device_id simple_lcm_cust_of_match[] = {

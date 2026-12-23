@@ -34,6 +34,7 @@
 #endif
 
 #include "panel-ili7838e-dv3-alpha-cmd.h"
+#include <linux/of.h>
 
 
 #define lcm_err(fmt, ...) \

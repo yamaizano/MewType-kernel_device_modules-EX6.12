@@ -47,6 +47,7 @@
 #endif
 #include "include/panel_p10u_42_02_0a_alpha_data.h"
 #include "include/panel-p10u-42-02-0a-dsc-vdo.h"
+#include <linux/of.h>
 extern struct mtk_dsi * mi_get_primary_dsi_display(void);
 static int lcm_panel_poweroff(struct drm_panel *panel);
 static int lcm_panel_poweron(struct drm_panel *panel);

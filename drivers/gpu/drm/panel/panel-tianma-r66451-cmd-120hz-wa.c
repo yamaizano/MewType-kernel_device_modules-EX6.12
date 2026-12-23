@@ -4,6 +4,7 @@
  */
 
 #include <linux/backlight.h>
+#include <linux/of.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_modes.h>
@@ -26,6 +27,7 @@
 #include "../mediatek/mediatek_v2/mtk_drm_graphics_base.h"
 
 #include "include/panel-tianma-r66451-cmd-120hz-wa.h"
+#include <linux/of.h>
 #endif
 
 /* enable this to check panel self -bist pattern */

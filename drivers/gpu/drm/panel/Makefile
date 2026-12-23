@@ -85,18 +85,18 @@ obj-$(CONFIG_DRM_PANEL_TD4160_HKC_HDP_VDO) += panel-td4160-hkc-hdp-dsi-vdo-120hz
 obj-$(CONFIG_DRM_PANEL_TD4160_BOE_HDP_VDO) += panel-ocp2131-i2c.o
 obj-$(CONFIG_DRM_PANEL_TD4160_BOE_HDP_VDO) += panel-td4160-boe-hdp-dsi-vdo-120hz.o
 
-ifneq ($(wildcard $(srctree)/$(src)/k6985v1_64),)
+ifneq ($(wildcard $(src)/k6985v1_64),)
 obj-$(CONFIG_DRM_TD2204_WQHD_AMB678ZY01_S6E3HC3_CMD) += k6985v1_64/td2204-wqhd-amb678zy01-s6e3hc3-cmd.o
 endif
-ifneq ($(wildcard $(srctree)/$(src)/k6985v1_64_alpha),)
+ifneq ($(wildcard $(src)/k6985v1_64_alpha),)
 obj-$(CONFIG_DRM_PANEL_NT37705_ALPHA_CMD) += k6985v1_64_alpha/panel-nt37705-alpha-cmd.o
 endif
-ifneq ($(wildcard $(srctree)/$(src)/k6989v1_64_alpha),)
+ifneq ($(wildcard $(src)/k6989v1_64_alpha),)
 obj-$(CONFIG_DRM_PANEL_ILI7838E_ALPHA_CMD) += k6989v1_64_alpha/panel-ili7838e-alpha-cmd.o
 obj-$(CONFIG_DRM_PANEL_ILI7838E_DV2_ALPHA_CMD) += k6989v1_64_alpha/panel-ili7838e-dv2-alpha-cmd.o
 obj-$(CONFIG_DRM_PANEL_ILI7838E_DV2_SPR_CMD) += k6989v1_64_alpha/panel-ili7838e-dv2-spr-cmd.o
 endif
-ifneq ($(wildcard $(srctree)/$(src)/k6991v1_64_alpha),)
+ifneq ($(wildcard $(src)/k6991v1_64_alpha),)
 obj-$(CONFIG_DRM_PANEL_RM692H5_ALPHA_CMD_SPR) += k6991v1_64_alpha/panel-rm692h5-alpha-cmd-spr.o
 obj-$(CONFIG_DRM_PANEL_NT37707_BOE_FHDPLUS_CMD) += k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd.o
 obj-$(CONFIG_DRM_PANEL_RM692K0_VISIONOX_FHDPLUS_CMD) += k6991v1_64_alpha/panel-rm692k0-visionox-fhdplus-cmd.o

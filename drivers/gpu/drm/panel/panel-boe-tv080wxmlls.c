@@ -4,6 +4,7 @@
  */
 
 #include <linux/backlight.h>
+#include <linux/of.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_modes.h>
@@ -26,6 +27,7 @@
 #include "../mediatek/mediatek_v2/mtk_panel_ext.h"
 #include "../mediatek/mediatek_v2/mtk_log.h"
 #include "../mediatek/mediatek_v2/mtk_drm_graphics_base.h"
+#include <linux/of.h>
 #endif
 
 #define NT50358A_REG_WRITE(add, data) nt50358a_write_byte(add, data)

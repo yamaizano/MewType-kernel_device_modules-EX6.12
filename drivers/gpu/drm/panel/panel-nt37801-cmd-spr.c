@@ -4,6 +4,7 @@
  */
 
 #include <linux/backlight.h>
+#include <linux/of.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_modes.h>
@@ -32,6 +33,7 @@
 #if defined(CONFIG_MTK_PANEL_EXT)
 #include "../mediatek/mediatek_v2/mtk_panel_ext.h"
 #include "../mediatek/mediatek_v2/mtk_drm_graphics_base.h"
+#include <linux/of.h>
 #endif
 
 #ifdef CONFIG_MTK_ROUND_CORNER_SUPPORT

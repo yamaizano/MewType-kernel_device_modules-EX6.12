@@ -30,6 +30,7 @@
 #endif
 
 #include "include/panel-hx-nt37701-dphy-cmd-120hz.h"
+#include <linux/of.h>
 
 static atomic_t current_backlight;
 static int current_fps = 60;

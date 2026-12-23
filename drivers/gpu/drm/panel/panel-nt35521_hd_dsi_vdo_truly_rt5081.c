@@ -4,6 +4,7 @@
  */
 
 #include <linux/backlight.h>
+#include <linux/of.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_modes.h>
@@ -32,6 +33,7 @@
 
 #ifdef CONFIG_MTK_ROUND_CORNER_SUPPORT
 #include "../mediatek/mediatek_v2/mtk_corner_pattern/mtk_data_hw_roundedpattern.h"
+#include <linux/of.h>
 #endif
 
 #define HFP (50)

@@ -4,6 +4,7 @@
  */
 
 #include <linux/ratelimit.h>
+#include <linux/mod_devicetable.h>
 #include "mtk_drm_gateic.h"
 
 /* i2c control start */

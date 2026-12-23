@@ -36,6 +36,7 @@
 #endif
 
 #include <linux/atomic.h>
+#include <linux/of.h>
 
 #define DATA_RATE0		550
 #define DATA_RATE1		1100

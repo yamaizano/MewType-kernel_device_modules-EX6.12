@@ -33,6 +33,7 @@
 /****************TPS65132***********/
 #include <linux/i2c-dev.h>
 #include <linux/i2c.h>
+#include <linux/of.h>
 //#include "lcm_i2c.h"
 
 #define HFP_SUPPORT 0

@@ -26,6 +26,7 @@
 #include "../mediatek/mediatek_v2/mtk_drm_graphics_base.h"
 #endif
 #include "panel-ocp2131-i2c.h"
+#include <linux/of.h>
 
 static unsigned int tran_esd_bl;
 

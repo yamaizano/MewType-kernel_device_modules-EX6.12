@@ -29,6 +29,7 @@
 #include "../mediatek/mediatek_v2/mtk_drm_graphics_base.h"
 #endif
 #include "bridge-serdes-max96789.h"
+#include <linux/of.h>
 
 #define SER_NODE_NAME							"ser"
 #define PANEL_IS_VIRTUAL						"is-virutal"

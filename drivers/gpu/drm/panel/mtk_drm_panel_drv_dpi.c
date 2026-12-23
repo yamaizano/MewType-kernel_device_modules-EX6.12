@@ -4,6 +4,8 @@
  */
 
 #include "mtk_drm_panel_drv.h"
+#include <linux/mod_devicetable.h>
+#include <linux/platform_device.h>
 
 //static struct mtk_panel_context *ctx_dpi;
 

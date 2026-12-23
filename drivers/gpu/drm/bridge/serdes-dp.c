@@ -4,6 +4,7 @@
  */
 
 #include "./serdes-dp.h"
+#include <linux/of.h>
 
 static char *global_panel_dp_name;
 static char *global_panel_dp_mode;

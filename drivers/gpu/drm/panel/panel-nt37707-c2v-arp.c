@@ -34,6 +34,7 @@
 #endif
 
 #include "panel-nt37707-c2v-arp.h"
+#include <linux/of.h>
 
 
 #define lcm_err(fmt, ...) \

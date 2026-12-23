@@ -4,6 +4,7 @@
  */
 
 #include <drm/drm_panel.h>
+#include <linux/of.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_connector.h>
 #include <linux/backlight.h>
@@ -31,6 +32,7 @@
 
 #ifdef CONFIG_MTK_ROUND_CORNER_SUPPORT
 #include "../mediatek/mediatek_v2/mtk_corner_pattern/mtk_data_hw_roundedpattern.h"
+#include <linux/of.h>
 #endif
 
 struct lcm {

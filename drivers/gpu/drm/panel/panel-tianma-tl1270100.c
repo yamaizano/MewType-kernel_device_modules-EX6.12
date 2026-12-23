@@ -27,6 +27,7 @@
 #endif
 
 #include "../../../misc/mediatek/gate_ic/gate_i2c.h"
+#include <linux/of.h>
 
 static char bl_tb0[] = {0x51, 0xf, 0xff};
 static int current_fps = 144;

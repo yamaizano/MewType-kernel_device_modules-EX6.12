@@ -35,6 +35,7 @@
 #endif
 
 #include "panel-rm692h5-cmd.h"
+#include <linux/of.h>
 
 #define lcm_err(fmt, ...) \
 	pr_info("lcm_err: %s(%d): " fmt,  __func__, __LINE__, ##__VA_ARGS__)

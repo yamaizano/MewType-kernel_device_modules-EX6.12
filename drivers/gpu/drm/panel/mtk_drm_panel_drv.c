@@ -4,6 +4,7 @@
  */
 
 #include "mtk_drm_panel_drv.h"
+#include <linux/platform_device.h>
 
 int mtk_panel_register_drv_customization_funcs(char func,
 		const struct mtk_panel_cust *cust)

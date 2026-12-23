@@ -4,6 +4,7 @@
  */
 
 #include <linux/backlight.h>
+#include <linux/of.h>
 #include <linux/delay.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_mipi_dsi.h>
@@ -33,6 +34,7 @@
 
 #if IS_ENABLED(CONFIG_RT4831A_I2C)
 #include "../../../misc/mediatek/gate_ic/gate_i2c.h"
+#include <linux/of.h>
 #endif
 
 /* enable this to check panel self -bist pattern */
