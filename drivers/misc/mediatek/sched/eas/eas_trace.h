@@ -229,7 +229,7 @@ TRACE_EVENT(sched_em_cpu_energy,
 		__entry->wl        = wl;
 		__entry->idx        = idx;
 		__entry->freq       = freq;
-		__assign_str(cost_type, cost_type);
+		__assign_str(cost_type);
 		__entry->cost       = cost;
 		__entry->scale_cpu  = scale_cpu;
 		__entry->dyn_pwr    = dyn_pwr;
@@ -681,7 +681,7 @@ TRACE_EVENT(sched_cpu_util,
 		__entry->cpu_util	= mtk_sched_cpu_util(cpu);
 		__entry->cpu_max_util	= mtk_sched_max_util(p, cpu, min_cap, max_cap);
 		__entry->capacity	= capacity_of(cpu);
-		__entry->capacity_orig	= capacity_orig_of(cpu);
+		__entry->capacity_orig	= arch_scale_cpu_capacity(cpu);
 		__entry->idle_exit_latency	= mtk_get_idle_exit_latency(cpu, NULL);
 		__entry->online			= cpu_online(cpu);
 		__entry->paused			= cpu_paused(cpu);
@@ -1212,7 +1212,7 @@ TRACE_EVENT(sched_cgrp_to_fltgrp,
 	TP_fast_assign(
 		__entry->cgrp_id	= cgrp_id;
 		__entry->grp_id	= grp_id;
-		__assign_str(caller0, caller0);
+		__assign_str(caller0);
 		),
 
 	TP_printk("cgrp_id[%d] to flt grp[%d] caller =%s",
@@ -2058,7 +2058,7 @@ TRACE_EVENT(sugov_ext_ta_ctrl_caller,
 		),
 
 	TP_fast_assign(
-		__assign_str(caller0, caller0);
+		__assign_str(caller0);
 		),
 
 	TP_printk("caller =%s",

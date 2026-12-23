@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 #include <linux/init.h>
+#include <linux/of.h>
 #include <linux/module.h>
 #include <linux/sched.h>
 #include <linux/kernel.h>
@@ -11,6 +12,7 @@
 #include <linux/slab.h>
 #include <linux/cpumask.h>
 #include <linux/seq_file.h>
+#include <linux/string.h>
 #include <linux/energy_model.h>
 #include <linux/jump_label.h>
 #include <trace/events/sched.h>
@@ -46,6 +48,7 @@
 #define CREATE_TRACE_POINTS
 #include "eas_trace.h"
 #define TAG "EAS_IOCTL"
+#define AOSP_TASK_DATA_SIZE "android_arch_task_struct_size="
 
 int mtk_sched_asym_cpucapacity  =  1;
 unsigned int dn_pct = -1;
@@ -125,8 +128,25 @@ static void sched_select_task_rq_fair_hook(void *ignore, struct task_struct *p,
 							int prev_cpu, int sd_flag,
 							int wake_flags, int *target_cpu)
 {
+	int new_cpu = INT_MAX;
+	int sync;
+
 	if (trace_sched_domain_flags_enabled())
 		trace_sched_domain_flags(p, prev_cpu, sd_flag, wake_flags, *target_cpu);
+
+	if (!(wake_flags & WF_TTWU))
+		return;
+
+	if ((wake_flags & WF_CURRENT_CPU) &&
+	    cpumask_test_cpu(smp_processor_id(), p->cpus_ptr))
+		return;
+
+	lockdep_assert_held(&p->pi_lock);
+	sync = (wake_flags & WF_SYNC) && !(current->flags & PF_EXITING);
+
+	mtk_find_energy_efficient_cpu(NULL, p, prev_cpu, sync, &new_cpu);
+	if (new_cpu >= 0)
+		*target_cpu = new_cpu;
 }
 
 static void sched_rq_load_hook(void *data, struct cfs_rq *rq)
@@ -224,7 +244,7 @@ void mtk_check_d_tasks(void *data, struct task_struct *p,
 {
 	unsigned long pending_stime = 0;
 	unsigned long switch_count = p->nvcsw + p->nivcsw;
-	struct mig_task_struct *migts = &((struct mtk_task *)p->android_vendor_data1)->mig_task;
+	struct mig_task_struct *migts = &((struct mtk_task *) android_task_vendor_data(p))->mig_task;
 	struct cpumask cpus;
 	struct set_affinity_pending *my_pending = NULL;
 	struct task_struct *dest_task;
@@ -385,7 +405,7 @@ static void mtk_post_init_entity_util_avg(void *data, struct sched_entity *se)
 static void mtk_set_cpus_allowed_ptr(void *data, struct task_struct *p,
 	struct affinity_context *ctx, bool *skip_user_ptr)
 {
-	struct cpumask *kernel_allowed_mask = &((struct mtk_task *) p->android_vendor_data1)->kernel_allowed_mask;
+	struct cpumask *kernel_allowed_mask = &((struct mtk_task *) android_task_vendor_data(p))->kernel_allowed_mask;
 	struct rq_flags rf;
 	struct rq *rq = task_rq_lock(p, &rf);
 	cpumask_t new_mask;
@@ -1046,14 +1066,69 @@ void exit_flt_platform(void)
 }
 #endif
 
+#if IS_ENABLED(CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE)
+static int mtk_check_task_vendor_size(void)
+{
+	int ret = -ENOMEM;
+	u32 val = 0;
+	const char *bootargs = NULL, *substr = NULL;
+	struct device_node *of_chosen;
+	char extracted_str[64] = {0};
+	int len;
+
+	of_chosen = of_find_node_by_path("/chosen");
+	if (of_chosen) {
+		bootargs = of_get_property(of_chosen, "bootargs", NULL);
+		if (!bootargs) {
+			pr_info("no bootargs\n");
+			return -EINVAL;
+		}
+		substr = strstr(bootargs, AOSP_TASK_DATA_SIZE);
+		if (!substr) {
+			pr_info("%s not found in command line\n", AOSP_TASK_DATA_SIZE);
+			return -EINVAL;
+		}
+		substr += strlen(AOSP_TASK_DATA_SIZE);
+		len = strcspn(substr, " ");
+		snprintf(extracted_str, sizeof(extracted_str), "%s%.*s", AOSP_TASK_DATA_SIZE, len, substr);
+
+		substr = strstr(extracted_str, AOSP_TASK_DATA_SIZE);
+		substr += strlen(AOSP_TASK_DATA_SIZE);
+
+		if (kstrtouint(substr, 10, &val))
+			return -EINVAL;
+
+		/* sanity check max range */
+		if (val > CONFIG_GKI_TASK_STRUCT_VENDOR_SIZE_MAX)
+			return -EINVAL;
+
+		if (val >= sizeof(struct mtk_task)) {
+			pr_info("[Size check ok] boot_arg=%u, mtk_task=%lu\n",
+				val, sizeof(struct mtk_task));
+			ret = 0;
+		} else
+			pr_info("[Size check fail] boot_arg=%u, mtk_task=%lu\n",
+				val, sizeof(struct mtk_task));
+	} else
+		pr_info("no chosen\n");
+	return ret;
+}
+#endif
+
 static int __init mtk_scheduler_init(void)
 {
 	struct proc_dir_entry *pe, *parent;
 	int ret = 0;
 
 	/* compile time checks for vendor data size */
-	MTK_VENDOR_DATA_SIZE_TEST(struct mtk_task, struct task_struct);
+	MTK_VENDOR_DATA_SIZE_TEST(struct mtk_static_vendor_task, struct task_struct);
 	MTK_VENDOR_DATA_SIZE_TEST(struct mtk_tg, struct task_group);
+
+#if IS_ENABLED(CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE)
+	ret = mtk_check_task_vendor_size();
+	if (ret)
+		return ret;
+#endif
 
 	/* build cpu_array for hints-based gear search*/
 	init_cpu_array();
@@ -1122,20 +1197,15 @@ static int __init mtk_scheduler_init(void)
 	if (ret)
 		return ret;
 
-	ret = register_trace_android_rvh_find_busiest_group(
+	ret = register_trace_android_rvh_sched_balance_find_src_group(
 			mtk_find_busiest_group, NULL);
 	if (ret)
-		pr_info("register android_rvh_find_busiest_group failed\n");
+		pr_info("register android_rvh_sched_balance_find_src_group failed\n");
 
 	ret = register_trace_android_rvh_can_migrate_task(
 			mtk_can_migrate_task, NULL);
 	if (ret)
 		pr_info("register android_rvh_can_migrate_task failed\n");
-
-	ret = register_trace_android_rvh_find_energy_efficient_cpu(
-			mtk_find_energy_efficient_cpu, NULL);
-	if (ret)
-		pr_info("register android_rvh_find_energy_efficient_cpu failed\n");
 
 	ret = register_trace_android_rvh_cpu_overutilized(
 			mtk_cpu_overutilized, NULL);

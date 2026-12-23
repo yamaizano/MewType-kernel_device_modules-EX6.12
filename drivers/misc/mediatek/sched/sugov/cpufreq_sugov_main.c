@@ -40,6 +40,7 @@
 
 #define CREATE_TRACE_POINTS
 #include "sugov_trace.h"
+#include <linux/of.h>
 
 #define IOWAIT_BOOST_MIN	(SCHED_CAPACITY_SCALE / 8)
 #define DEFAULT_RUNNABLE_BOOST	true
@@ -273,7 +274,7 @@ inline int curr_clamp(struct rq *rq, unsigned long *util)
 		return -1;
 	}
 
-	cu_ht = &((struct mtk_task *) curr_task->android_vendor_data1)->cu_hint;
+	cu_ht = &((struct mtk_task *) android_task_vendor_data(curr_task))->cu_hint;
 	if (!cu_ht->hint) {
 		rcu_read_unlock();
 		return -1;
@@ -600,7 +601,7 @@ static void sugov_iowait_apply(struct sugov_cpu *sg_cpu, u64 time,
 	 * into the same scale so we can compare.
 	 */
 	boost = (sg_cpu->iowait_boost * max_cap) >> SCHED_CAPACITY_SHIFT;
-	boost = uclamp_rq_util_with(cpu_rq(sg_cpu->cpu), boost, NULL);
+	boost = mtk_uclamp_rq_util_with(cpu_rq(sg_cpu->cpu), boost, NULL, 0, 0, NULL, NULL, false);
 	if (sg_cpu->util < boost)
 		sg_cpu->util = boost;
 }

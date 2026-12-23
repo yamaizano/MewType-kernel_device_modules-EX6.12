@@ -7,6 +7,7 @@
 #include <linux/sched/cputime.h>
 #include <linux/of_platform.h>
 #include <sched/sched.h>
+#include <linux/arch_topology.h>
 #include <sugov/cpufreq.h>
 #include "common.h"
 #if IS_ENABLED(CONFIG_MTK_GEARLESS_SUPPORT)
@@ -30,6 +31,8 @@
 
 #include <mt-plat/mtk_irq_mon.h>
 #include "arch.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 MODULE_LICENSE("GPL");
 
 #define CORE_PAUSE_OUT		0
@@ -540,7 +543,7 @@ inline void update_thermal_pressure_capacity(bool update_all, int this_cpu)
 		thermal_max_capacity = pd_freq2util(first_cpu, freq_thermal, true, wl, NULL, 0);
 		max_capacity = arch_scale_cpu_capacity(first_cpu);
 		th_pressure = max_capacity - thermal_max_capacity;
-		last_th_pressure = READ_ONCE(per_cpu(thermal_pressure, first_cpu));
+		last_th_pressure = READ_ONCE(per_cpu(hw_pressure, first_cpu));
 
 		if (trace_sched_update_thermal_pressure_capacity_enabled())
 			trace_sched_update_thermal_pressure_capacity(first_cpu,
@@ -550,7 +553,7 @@ inline void update_thermal_pressure_capacity(bool update_all, int this_cpu)
 			continue;
 
 		for_each_cpu(cpu, cpus)
-			WRITE_ONCE(per_cpu(thermal_pressure, cpu), th_pressure);
+			WRITE_ONCE(per_cpu(hw_pressure, cpu), th_pressure);
 	}
 }
 #endif
@@ -1151,7 +1154,7 @@ int set_cpus_allowed_ptr_by_kernel(struct task_struct *p, const struct cpumask *
 
 	if (!p)
 		return -EINVAL;
-	kernel_allowed_mask = &((struct mtk_task *) p->android_vendor_data1)->kernel_allowed_mask;
+	kernel_allowed_mask = &((struct mtk_task *) android_task_vendor_data(p))->kernel_allowed_mask;
 	cpumask_copy(kernel_allowed_mask, new_mask);
 	ret = set_cpus_allowed_ptr(p, new_mask);
 	return ret;

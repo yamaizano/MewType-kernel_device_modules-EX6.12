@@ -26,6 +26,8 @@
 #include <linux/topology.h>
 #include <linux/types.h>
 #include "energy_model.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 #define __LKG_PROCFS__ 0
 #define __LKG_DEBUG__ 0

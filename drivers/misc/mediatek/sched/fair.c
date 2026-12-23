@@ -10,6 +10,7 @@
 #include <trace/hooks/cgroup.h>
 #include <linux/sched/cputime.h>
 #include <sched/sched.h>
+#include <linux/arch_topology.h>
 #include <linux/sched/clock.h>
 #include "eas/eas_plus.h"
 #include "eas/shortcut/compress.h"
@@ -36,6 +37,7 @@
 #endif
 #define CREATE_TRACE_POINTS
 #include "sched_trace.h"
+#include <linux/of.h>
 
 MODULE_LICENSE("GPL");
 
@@ -191,7 +193,7 @@ static inline void eenv_pd_busy_time(struct energy_env *eenv,
 		busy_time += mtk_cpu_util(cpu, util, ENERGY_UTIL,
 					NULL, 0, 1024);
 #else
-		busy_time += effective_cpu_util(cpu, util, ENERGY_UTIL, NULL);
+		busy_time += effective_cpu_util(cpu, util, NULL, NULL);
 #endif
 	}
 
@@ -235,7 +237,7 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
 			else
 				cpu_util = mtk_cpu_util(cpu, util, FREQUENCY_UTIL, tsk, 0, 1024);
 #else
-			cpu_util = effective_cpu_util(cpu, util, FREQUENCY_UTIL, tsk);
+			cpu_util = effective_cpu_util(cpu, util, NULL, NULL);
 #endif
 			eenv->cpu_max_util[cpu][dst_idx] = cpu_util;
 		} else
@@ -258,7 +260,7 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
 			cpu_util_base = mtk_cpu_util(cpu, util_base, FREQUENCY_UTIL, NULL,
 					0, 1024);
 #else
-			cpu_util_base = effective_cpu_util(cpu, util, FREQUENCY_UTIL, tsk);
+			cpu_util_base = effective_cpu_util(cpu, util, NULL, NULL);
 #endif
 			eenv->cpu_max_util[cpu][0] = cpu_util_base;
 			if (trace_sched_max_util_enabled())
@@ -366,7 +368,7 @@ static inline void eenv_init(struct energy_env *eenv, struct task_struct *p,
 		eenv->gear_idx = topology_cluster_id(pd_idx);
 		cpu_thermal_cap = arch_scale_cpu_capacity(cpu);
 		/* copy arch_scale_thermal_pressure() code and add read_once to avoid data-racing */
-		cpu_thermal_cap -= READ_ONCE(per_cpu(thermal_pressure, cpu));
+		cpu_thermal_cap -= READ_ONCE(per_cpu(hw_pressure, cpu));
 
 		eenv->pds_cpu_cap[pd_idx] = cpu_thermal_cap;
 		eenv->pds_cap[pd_idx] = 0;
@@ -700,37 +702,10 @@ unsigned int get_uclamp_min_ls(void)
 }
 EXPORT_SYMBOL_GPL(get_uclamp_min_ls);
 
-/*
- * attach_task() -- attach the task detached by detach_task() to its new rq.
- */
-static void attach_task(struct rq *rq, struct task_struct *p)
-{
-	lockdep_assert_rq_held(rq);
-
-	BUG_ON(task_rq(p) != rq);
-	activate_task(rq, p, ENQUEUE_NOCLOCK);
-	check_preempt_curr(rq, p, 0);
-}
-
-/*
- * attach_one_task() -- attaches the task returned from detach_one_task() to
- * its new rq.
- */
-static void attach_one_task(struct rq *rq, struct task_struct *p)
-{
-	struct rq_flags rf;
-
-	rq_lock(rq, &rf);
-	update_rq_clock(rq);
-	attach_task(rq, p);
-	rq_unlock(rq, &rf);
-}
-
 #if IS_ENABLED(CONFIG_MTK_EAS)
 static void __sched_fork_init(struct task_struct *p)
 {
-	struct soft_affinity_task *sa_task = &((struct mtk_task *)
-		p->android_vendor_data1)->sa_task;
+	struct soft_affinity_task *sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 
 	sa_task->latency_sensitive = false;
 	cpumask_copy(&sa_task->soft_cpumask, cpu_possible_mask);
@@ -757,11 +732,6 @@ void init_task_soft_affinity(void)
 	ret = register_trace_android_rvh_sched_fork_init(android_rvh_sched_fork_init, NULL);
 	if (ret)
 		pr_info("register sched_fork_init hooks failed, returned %d\n", ret);
-}
-
-static inline struct task_group *css_tg(struct cgroup_subsys_state *css)
-{
-	return css ? container_of(css, struct task_group, css) : NULL;
 }
 
 void _init_tg_mask(struct cgroup_subsys_state *css)
@@ -935,7 +905,7 @@ void set_task_ls(int pid)
 	p = find_task_by_vpid(pid);
 	if (p) {
 		get_task_struct(p);
-		sa_task = &((struct mtk_task *) p->android_vendor_data1)->sa_task;
+		sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 		sa_task->latency_sensitive = true;
 		put_task_struct(p);
 	}
@@ -952,7 +922,7 @@ void unset_task_ls(int pid)
 	p = find_task_by_vpid(pid);
 	if (p) {
 		get_task_struct(p);
-		sa_task = &((struct mtk_task *) p->android_vendor_data1)->sa_task;
+		sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 		sa_task->latency_sensitive = false;
 		put_task_struct(p);
 	}
@@ -970,7 +940,7 @@ void set_task_ls_prefer_cpus(int pid, unsigned int cpumask_val)
 	p = find_task_by_vpid(pid);
 	if (p) {
 		get_task_struct(p);
-		sa_task = &((struct mtk_task *) p->android_vendor_data1)->sa_task;
+		sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 		sa_task->latency_sensitive = true;
 		cpumask_copy(&sa_task->soft_cpumask, to_cpumask(&cpumask_ulval));
 		put_task_struct(p);
@@ -989,7 +959,7 @@ void unset_task_ls_prefer_cpus(int pid)
 	p = find_task_by_vpid(pid);
 	if (p) {
 		get_task_struct(p);
-		sa_task = &((struct mtk_task *) p->android_vendor_data1)->sa_task;
+		sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 		sa_task->latency_sensitive = false;
 		cpumask_copy(&sa_task->soft_cpumask, to_cpumask(&cpumask_ulval));
 		put_task_struct(p);
@@ -1036,7 +1006,7 @@ inline bool is_task_latency_sensitive(struct task_struct *p)
 	struct soft_affinity_task *sa_task;
 	bool latency_sensitive = false;
 
-	sa_task = &((struct mtk_task *) p->android_vendor_data1)->sa_task;
+	sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 	rcu_read_lock();
 	latency_sensitive = sa_task->latency_sensitive || is_task_ls_uclamp(p);
 	rcu_read_unlock();
@@ -1063,7 +1033,7 @@ inline void compute_effective_softmask(struct task_struct *p,
 	tg = container_of(css, struct task_group, css);
 	tg_mask = &((struct mtk_tg *) tg->android_vendor_data1)->sa_tg.soft_cpumask;
 
-	task_mask = &((struct mtk_task *) p->android_vendor_data1)->sa_task.soft_cpumask;
+	task_mask = &((struct mtk_task *) android_task_vendor_data(p))->sa_task.soft_cpumask;
 
 	if (!cpumask_and(dst_mask, task_mask, tg_mask)) {
 		cpumask_copy(dst_mask, tg_mask);
@@ -1093,7 +1063,7 @@ void mtk_can_migrate_task(void *data, struct task_struct *p,
 			*can_migrate = 0;
 			return;
 		} else if ((num_vip_src-1 == num_vip_dst) &&
-			(capacity_orig_of(src_cpu) > capacity_orig_of(dst_cpu))) {
+			(arch_scale_cpu_capacity(src_cpu) > arch_scale_cpu_capacity(dst_cpu))) {
 			*can_migrate = 0;
 			return;
 		}
@@ -1400,7 +1370,7 @@ static inline bool task_can_skip_this_cpu(struct task_struct *p, unsigned long p
 {
 	bool cpu_in_bcpus;
 	unsigned long task_util;
-	struct task_gear_hints *ghts = &((struct mtk_task *) p->android_vendor_data1)->gear_hints;
+	struct task_gear_hints *ghts = &((struct mtk_task *) android_task_vendor_data(p))->gear_hints;
 
 	if (prio_is_vip(vip_prio, NOT_VIP))
 		return 0;
@@ -1452,7 +1422,7 @@ void init_gear_hints(void)
 
 void __set_gear_indices(struct task_struct *p, int gear_start, int num_gear, int reverse)
 {
-	struct task_gear_hints *ghts = &((struct mtk_task *) p->android_vendor_data1)->gear_hints;
+	struct task_gear_hints *ghts = &((struct mtk_task *) android_task_vendor_data(p))->gear_hints;
 
 	ghts->gear_start = gear_start;
 	ghts->num_gear   = num_gear;
@@ -1522,7 +1492,7 @@ EXPORT_SYMBOL_GPL(unset_gear_indices);
 
 void __get_gear_indices(struct task_struct *p, int *gear_start, int *num_gear, int *reverse)
 {
-	struct task_gear_hints *ghts = &((struct mtk_task *) p->android_vendor_data1)->gear_hints;
+	struct task_gear_hints *ghts = &((struct mtk_task *) android_task_vendor_data(p))->gear_hints;
 
 	*gear_start = ghts->gear_start;
 	*num_gear = ghts->num_gear;
@@ -1667,8 +1637,8 @@ static inline bool task_demand_fits(struct task_struct *p, int dst_cpu)
 	unsigned int margin;
 	bool AM_enabled;
 	unsigned int sugov_margin;
-	unsigned long dst_capacity = capacity_orig_of(dst_cpu);
-	unsigned long src_capacity = capacity_orig_of(src_cpu);
+	unsigned long dst_capacity = arch_scale_cpu_capacity(dst_cpu);
+	unsigned long src_capacity = arch_scale_cpu_capacity(src_cpu);
 
 	if (dst_capacity == SCHED_CAPACITY_SCALE)
 		return true;
@@ -1709,7 +1679,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 	unsigned long ceiling, cap_after_ceiling;
 	bool AM_enabled = adaptive_margin_enabled[cpu];
 	unsigned int sugov_margin = AM_enabled ? get_adaptive_margin(cpu) : SCHED_CAPACITY_SCALE;
-	unsigned long capacity_orig_thermal, capacity_orig = capacity_orig_of(cpu);
+	unsigned long capacity_orig_thermal, capacity_orig = arch_scale_cpu_capacity(cpu);
 	int fit, uclamp_max_fits, uclamp_involve;
 
 
@@ -1726,7 +1696,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 	if (!updown_migration_enable)
 		ceiling = SCHED_CAPACITY_SCALE;
 	else
-		ceiling = SCHED_CAPACITY_SCALE * capacity_orig_of(cpu) / sched_capacity_up_margin[cpu];
+		ceiling = SCHED_CAPACITY_SCALE * arch_scale_cpu_capacity(cpu) / sched_capacity_up_margin[cpu];
 
 	/* Whether PELT fit after considering up-down migration ? */
 	cap_after_ceiling = min(ceiling, capacity);
@@ -1739,7 +1709,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 
 	/* Change fit status from 1 to -1 only if uclamp min raise util. */
 	uclamp_min = min(uclamp_min, uclamp_max);
-	capacity_orig_thermal = min(cap_after_ceiling, (capacity_orig - arch_scale_thermal_pressure(cpu)));
+	capacity_orig_thermal = min(cap_after_ceiling, (capacity_orig - arch_scale_hw_pressure(cpu)));
 	if (fit && (util < uclamp_min) && (uclamp_min > capacity_orig_thermal))
 		fit = -1;
 
@@ -1753,7 +1723,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 #else
 static inline bool task_demand_fits(struct task_struct *p, int cpu)
 {
-	unsigned long capacity = capacity_orig_of(cpu);
+	unsigned long capacity = arch_scale_cpu_capacity(cpu);
 
 	if (capacity == SCHED_CAPACITY_SCALE)
 		return true;
@@ -1766,7 +1736,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 {
 	bool AM_enabled = adaptive_margin_enabled[cpu];
 	unsigned int sugov_margin = AM_enabled ? get_adaptive_margin(cpu) : SCHED_CAPACITY_SCALE;
-	unsigned long capacity_orig_thermal, capacity_orig = capacity_orig_of(cpu);
+	unsigned long capacity_orig_thermal, capacity_orig = arch_scale_cpu_capacity(cpu);
 	int fit, uclamp_max_fits, uclamp_involve;
 
 	uclamp_min = clamp((uclamp_min * DEFAULT_MARGIN) >> SCHED_FIXEDPOINT_SHIFT,
@@ -1781,7 +1751,7 @@ inline int util_fits_capacity(unsigned long util, unsigned long uclamp_min,
 	fit = fits_capacity(util, capacity, sugov_margin);
 
 	/* Change fit status from 0 to 1 only if uclamp max restrict util. */
-	capacity_orig_thermal = (capacity_orig - arch_scale_thermal_pressure(cpu));
+	capacity_orig_thermal = (capacity_orig - arch_scale_hw_pressure(cpu));
 	uclamp_max_fits = (capacity_orig == SCHED_CAPACITY_SCALE) && (uclamp_max == SCHED_CAPACITY_SCALE);
 	uclamp_max_fits = !uclamp_max_fits && (uclamp_max <= capacity_orig);
 	fit = fit || uclamp_max_fits;
@@ -1814,7 +1784,7 @@ void mtk_get_gear_indicies(struct task_struct *p, int *order_index, int *end_ind
 		int *reverse)
 {
 	int i = 0;
-	struct task_gear_hints *ghts = &((struct mtk_task *) p->android_vendor_data1)->gear_hints;
+	struct task_gear_hints *ghts = &((struct mtk_task *) android_task_vendor_data(p))->gear_hints;
 	int max_num_gear = -1;
 
 	*order_index = 0;
@@ -2075,7 +2045,7 @@ static void mtk_find_best_candidates(struct cpumask *candidates, struct task_str
 				continue;
 
 			if (available_idle_cpu(cpu)) {
-				cpu_cap = capacity_orig_of(cpu);
+				cpu_cap = arch_scale_cpu_capacity(cpu);
 				idle = idle_get_state(cpu_rq(cpu));
 				if (idle && idle->exit_latency > pd_min_exit_lat &&
 						cpu_cap == target_cap)
@@ -2160,7 +2130,7 @@ void mtk_find_energy_efficient_cpu(void *data, struct task_struct *p, int prev_c
 	struct cpumask vip_candidate;
 
 #if IS_ENABLED(CONFIG_MTK_SCHED_VIP_TASK)
-	struct vip_task_struct *vts = &((struct mtk_task *) p->android_vendor_data1)->vip_task;
+	struct vip_task_struct *vts = &((struct mtk_static_vendor_task *) p->android_vendor_data1)->vip_task;
 	int loom_select_reason = -1;
 
 	vip_prio = get_vip_task_prio(p);
@@ -2503,8 +2473,7 @@ done:
 				latency_sensitive, sync, &effective_softmask);
 	}
 	if (trace_sched_effective_mask_enabled()) {
-		struct soft_affinity_task *sa_task = &((struct mtk_task *)
-			p->android_vendor_data1)->sa_task;
+		struct soft_affinity_task *sa_task = &((struct mtk_task *) android_task_vendor_data(p))->sa_task;
 		struct cgroup_subsys_state *css = task_css(p, cpu_cgrp_id);
 		struct cpumask softmask;
 
@@ -2542,7 +2511,7 @@ static struct task_struct *detach_a_hint_task(struct rq *src_rq, int dst_cpu)
 
 	rcu_read_lock();
 	in_many_heavy_tasks = rd->android_vendor_data1;
-	src_capacity = capacity_orig_of(src_rq->cpu);
+	src_capacity = arch_scale_cpu_capacity(src_rq->cpu);
 	dst_capacity = cpu_cap_ceiling(dst_cpu);
 	list_for_each_entry_reverse(p,
 			&src_rq->cfs_tasks, se.group_node) {

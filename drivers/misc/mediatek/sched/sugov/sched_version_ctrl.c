@@ -14,6 +14,7 @@
 #include "dsu_interface.h"
 /* You can define module value in sched_version_ctrl.h */
 #include "sched_version_ctrl.h"
+#include <linux/of.h>
 
 bool _vip_enable;
 bool _gear_hints_enable;

@@ -13,6 +13,8 @@
 #include <linux/of_platform.h>
 #include "sugov/cpufreq.h"
 #include "dsu_interface.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static void __iomem *clkg_sram_base_addr;
 static void __iomem *wlc_sram_base_addr;

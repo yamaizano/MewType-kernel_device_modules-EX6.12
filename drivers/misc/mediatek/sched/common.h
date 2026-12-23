@@ -5,6 +5,11 @@
 #ifndef _SCHED_COMMON_H
 #define _SCHED_COMMON_H
 
+enum cpu_util_type {
+	FREQUENCY_UTIL,
+	ENERGY_UTIL,
+};
+
 #define MTK_VENDOR_DATA_SIZE_TEST(mstruct, kstruct)		\
 	BUILD_BUG_ON(sizeof(mstruct) > (sizeof(u64) *		\
 		ARRAY_SIZE(((kstruct *)0)->android_vendor_data1)))
@@ -100,7 +105,6 @@ struct mig_task_struct {
 };
 
 struct mtk_task {
-	struct vip_task_struct	vip_task;
 	struct soft_affinity_task sa_task;
 	struct gp_task_struct	gp_task;
 	struct task_gear_hints  gear_hints;
@@ -113,6 +117,10 @@ struct mtk_task {
 	struct cpuqos_task_struct cpuqos_task;
 	struct mig_task_struct mig_task;
 	struct cpumask kernel_allowed_mask;
+};
+
+struct mtk_static_vendor_task {
+	struct vip_task_struct	vip_task;
 };
 
 struct soft_affinity_tg {
@@ -210,7 +218,7 @@ static inline int rt_rq_throttled(struct rt_rq *rt_rq)
 #else /* !CONFIG_RT_GROUP_SCHED */
 static inline int rt_rq_throttled(struct rt_rq *rt_rq)
 {
-	return rt_rq->rt_throttled;
+	return 0;
 }
 #endif
 

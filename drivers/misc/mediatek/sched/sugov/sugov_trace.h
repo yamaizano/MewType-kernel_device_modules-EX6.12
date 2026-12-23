@@ -627,7 +627,7 @@ TRACE_EVENT(sched_update_cpu_capacity,
 	TP_fast_assign(
 		__entry->cpu = cpu;
 		__entry->wl = wl;
-		__entry->cap_orig = rq->cpu_capacity_orig;
+		__entry->cap_orig = arch_scale_cpu_capacity(cpu);
 		__entry->cap_of = rq->cpu_capacity;
 		__entry->caller = caller;
 	),
