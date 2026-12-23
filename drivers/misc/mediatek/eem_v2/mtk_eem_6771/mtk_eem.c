@@ -17,6 +17,7 @@
 
 /* system includes */
 #include <linux/completion.h>
+#include <linux/of.h>
 #include <linux/delay.h>
 #include <linux/file.h>
 #include <linux/fs.h>

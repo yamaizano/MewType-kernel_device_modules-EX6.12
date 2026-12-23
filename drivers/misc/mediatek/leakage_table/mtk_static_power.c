@@ -15,6 +15,7 @@
 #include <linux/nvmem-consumer.h>
 #include <linux/platform_device.h>
 #include <linux/of_platform.h>
+#include <linux/of.h>
 
 #define SP_TAG "[Power/spower] "
 #define SPOWERTABLE 0
