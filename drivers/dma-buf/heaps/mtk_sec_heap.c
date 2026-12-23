@@ -9,6 +9,7 @@
 #define pr_fmt(fmt) "dma_heap: mtk_sec " fmt
 
 #include <linux/arm-smccc.h>
+#include <linux/mod_devicetable.h>
 #include <linux/dma-buf.h>
 #include <linux/dma-heap.h>
 #include <linux/dma-mapping.h>
@@ -32,7 +33,7 @@
 #include <pkvm_mgmt/pkvm_mgmt.h>
 #endif
 #include <public/trusted_mem_api.h>
-#include "page_pool.h"
+#include "mtk_page_pool.h"
 #include "mtk_heap_priv.h"
 #include "mtk_heap.h"
 #include "mtk_sec_heap.h"
@@ -47,8 +48,7 @@
 	  ~__GFP_RECLAIM) |                                                    \
 	 __GFP_COMP)
 
-// static gfp_t order_flags[] = { HIGH_ORDER_GFP, MID_ORDER_GFP, LOW_ORDER_GFP };
-static gfp_t order_flags[] = { LOW_ORDER_GFP };
+static gfp_t sec_order_flags[] = { LOW_ORDER_GFP };
 
 #define BASE_SEC_HEAP_SZ (PAGE_SIZE << 3)
 
@@ -56,9 +56,9 @@ static gfp_t order_flags[] = { LOW_ORDER_GFP };
  * 4KB page granule: 16KB
  * 16KB page granule: 64KB
  */
-int orders[1] = { 2 };
-#define NUM_ORDERS ARRAY_SIZE(orders)
-struct dmabuf_page_pool *pools[NUM_ORDERS];
+static int sec_orders[1] = { 2 };
+#define SEC_NUM_ORDERS ARRAY_SIZE(sec_orders)
+struct mtk_dmabuf_page_pool *sec_pools[SEC_NUM_ORDERS];
 
 static bool smmu_v3_enable;
 int tmem_api_ver;
@@ -436,12 +436,12 @@ static int page_base_free_v2(struct secure_heap_page *sec_heap,
 		}
 		page = sg_page(sg);
 
-		for (j = 0; j < NUM_ORDERS; j++) {
-			if (compound_order(page) == orders[j])
+		for (j = 0; j < SEC_NUM_ORDERS; j++) {
+			if (compound_order(page) == sec_orders[j])
 				break;
 		}
-		if (j < NUM_ORDERS)
-			dmabuf_page_pool_free(pools[j], page);
+		if (j < SEC_NUM_ORDERS)
+			mtk_dmabuf_page_pool_free(sec_pools[j], page);
 		else
 			pr_err("%s error: order %u\n", __func__,
 			       compound_order(page));
@@ -1295,12 +1295,12 @@ static struct page *alloc_largest_available(unsigned long size,
 	struct page *page;
 	int i;
 
-	for (i = 0; i < NUM_ORDERS; i++) {
-		if (size < (PAGE_SIZE << orders[i]) && i < NUM_ORDERS - 1)
+	for (i = 0; i < SEC_NUM_ORDERS; i++) {
+		if (size < (PAGE_SIZE << sec_orders[i]) && i < SEC_NUM_ORDERS - 1)
 			continue;
-		if (max_order < orders[i])
+		if (max_order < sec_orders[i])
 			continue;
-		page = dmabuf_page_pool_alloc(pools[i]);
+		page = mtk_dmabuf_page_pool_alloc(sec_pools[i]);
 		if (!page)
 			continue;
 		return page;
@@ -1468,7 +1468,7 @@ struct page *alloc_pmm_msg_v2(struct sg_table *table,
 free_buffer:
 	list_for_each_entry_safe(pmm_page, tmp_page, pmm_msg_list, lru) {
 		max_order = compound_order(pmm_page);
-		if (max_order <= MAX_ORDER)
+		if (max_order <= MAX_PAGE_ORDER)
 			__free_pages(pmm_page, max_order);
 	}
 	return NULL;
@@ -1513,7 +1513,7 @@ static int page_base_alloc_v2(struct secure_heap_page *sec_heap,
 	// if (!is_page_based_heap_type(sec_heap->tmem_type))
 	//	return -EINVAL;
 	unsigned long size_remaining = 0;
-	unsigned int max_order = orders[0];
+	unsigned int max_order = sec_orders[0];
 	struct sg_table *table;
 	struct scatterlist *sg;
 	struct list_head pages;
@@ -1600,7 +1600,7 @@ free_pmm_page:
 	list_for_each_entry_safe(pmm_page, tmp_page,
 				  &buffer->ssheap->pmm_msg_list, lru) {
 		max_order = compound_order(pmm_page);
-		if (max_order <= MAX_ORDER)
+		if (max_order <= MAX_PAGE_ORDER)
 			__free_pages(pmm_page, max_order);
 	}
 free_sg_table:
@@ -1608,7 +1608,7 @@ free_sg_table:
 free_pages:
 	list_for_each_entry_safe(page, tmp_page, &pages, lru) {
 		max_order = compound_order(page);
-		if (max_order <= MAX_ORDER)
+		if (max_order <= MAX_PAGE_ORDER)
 			__free_pages(page, max_order);
 	}
 
@@ -2123,12 +2123,10 @@ static struct platform_driver mtk_dma_heap_config_driver = {
 
 static int set_heap_dev_dma(struct device *heap_dev)
 {
-	int err = 0;
-
 	if (!heap_dev)
 		return -EINVAL;
 
-	dma_coerce_mask_and_coherent(heap_dev, DMA_BIT_MASK(64));
+	dma_coerce_mask_and_coherent(heap_dev, ~0ULL);
 
 	if (!heap_dev->dma_parms) {
 		heap_dev->dma_parms = devm_kzalloc(
@@ -2136,15 +2134,7 @@ static int set_heap_dev_dma(struct device *heap_dev)
 		if (!heap_dev->dma_parms)
 			return -ENOMEM;
 
-		err = dma_set_max_seg_size(heap_dev,
-					   (unsigned int)DMA_BIT_MASK(64));
-		if (err) {
-			devm_kfree(heap_dev, heap_dev->dma_parms);
-			dev_err(heap_dev,
-				"Failed to set DMA segment size, err:%d\n",
-				err);
-			return err;
-		}
+		dma_set_max_seg_size(heap_dev, UINT_MAX);
 	}
 
 	return 0;
@@ -2228,13 +2218,13 @@ static int mtk_page_heap_create(void)
 	int err = 0;
 
 	/* page pool */
-	for (i = 0; i < NUM_ORDERS; i++) {
-		pools[i] = dmabuf_page_pool_create(order_flags[i], orders[i]);
-		if (IS_ERR(pools[i])) {
+	for (i = 0; i < SEC_NUM_ORDERS; i++) {
+		sec_pools[i] = mtk_dmabuf_page_pool_create(sec_order_flags[i], sec_orders[i]);
+		if (IS_ERR(sec_pools[i])) {
 			pr_err("%s: page pool creation failed!\n", __func__);
 			for (j = 0; j < i; j++)
-				dmabuf_page_pool_destroy(pools[j]);
-			return PTR_ERR(pools[i]);
+				mtk_dmabuf_page_pool_destroy(sec_pools[j]);
+			return PTR_ERR(sec_pools[i]);
 		}
 	}
 

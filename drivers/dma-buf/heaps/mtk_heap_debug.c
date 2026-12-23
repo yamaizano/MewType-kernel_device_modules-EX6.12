@@ -398,11 +398,21 @@ struct dma_buf *get_dmabuf_from_file(struct file *file)
 	 * 2. atomic check(file count != 0) and add 1 reference
 	 */
 	if (!get_kernel_nofault(tmp_file, file) &&
-	    is_dma_buf_file(file) &&
-	    get_file_rcu(file))
-		return (struct dma_buf *)file->private_data;
+	    is_dma_buf_file(file)) {
+		struct file *got_file = get_file_rcu(&file);
+
+		if (got_file)
+			return (struct dma_buf *)got_file->private_data;
+	}
 
 	return ERR_PTR(-EINVAL);
+}
+
+typedef int (*mtk_dma_buf_each_cb)(const struct dma_buf *dmabuf, void *private);
+
+static int dma_buf_get_each(mtk_dma_buf_each_cb dmabuf_cb, void *private)
+{
+	return get_dmabuf_debugfs_data(dmabuf_cb, private);
 }
 
 static inline

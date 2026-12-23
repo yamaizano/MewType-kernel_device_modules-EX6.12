@@ -16,6 +16,7 @@
 #include <linux/highmem.h>
 #include <linux/mm.h>
 #include <linux/module.h>
+#include <linux/platform_device.h>
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
 #include <linux/swap.h>
@@ -31,6 +32,7 @@
 #include "mtk_heap.h"
 #include "mtk_page_pool.h"
 #include "mtk-smmu-v3.h"
+#include <linux/of.h>
 
 #define MAP_FAILED_DUMP_RS_INTERVAL	(2 * HZ)
 #define MAP_FAILED_DUMP_RS_BURST	(1)
@@ -1452,12 +1454,10 @@ static int system_heap_buf_priv_dump(const struct dma_buf *dmabuf,
 
 static int set_heap_dev_dma(struct device *heap_dev)
 {
-	int err = 0;
-
 	if (!heap_dev)
 		return -EINVAL;
 
-	dma_coerce_mask_and_coherent(heap_dev, DMA_BIT_MASK(64));
+	dma_coerce_mask_and_coherent(heap_dev, ~0ULL);
 
 	if (!heap_dev->dma_parms) {
 		heap_dev->dma_parms = devm_kzalloc(heap_dev,
@@ -1466,12 +1466,7 @@ static int set_heap_dev_dma(struct device *heap_dev)
 		if (!heap_dev->dma_parms)
 			return -ENOMEM;
 
-		err = dma_set_max_seg_size(heap_dev, (unsigned int)DMA_BIT_MASK(64));
-		if (err) {
-			devm_kfree(heap_dev, heap_dev->dma_parms);
-			dev_err(heap_dev, "Failed to set DMA segment size, err:%d\n", err);
-			return err;
-		}
+		dma_set_max_seg_size(heap_dev, UINT_MAX);
 	}
 
 	return 0;

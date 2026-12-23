@@ -1,4 +1,5 @@
 #include <linux/module.h>
+#include <linux/vmalloc.h>
 #include <linux/miscdevice.h>
 #include <linux/fs.h>
 #include <linux/dma-buf.h>
@@ -222,7 +223,7 @@ static int __init dma_buf_misc_init(void)
 
 	/* Set the DMA mask for the misc device */
 	if (dma_coerce_mask_and_coherent(dma_buf_misc_device.this_device,
-					 DMA_BIT_MASK(64))) {
+					 ~0ULL)) {
 		pr_err("Failed to set dio_dma 64-bit DMA mask\n");
 	}
 
