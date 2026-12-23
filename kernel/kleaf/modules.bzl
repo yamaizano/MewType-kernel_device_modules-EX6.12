@@ -498,11 +498,7 @@ VENDOR_MODULES = {
     "//kernel_device_modules-6.12:mgk_64_k612_modules.user/drivers/input/fingerprint/xiaomi_spi_tee.ko": ["vendor_dlkm"],
     "//kernel_device_modules-6.12:mgk_64_k612_modules.user/drivers/input/touchscreen/xiaomi_touch/xiaomi_touch_dash.ko": ["vendor_ramdisk", "vendor_dlkm"],
     "//kernel_device_modules-6.12:mgk_64_k612_modules.user/drivers/misc/xiaomi/xm_power/xm_power.ko": ["vendor_dlkm"],
-    "//kernel_device_modules-6.12:mgk_64_k612.user/drivers/block/zram/zram.ko": ["vendor_ramdisk"],
-    "//kernel_device_modules-6.12:mgk_64_k612_modules.user/mm/zsmalloc.ko": ["vendor_ramdisk"],
 }
-
-EARLY_SYSTEM_MODULES = ["bluetooth.ko", "libarc4.ko", "rfkill.ko"]
 
 SYSTEM_MODULES = [
     "gzvm.ko",

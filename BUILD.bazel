@@ -11,7 +11,7 @@ load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
-load(":kernel/kleaf/modules.bzl", "EARLY_SYSTEM_MODULES", "SYSTEM_MODULES", "VENDOR_MODULES")
+load(":kernel/kleaf/modules.bzl", "SYSTEM_MODULES", "VENDOR_MODULES")
 load(
     "//build/kernel/kleaf:kernel.bzl",
     "kernel_images",
@@ -158,7 +158,7 @@ pkg_files(
     name = "vendor_ramdisk_files",
     srcs = [":vendor_modules/" + m.split("/")[-1] for m in VENDOR_MODULES if "vendor_ramdisk" in VENDOR_MODULES[m]] + [
         ":vendor_modules/ufs_wlun_bootstrap.ko",
-    ] + ["//kernel-6.12:kernel_aarch64/" + m for m in EARLY_SYSTEM_MODULES],
+    ],
     strip_prefix = strip_prefix.files_only(),
     prefix = "vendor_ramdisk",
 )
