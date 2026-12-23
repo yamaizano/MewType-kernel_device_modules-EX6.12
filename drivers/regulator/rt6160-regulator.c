@@ -14,6 +14,7 @@
 #include <linux/regulator/of_regulator.h>
 
 #include "rt6160.h"
+#include <linux/of.h>
 
 #define RT6160_MODE_AUTO	0
 #define RT6160_MODE_FPWM	1

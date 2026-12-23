@@ -11,6 +11,7 @@
 #include <linux/regmap.h>
 #include <linux/regulator/driver.h>
 #include <linux/regulator/of_regulator.h>
+#include <linux/of.h>
 
 #define RT4803_AUTO_MODE	1
 #define RT4803_FPWM_MODE	2

@@ -4,6 +4,7 @@
  */
 
 #include <linux/err.h>
+#include <linux/of.h>
 #include <linux/init.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
@@ -16,6 +17,7 @@
 #if IS_ENABLED(CONFIG_MTK_DVFSRC)
 #include "internal.h"
 #include <trace/events/mtk_qos_trace.h>
+#include <linux/of.h>
 #endif
 
 #define DVFSRC_ID_VCORE		0

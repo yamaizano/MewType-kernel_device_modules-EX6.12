@@ -5,6 +5,8 @@
 
 #ifndef _ISP_DVFS_H
 #define _ISP_DVFS_H
+
+struct platform_device;
 #include <linux/mutex.h>
 #include <linux/types.h>
 #include <linux/remoteproc.h>

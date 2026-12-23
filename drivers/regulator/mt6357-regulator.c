@@ -13,6 +13,7 @@
 #include <linux/regulator/machine.h>
 #include <linux/regulator/mt6357-regulator.h>
 #include <linux/regulator/of_regulator.h>
+#include <linux/of.h>
 
 #define MT6357_BUCK_MODE_AUTO		0
 #define MT6357_BUCK_MODE_FORCE_PWM	1

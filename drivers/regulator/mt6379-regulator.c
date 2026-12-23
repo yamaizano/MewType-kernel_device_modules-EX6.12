@@ -13,6 +13,7 @@
 #include <linux/regmap.h>
 #include <linux/regulator/driver.h>
 #include <linux/regulator/of_regulator.h>
+#include <linux/of.h>
 
 #define MT6379_BB_NORMAL_MODE		0
 #define MT6379_BB_FPWM_MODE		1

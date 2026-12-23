@@ -23,6 +23,7 @@
 #include <linux/i2c.h>
 #include <linux/slab.h>
 #include <linux/regmap.h>
+#include <linux/of.h>
 
 
 #define wl28681c_err(message, ...) \

@@ -12,6 +12,7 @@
 #include <linux/regulator/machine.h>
 #include <linux/regulator/mt6316-regulator.h>
 #include <linux/regulator/of_regulator.h>
+#include <linux/of.h>
 
 #define SET_OFFSET	0x1
 #define CLR_OFFSET	0x2

@@ -11,6 +11,7 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/regulator/driver.h>
+#include <linux/of.h>
 
 #define MT6362_REG_BUCK1_SEQOFFDLY      (0x107)
 #define MT6362_POFF_SEQ_MAX	9

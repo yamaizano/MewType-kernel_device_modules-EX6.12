@@ -13,6 +13,7 @@
 #include <linux/regulator/of_regulator.h>
 #include <linux/i2c.h>
 #include <linux/mfd/mt6681.h>
+#include <linux/of.h>
 
 #define MT6681_REGULATOR_MODE_NORMAL	0
 #define MT6681_REGULATOR_MODE_LP	2
