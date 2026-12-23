@@ -64,6 +64,7 @@
 #include <linux/nvmem-consumer.h>
 
 #include "mtk-soc-speaker-amp.h"
+#include <linux/of.h>
 
 /* Use analog setting to do dc compensation */
 #define ANALOG_HPTRIM

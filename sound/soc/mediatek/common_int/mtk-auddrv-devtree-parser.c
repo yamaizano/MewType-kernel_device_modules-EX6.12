@@ -28,6 +28,7 @@
  ******************************************************************************
  */
 #include "mtk-auddrv-devtree-parser.h"
+#include <linux/of.h>
 
 static int bAuddrv_Dev_Tree_Init;
 static struct auddrv_i2s_attribute Auddrv_I2S_Setting[Auddrv_I2S_Num]

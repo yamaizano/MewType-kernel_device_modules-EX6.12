@@ -6,6 +6,7 @@
  * Author: Shane Chien <shane.chien@mediatek.com>
  */
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/notifier.h>
 #include <linux/string.h>
 #include <linux/spinlock.h>
@@ -24,10 +25,12 @@
 #ifdef ULTRA_PCM_DUMP
 #include "mtk-scp-ultra_dump.h"
 #endif
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include "mtk-scp-ultra.h"
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCP_SUPPORT)
 #include "scp.h"
+#include <linux/of.h>
 #endif
 
 //static DEFINE_SPINLOCK(scp_ultra_ringbuf_lock);

@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include "mtk-auddrv-afe.h"
+#include <linux/mod_devicetable.h>
 #include "mtk-auddrv-ana.h"
 #include "mtk-auddrv-clk.h"
 #include "mtk-auddrv-common.h"
@@ -52,6 +53,7 @@
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCP_SUPPORT)
 #include <audio_task_manager.h>
 #include <scp_helper.h>
+#include <linux/platform_device.h>
 #endif
 
 /*
@@ -626,10 +628,10 @@ static int mtk_voice_ultra_probe(struct platform_device *pdev)
 					  0);
 }
 
-static int mtk_voice_ultra_remove(struct platform_device *pdev)
+static void mtk_voice_ultra_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mt_soc_pcm_voice_ultra_of_ids[] = {

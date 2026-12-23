@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include "mtk-auddrv-afe.h"
+#include <linux/mod_devicetable.h>
 #include "mtk-auddrv-ana.h"
 #include "mtk-auddrv-clk.h"
 #include "mtk-auddrv-common.h"
@@ -67,6 +68,7 @@
 #endif
 
 #include "mtk-soc-speaker-amp.h"
+#include <linux/platform_device.h>
 
 #define CODE_COMMENT
 
@@ -947,10 +949,10 @@ static int mtk_afe_routing_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_afe_routing_remove(struct platform_device *pdev)
+static void mtk_afe_routing_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 /* supend and resume function */

@@ -13,6 +13,7 @@
 #include "mtk-scp-audio-base.h"
 #include "mtk-scp-audio-pcm.h"
 #include "mtk-scp-audio-mem-control.h"
+#include <linux/platform_device.h>
 
 #define SND_SCP_AUDIO_DTS_SIZE (4)
 #define MTK_PCM_RATES (SNDRV_PCM_RATE_8000_48000 |\

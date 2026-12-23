@@ -12,6 +12,7 @@
 #include "mt6899-afe-common.h"
 #include "mt6899-afe-gpio.h"
 #include "mt6899-interconnection.h"
+#include <linux/of.h>
 
 //#define MTKAIF4 //for  mt6338
 /* mt6363 vs1 voter */

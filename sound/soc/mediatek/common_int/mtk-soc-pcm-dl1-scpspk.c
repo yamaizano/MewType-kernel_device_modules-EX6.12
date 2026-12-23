@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include "audio_ipi_client_spkprotect.h"
+#include <linux/mod_devicetable.h>
 #include "audio_spkprotect_msg_id.h"
 #include "mtk-auddrv-afe.h"
 #include "mtk-auddrv-ana.h"
@@ -56,6 +57,7 @@
 #include <audio_ipi_client_spkprotect.h>
 #include <audio_task_manager.h>
 #include <linux/notifier.h>
+#include <linux/platform_device.h>
 #endif
 
 #define use_wake_lock
@@ -1121,7 +1123,7 @@ static int mtk_afe_dl1spk_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_dl1spk_remove(struct platform_device *pdev)
+static void mtk_dl1spk_remove(struct platform_device *pdev)
 {
 
 #ifdef use_wake_lock
@@ -1129,7 +1131,7 @@ static int mtk_dl1spk_remove(struct platform_device *pdev)
 #endif
 	audio_ipi_client_spkprotect_deinit();
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

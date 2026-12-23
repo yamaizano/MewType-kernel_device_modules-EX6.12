@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include "mtk-auddrv-common.h"
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/regmap.h>
 #include <linux/types.h>

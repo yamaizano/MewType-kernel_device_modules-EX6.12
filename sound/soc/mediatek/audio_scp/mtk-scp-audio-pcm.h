@@ -9,6 +9,8 @@
 #ifndef _MTK_SCP_AUDIO_PCM_H_
 #define _MTK_SCP_AUDIO_PCM_H_
 
+
+struct platform_device;
 #include <audio_messenger_ipi.h>
 #include "audio_task.h"
 #include "mtk-scp-audio-base.h"

@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include "mtk-auddrv-afe.h"
+#include <linux/mod_devicetable.h>
 #include "mtk-auddrv-clk.h"
 #include "mtk-auddrv-common-func.h"
 #include "mtk-auddrv-common.h"
@@ -46,6 +47,7 @@
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
 #include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
 
 /* debug */
 #define NUM_DBG_LOG 60
@@ -959,10 +961,10 @@ static int mtk_voice_usb_probe(struct platform_device *pdev)
 					  0);
 }
 
-static int mtk_voice_usb_remove(struct platform_device *pdev)
+static void mtk_voice_usb_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mt_soc_pcm_voice_usb_of_ids[] = {

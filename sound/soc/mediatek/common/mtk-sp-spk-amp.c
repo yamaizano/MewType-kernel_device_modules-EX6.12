@@ -3,6 +3,7 @@
 // Copyright (C) 2018 MediaTek Inc.
 
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
 #include <linux/err.h>
@@ -37,6 +38,8 @@
 /* rv relate */
 #if IS_ENABLED(CONFIG_MTK_SCP_AUDIO)
 #include "../audio_scp/mtk-scp-audio-pcm.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 #define MTK_SPK_NAME "Speaker Codec"

@@ -3,6 +3,7 @@
 // Copyright (C) 2021 MediaTek Inc.
 // Author: Even Yang <even.yang@mediatek.com>
 #include <linux/compat.h>
+#include <linux/mod_devicetable.h>
 
 /* wake lock relate*/
 #include <linux/device.h>
@@ -23,6 +24,7 @@
 #include <trace/hooks/vendor_hooks.h>
 #include "mtk-afe-external.h"
 #include <linux/timer.h>
+#include <linux/platform_device.h>
 
 #define OFFLOAD_IPIMSG_TIMEOUT (25)
 /* current  support for 60fps = 16.67ms  */
@@ -1113,13 +1115,13 @@ static int mtk_asoc_dloffload_new(struct snd_soc_component *component,
 	return 0;
 }
 
-static int mtk_dloffload_remove(struct platform_device *pdev)
+static void mtk_dloffload_remove(struct platform_device *pdev)
 {
 	pr_debug("%s\n", __func__);
 #ifdef use_wake_lock
 	aud_wake_lock_destroy(Offload_suspend_lock);
 #endif
-	return 0;
+	return;
 }
 
 static struct snd_compress_ops mtk_offload_compr_ops = {

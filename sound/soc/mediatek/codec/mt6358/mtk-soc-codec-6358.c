@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include <linux/delay.h>
+#include <linux/of.h>
 #include <linux/dma-mapping.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
@@ -73,6 +74,7 @@
 
 #if IS_ENABLED(CONFIG_SND_SOC_MT6358_ACCDET)
 #include "../../codecs/mt6358-accdet.h"
+#include <linux/of.h>
 #endif
 
 #define ANALOG_HPTRIM
@@ -7832,10 +7834,10 @@ static int mtk_mt6358_codec_dev_probe(struct platform_device *pdev)
 				      ARRAY_SIZE(mtk_6358_dai_codecs));
 }
 
-static int mtk_mt6358_codec_dev_remove(struct platform_device *pdev)
+static void mtk_mt6358_codec_dev_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 
 }
 

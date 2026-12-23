@@ -42,6 +42,7 @@
 #include "mtk-soc-afe-control.h"
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
+#include <linux/platform_device.h>
 
 struct afe_mem_control_t *MOD_DAI_Control_context;
 static struct snd_dma_buffer *Capture_dma_buf;
@@ -378,10 +379,10 @@ static int mtk_afe_mod_dai_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_mod_dai_remove(struct platform_device *pdev)
+static void mtk_mod_dai_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 static struct platform_driver mtk_afe_mod_dai_driver = {

@@ -15,6 +15,7 @@
 #include "mtk-scp-ultra-platform-driver.h"
 #include "ultra_ipi.h"
 #include "mtk-scp-ultra.h"
+#include <linux/platform_device.h>
 
 #define MTK_PCM_RATES (SNDRV_PCM_RATE_8000_48000 |\
 			SNDRV_PCM_RATE_88200 |\
@@ -94,9 +95,9 @@ err_platform:
 	return ret;
 }
 
-static int scp_ultra_pcm_dev_remove(struct platform_device *pdev)
+static void scp_ultra_pcm_dev_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id scp_ultra_pcm_dt_match[] = {

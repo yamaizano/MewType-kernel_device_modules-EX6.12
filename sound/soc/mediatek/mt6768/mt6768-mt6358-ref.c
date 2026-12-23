@@ -17,6 +17,7 @@
 #include <linux/gpio.h>
 #include <linux/of_gpio.h>
 #include "mt6768-mt6358-ref.h"
+#include <linux/of.h>
 
 int g_pa_type = 0;
 int g_fm_pa_mode = 0;

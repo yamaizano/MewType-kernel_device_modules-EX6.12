@@ -13,6 +13,7 @@
 #include "mt6991-afe-common.h"
 #include "mt6991-afe-gpio.h"
 #include "mt6991-interconnection.h"
+#include <linux/of.h>
 
 #define MTKAIF4 //for  mt6338
 

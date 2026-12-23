@@ -5,6 +5,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
 #include <linux/err.h>
@@ -22,6 +23,8 @@
 #endif /* CONFIG_SND_SOC_MT6660 */
 #if IS_ENABLED(CONFIG_SND_SOC_TAS5782M)
 #include "../../codecs/tas5782m.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 static unsigned int mtk_spk_type;

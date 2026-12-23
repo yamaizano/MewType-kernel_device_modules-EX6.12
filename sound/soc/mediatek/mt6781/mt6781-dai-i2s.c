@@ -13,6 +13,7 @@
 #include "mt6781-afe-common.h"
 #include "mt6781-afe-gpio.h"
 #include "mt6781-interconnection.h"
+#include <linux/of.h>
 
 enum {
 	I2S_FMT_EIAJ = 0,

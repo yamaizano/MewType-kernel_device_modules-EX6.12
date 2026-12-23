@@ -11,6 +11,7 @@
 #include <linux/soc/mediatek/mtk-mbox.h>
 #include "scp_ipi_pin.h"
 #include "audio_mbox.h"
+#include <linux/platform_device.h>
 
 static u32 audio_mbox_pin_buf[AUDIO_MBOX_RECV_SLOT_SIZE];
 static bool init_done;

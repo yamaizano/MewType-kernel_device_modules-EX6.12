@@ -17,6 +17,7 @@
 
 #if IS_ENABLED(CONFIG_MTK_SLBC) && !IS_ENABLED(CONFIG_ADSP_SLB_LEGACY)
 #include "slbc_ops.h"
+#include <linux/platform_device.h>
 #define SND_DSP_SLC_DTS_SIZE (9)
 #endif
 

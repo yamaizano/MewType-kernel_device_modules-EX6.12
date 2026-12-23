@@ -36,6 +36,7 @@
  *****************************************************************************/
 
 #include "mtk-auddrv-afe.h"
+#include <linux/mod_devicetable.h>
 #include "mtk-auddrv-ana.h"
 #include "mtk-auddrv-clk.h"
 #include "mtk-auddrv-common.h"
@@ -45,6 +46,7 @@
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
 #include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
 
 /* information about */
 static struct afe_mem_control_t *Mrgrx_AWB_Control_context;
@@ -335,10 +337,10 @@ static int mtk_afe_mrgrx_awb_component_probe(struct snd_soc_component *component
 	return 0;
 }
 
-static int mtk_mrgrx_awb_remove(struct platform_device *pdev)
+static void mtk_mrgrx_awb_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

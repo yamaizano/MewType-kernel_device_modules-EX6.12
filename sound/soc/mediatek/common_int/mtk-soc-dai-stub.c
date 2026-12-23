@@ -36,6 +36,7 @@
  *****************************************************************************/
 
 #include <linux/device.h>
+#include <linux/mod_devicetable.h>
 #include <linux/dma-mapping.h>
 #include <linux/init.h>
 #include <linux/module.h>
@@ -903,11 +904,11 @@ static int mtk_dai_stub_dev_probe(struct platform_device *pdev)
 	return rc;
 }
 
-static int mtk_dai_stub_dev_remove(struct platform_device *pdev)
+static void mtk_dai_stub_dev_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
 
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

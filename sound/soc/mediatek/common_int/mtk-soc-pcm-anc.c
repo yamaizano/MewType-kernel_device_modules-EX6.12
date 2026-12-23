@@ -36,6 +36,7 @@
  *****************************************************************************/
 
 #include <linux/dma-mapping.h>
+#include <linux/mod_devicetable.h>
 
 #include "mtk-auddrv-afe.h"
 #include "mtk-auddrv-ana.h"
@@ -50,6 +51,7 @@
 #include "mtk-soc-pcm-common.h"
 
 #include <linux/mutex.h>
+#include <linux/platform_device.h>
 
 /*
  *	function implementation
@@ -1051,10 +1053,10 @@ static int mtk_anc_component_probe(struct snd_soc_component *component)
 	return 0;
 }
 
-static int mtk_afeanc_remove(struct platform_device *pdev)
+static void mtk_afeanc_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

@@ -14,6 +14,7 @@
 #include "mt6991-afe-gpio.h"
 #include "mt6991-interconnection.h"
 #include "mtk-afe-fe-dai.h"
+#include <linux/of.h>
 
 #define ETDM_22M_CLOCK_THRES 11289600
 

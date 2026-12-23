@@ -15,6 +15,7 @@
 #include <sound/soc.h>
 #include <linux/regmap.h>
 #include <linux/of_device.h>
+#include <linux/of_platform.h>
 #include <linux/arm-smccc.h> /* for Kernel Native SMC API */
 #include <linux/soc/mediatek/mtk_sip_svc.h> /* for SMC ID table */
 #include <linux/sched.h>
@@ -50,6 +51,8 @@
 #if IS_ENABLED(CONFIG_NEBULA_SND_PASSTHROUGH)
 #include <linux/nebula/hvcall.h>
 #include <linux/irq.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 static int hwirq;
 #define SMC_HYP_SECURE_ID 1
 #endif
@@ -91,7 +94,7 @@ static int mt6991_fe_startup(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct snd_pcm_runtime *runtime = substream->runtime;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	const struct snd_pcm_hardware *mtk_afe_hardware = afe->mtk_afe_hardware;
@@ -132,7 +135,7 @@ void mt6991_fe_shutdown(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt6991_afe_private *afe_priv = afe->platform_priv;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	int irq_id = memif->irq_usage;
@@ -164,7 +167,7 @@ int mt6991_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 	struct snd_pcm_runtime *const runtime = substream->runtime;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt6991_afe_private *afe_priv = afe->platform_priv;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
 	int irq_id = memif->irq_usage;
@@ -327,7 +330,7 @@ static int mt6991_memif_fs(struct snd_pcm_substream *substream,
 	struct snd_soc_component *component =
 		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
 	struct mtk_base_afe *afe = NULL;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 	unsigned int rate_reg = 0;
 	int cm = 0;
@@ -12828,7 +12831,7 @@ err_pm_disable:
 	return ret;
 }
 
-static int mt6991_afe_pcm_dev_remove(struct platform_device *pdev)
+static void mt6991_afe_pcm_dev_remove(struct platform_device *pdev)
 {
 	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
 
@@ -12843,7 +12846,7 @@ static int mt6991_afe_pcm_dev_remove(struct platform_device *pdev)
 
 	/* disable afe clock */
 	mt6991_afe_disable_clock(afe);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mt6991_afe_pcm_dt_match[] = {

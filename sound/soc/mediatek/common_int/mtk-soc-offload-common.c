@@ -27,6 +27,7 @@
  *
  *****************************************************/
 #include "mtk-auddrv-offloadcommon.h"
+#include <linux/mod_devicetable.h>
 #include <linux/compat.h>
 
 /* wake lock relate*/
@@ -39,6 +40,7 @@
 
 #include <audio_task_manager.h>
 #include <audio_ipi_dma.h>
+#include <linux/platform_device.h>
 
 //#define DEBUG_VERBOSE
 
@@ -971,10 +973,10 @@ static int mtk_asoc_dloffload_new(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
-static int mtk_dloffload_remove(struct platform_device *pdev)
+static void mtk_dloffload_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 static struct snd_compr_ops mtk_offload_compr_ops = {

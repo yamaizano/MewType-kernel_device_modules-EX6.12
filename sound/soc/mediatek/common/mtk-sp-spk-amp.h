@@ -5,6 +5,8 @@
 
 #ifndef _MTK_SP_SPK_AMP_H
 #define _MTK_SP_SPK_AMP_H
+
+struct platform_device;
 #include <sound/soc.h>
 
 struct mtk_spk_i2c_ctrl {

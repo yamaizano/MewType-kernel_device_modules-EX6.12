@@ -37,6 +37,7 @@
  *****************************************************************************/
 
 #include <linux/dma-mapping.h>
+#include <linux/mod_devicetable.h>
 #include <sound/pcm_params.h>
 
 #include "mtk-auddrv-afe.h"
@@ -48,6 +49,7 @@
 #include "mtk-soc-afe-control.h"
 #include "mtk-soc-pcm-common.h"
 #include "mtk-soc-pcm-platform.h"
+#include <linux/platform_device.h>
 
 static struct afe_mem_control_t *I2S2_ADC2_Control_context;
 static struct snd_dma_buffer *Adc2_Capture_dma_buf;
@@ -302,10 +304,10 @@ static int mtk_i2s2_adc2_data_component_probe(struct snd_soc_component *componen
 	return 0;
 }
 
-static int mtk_i2s2_adc2_remove(struct platform_device *pdev)
+static void mtk_i2s2_adc2_remove(struct platform_device *pdev)
 {
 	snd_soc_unregister_component(&pdev->dev);
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_OF)

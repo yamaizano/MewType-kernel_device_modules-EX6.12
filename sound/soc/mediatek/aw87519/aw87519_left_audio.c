@@ -30,6 +30,7 @@
 #include <linux/workqueue.h>
 #include <linux/hrtimer.h>
 #include "aw87519_audio.h"
+#include <linux/of.h>
 
 /*******************************************************************************
  * aw87519 marco

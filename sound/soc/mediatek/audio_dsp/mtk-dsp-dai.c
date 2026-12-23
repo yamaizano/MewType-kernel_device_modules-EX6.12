@@ -8,6 +8,7 @@
 
 #include "mtk-dsp-common.h"
 #include "mtk-base-dsp.h"
+#include <linux/platform_device.h>
 
 
 #define MTK_I2S_RATES \
