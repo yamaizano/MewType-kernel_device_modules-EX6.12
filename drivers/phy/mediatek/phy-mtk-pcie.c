@@ -16,6 +16,7 @@
 #include <linux/slab.h>
 
 #include "phy-mtk-io.h"
+#include <linux/of.h>
 
 /* PHY sif registers */
 #define PEXTP_DIG_GLB_00		0x0

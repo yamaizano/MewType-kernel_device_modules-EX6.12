@@ -16,6 +16,7 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/uaccess.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/pm_wakeirq.h>
 #include <linux/kobject.h>
@@ -2117,14 +2118,14 @@ static int eusb2_rptr_procfs_exit(struct eusb2_repeater *rptr)
 	return 0;
 }
 
-static int eusb2_repeater_remove(struct platform_device *pdev)
+static void eusb2_repeater_remove(struct platform_device *pdev)
 {
 	struct eusb2_repeater *rptr = dev_get_drvdata(&pdev->dev);
 
 	eusb2_rptr_procfs_exit(rptr);
 	repeater_sysfs_cleanup(rptr,&pdev->dev);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id eusb2_repeater_of_match_table[] = {

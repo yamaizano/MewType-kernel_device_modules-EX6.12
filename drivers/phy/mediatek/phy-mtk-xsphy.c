@@ -24,6 +24,7 @@
 #include <linux/uaccess.h>
 
 #include "phy-mtk-io.h"
+#include <linux/of.h>
 
 /* u2 phy banks */
 #define SSUSB_SIFSLV_MISC		0x000
@@ -2990,7 +2991,7 @@ static int mtk_phy_jtag_exit(struct phy *phy)
 }
 
 static struct phy *mtk_phy_xlate(struct device *dev,
-				 struct of_phandle_args *args)
+				 const struct of_phandle_args *args)
 {
 	struct mtk_xsphy *xsphy = dev_get_drvdata(dev);
 	struct xsphy_instance *inst = NULL;
@@ -3273,12 +3274,12 @@ static const struct dev_pm_ops mtk_xsphy_pm_ops = {
 };
 #define DEV_PM_OPS (IS_ENABLED(CONFIG_PM) ? &mtk_xsphy_pm_ops : NULL)
 
-static int mtk_xsphy_remove(struct platform_device *pdev)
+static void mtk_xsphy_remove(struct platform_device *pdev)
 {
 	struct mtk_xsphy *xsphy = dev_get_drvdata(&pdev->dev);
 
 	mtk_xsphy_procfs_exit(xsphy);
-	return 0;
+	return;
 }
 
 static struct platform_driver mtk_xsphy_driver = {

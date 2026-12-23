@@ -18,6 +18,7 @@
 
 #include <ufs-mediatek-sip.h>
 #include <ufs-mediatek.h>
+#include <linux/of.h>
 
 #define UFSPHY_CLKS_CNT    2
 
