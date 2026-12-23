@@ -25,6 +25,7 @@
 
 #include "ilitek_ts.h"
 #include "ilitek_common.h"
+#include <linux/of.h>
 
 #if ILITEK_PLAT == ILITEK_PLAT_MTK
 
@@ -320,7 +321,7 @@ int ctp_ts_detect(struct i2c_client *client, struct i2c_board_info *info)
 	struct i2c_adapter *adapter = client->adapter;
 
 	if (twi_id == adapter->nr) {
-		strlcpy(info->type, ILITEK_TS_NAME, I2C_NAME_SIZE);
+		strscpy(info->type, ILITEK_TS_NAME, I2C_NAME_SIZE);
 		return 0;
 	} else {
 		return -ENODEV;

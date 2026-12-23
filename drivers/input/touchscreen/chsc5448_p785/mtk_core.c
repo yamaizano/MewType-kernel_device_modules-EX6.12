@@ -3,6 +3,7 @@
 * Copyright (c) 2014 MediaTek Inc.
 */
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/init.h>
@@ -54,6 +55,7 @@ int semi_touch_resource_release(void)
 #include "hwmsensor.h"
 #include "hwmsen_dev.h"
 #include "sensors_io.h"
+#include <linux/of.h>
 struct hwmsen_object sm_obj_ps;
 
 // int semi_touch_proximity_update(unsigned char enter)

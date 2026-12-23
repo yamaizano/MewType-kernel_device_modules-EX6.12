@@ -19,6 +19,7 @@
   *
   */
 #include "goodix_ts_core.h"
+#include <linux/of.h>
 
 bool debug_log_flag = false;
 

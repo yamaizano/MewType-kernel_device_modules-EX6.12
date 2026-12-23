@@ -4381,7 +4381,7 @@ err_get_reg:
 	return retval;
 }
 
-static int synaptics_rmi4_remove(struct platform_device *pdev)
+static void synaptics_rmi4_remove(struct platform_device *pdev)
 {
 	unsigned char attr_count;
 	struct synaptics_rmi4_data *rmi4_data = platform_get_drvdata(pdev);
@@ -4444,7 +4444,7 @@ static int synaptics_rmi4_remove(struct platform_device *pdev)
 
 	kfree(rmi4_data);
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_FB

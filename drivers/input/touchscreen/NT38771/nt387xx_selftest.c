@@ -24,6 +24,7 @@
 
 #include "nt387xx.h"
 #include "nt387xx_selftest.h"
+#include <linux/of.h>
 
 #if NVT_TOUCH_MP
 

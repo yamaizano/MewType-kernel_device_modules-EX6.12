@@ -42,6 +42,7 @@
 #include <linux/platform_device.h>
 #include "synaptics_dsx.h"
 #include "synaptics_dsx_core.h"
+#include <linux/of.h>
 
 #define SYN_I2C_RETRY_TIMES 10
 

@@ -25,6 +25,7 @@
 
 #include "ilitek_ts.h"
 #include "ilitek_common.h"
+#include <linux/of.h>
 
 int ilitek_log_level_value = ILITEK_DEFAULT_LOG_LEVEL;
 struct ilitek_ts_data *ts;

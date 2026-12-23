@@ -26,7 +26,7 @@
 #include <linux/gpio/consumer.h>
 #include <linux/of_irq.h>
 #include <linux/pinctrl/consumer.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 /*P16 code for HQFEAT-89815 by liaoxianguo at 2025/4/1 start*/
 #include <uapi/linux/sched/types.h>
 /*P16 code for HQFEAT-89815 by liaoxianguo at 2025/4/1 end*/
@@ -61,6 +61,7 @@ extern int get_lockdown_info_for_nvt(unsigned char *lockdown_info);
 
 /* P16 code for HQFEAT-89651 by liaoxianguo at 2025/3/24 start */
 #include <linux/string.h>
+#include <linux/of.h>
 /* P16 code for HQFEAT-89651 by liaoxianguo at 2025/3/24 end */
 /*P16 code for HQFEAT-94426 by liuyupei at 2025/5/6 start*/
 #define NVT_VENDOR_TOUCH_IC '4'
@@ -4075,7 +4076,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 		/*P16 code for HQFEAT-102768 by p-zhaobeidou3 at 2025/4/16 end*/
 	}
 	if(tp_lockdown_info){
-		strlcpy(ts->lockdowninfo, tp_lockdown_info, LOCKDOWN_INFO_LENGTH);
+		strscpy(ts->lockdowninfo, tp_lockdown_info, LOCKDOWN_INFO_LENGTH);
         }
 /*P16 code for HQFEAT-89693 by xiongdejun at 2025/3/24 end*/
 /*P16 code for HQFEAT-94426 by liuyupei at 2025/5/6 start*/
@@ -4126,7 +4127,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	spi_set_drvdata(client, ts);
 
 	//---prepare for spi parameter---
-	if (ts->client->master->flags & SPI_MASTER_HALF_DUPLEX) {
+	if (ts->client->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) {
 		NVT_ERR("Full duplex not supported by master\n");
 		ret = -EIO;
 		goto err_ckeck_full_duplex;

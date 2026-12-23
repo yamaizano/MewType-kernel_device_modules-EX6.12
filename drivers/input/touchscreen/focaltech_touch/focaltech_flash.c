@@ -21,6 +21,7 @@
  * 1.Included header files
  *****************************************************************************/
 #include "focaltech_flash.h"
+#include <linux/vmalloc.h>
 #include "focaltech_core.h"
 
 /*****************************************************************************

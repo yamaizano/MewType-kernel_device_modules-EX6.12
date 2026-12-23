@@ -19,6 +19,7 @@
  *
  */
 #include "goodix_ts_core.h"
+#include <linux/vmalloc.h>
 
 #define BUS_TYPE_SPI				1
 #define BUS_TYPE_I2C				0
@@ -1350,7 +1351,7 @@ int goodix_fw_update_init(struct goodix_ts_core *core_data)
 	goodix_fw_update_ctrl.core_data = core_data;
 	goodix_fw_update_ctrl.mode = 0;
 
-	strlcpy(goodix_fw_update_ctrl.fw_name, core_data->board_data.fw_name,
+	strscpy(goodix_fw_update_ctrl.fw_name, core_data->board_data.fw_name,
 		sizeof(goodix_fw_update_ctrl.fw_name));
 
 #ifdef GOODIX_FW_SYSFS

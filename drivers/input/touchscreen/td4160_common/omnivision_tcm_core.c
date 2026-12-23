@@ -33,6 +33,7 @@
 #include <linux/interrupt.h>
 #include <linux/regulator/consumer.h>
 #include "omnivision_tcm_core.h"
+#include <linux/platform_device.h>
 
 /* #define RESET_ON_RESUME */
 
@@ -4348,7 +4349,7 @@ err_alloc_mem:
 	return retval;
 }
 
-static int ovt_tcm_remove(struct platform_device *pdev)
+static void ovt_tcm_remove(struct platform_device *pdev)
 {
 	int idx;
 	struct ovt_tcm_module_handler *mod_handler;
@@ -4458,7 +4459,7 @@ static int ovt_tcm_remove(struct platform_device *pdev)
     tcm_hcd = NULL;
     g_tcm_hcd = NULL;
 
-	return 0;
+	return;
 }
 
 static void ovt_tcm_shutdown(struct platform_device *pdev)

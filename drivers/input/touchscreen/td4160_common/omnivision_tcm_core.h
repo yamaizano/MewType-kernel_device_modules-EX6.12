@@ -31,6 +31,8 @@
 #ifndef _OMNIVISION_TCM_CORE_H_
 #define _OMNIVISION_TCM_CORE_H_
 
+
+struct platform_device;
 #include <linux/version.h>
 #include <linux/kernel.h>
 #include <linux/module.h>

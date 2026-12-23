@@ -23,6 +23,7 @@
 #include <linux/pinctrl/consumer.h>
 #include <linux/input/mt.h>
 #include "gt9xx.h"
+#include <linux/of.h>
 
 #define GOODIX_COORDS_ARR_SIZE	4
 #define PROP_NAME_SIZE		24
@@ -1189,7 +1190,7 @@ static ssize_t gtp_dofwupdate_store(struct device *dev,
 		goto exit;
 	}
 
-	strlcpy(update_file_name, buf, count);
+	strscpy(update_file_name, buf, count);
 	ts->force_update = true;
 	retval = gup_update_proc(update_file_name);
 	if (retval == FAIL)

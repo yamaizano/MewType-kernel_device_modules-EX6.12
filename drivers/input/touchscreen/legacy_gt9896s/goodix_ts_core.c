@@ -17,6 +17,7 @@
   *
   */
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
 #include <linux/slab.h>
@@ -57,6 +58,8 @@ static unsigned int x_last[GOODIX_MAX_TOUCH], y_last[GOODIX_MAX_TOUCH];
 #ifdef GT9896S_TZ
 #include <linux/thermal.h>
 #include <linux/math.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 static atomic_t delayed_reset;
 #endif
 
@@ -2536,7 +2539,7 @@ err_init:
 	return r;
 }
 
-static int gt9896s_ts_remove(struct platform_device *pdev)
+static void gt9896s_ts_remove(struct platform_device *pdev)
 {
 	struct gt9896s_ts_core *core_data = platform_get_drvdata(pdev);
 
@@ -2551,7 +2554,7 @@ static int gt9896s_ts_remove(struct platform_device *pdev)
 #endif
 	// can't free the memory for tools or gesture module
 	//kfree(core_data);
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_PM

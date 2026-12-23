@@ -33,6 +33,8 @@
 #include <linux/spi/spidev.h>
 
 #include <linux/platform_data/spi-mt65xx.h>  //具体哪一个平台文件请修改
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static unsigned char *buf;
 
@@ -639,7 +641,7 @@ static int ovt_tcm_spi_probe(struct spi_device *spi)
 {
 	int retval;
 
-    if (spi->master->flags & SPI_MASTER_HALF_DUPLEX) {
+    if (spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) {
         LOGE(&spi->dev,
              "Full duplex not supported by host\n");
         return -EIO;

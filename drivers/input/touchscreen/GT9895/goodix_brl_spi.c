@@ -19,10 +19,12 @@
   *
   */
 #include <linux/kernel.h>
+#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/spi/spi.h>
 
 #include "goodix_ts_core.h"
+#include <linux/platform_device.h>
 #define TS_DRIVER_NAME		"gtx8_spi"
 
 #define SPI_TRANS_PREFIX_LEN    1

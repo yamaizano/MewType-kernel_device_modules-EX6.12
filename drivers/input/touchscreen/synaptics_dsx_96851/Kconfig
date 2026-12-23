@@ -1,30 +1,10 @@
 #
-# Synaptics DSX touchscreen driver configuration
+# Synaptics DSX 96851 touchscreen driver configuration.
+# The shared TOUCHSCREEN_SYNAPTICS_DSX menuconfig and bus-interface choice are
+# declared once in synaptics_dsx_96789/Kconfig; GKI 6.12's stricter Kconfig
+# parser rejects re-declaring choice members with prompts.
 #
-menuconfig TOUCHSCREEN_SYNAPTICS_DSX
-	bool "Synaptics DSX touchscreen"
-	default y
-	help
-	  Say Y here if you have a Synaptics DSX touchscreen connected
-	  to your system.
-
-	  If unsure, say N.
-
 if TOUCHSCREEN_SYNAPTICS_DSX
-
-choice
-	default TOUCHSCREEN_SYNAPTICS_DSX_I2C
-	prompt "Synaptics DSX bus interface"
-config TOUCHSCREEN_SYNAPTICS_DSX_I2C
-	bool "RMI over I2C"
-	depends on I2C
-config TOUCHSCREEN_SYNAPTICS_DSX_SPI
-	bool "RMI over SPI"
-	depends on SPI_MASTER
-config TOUCHSCREEN_SYNAPTICS_DSX_RMI_HID_I2C
-	bool "HID over I2C"
-	depends on I2C
-endchoice
 
 config TOUCHSCREEN_SYNAPTICS_DSX_CORE_96851
 	tristate "Synaptics DSX core driver module"

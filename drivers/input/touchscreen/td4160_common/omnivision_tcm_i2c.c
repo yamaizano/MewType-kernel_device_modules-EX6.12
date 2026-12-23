@@ -31,6 +31,8 @@
 #include <linux/i2c.h>
 #include <linux/of_gpio.h>
 #include "omnivision_tcm_core.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define XFER_ATTEMPTS 10
 

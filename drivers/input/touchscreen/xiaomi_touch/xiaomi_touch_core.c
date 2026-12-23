@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include <linux/init.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/module.h>
 #include <linux/timer.h>
 #include <linux/rtc.h>
@@ -10,12 +12,14 @@
 #include <linux/types.h>
 #include <linux/input.h>
 #include <linux/math64.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include <net/sock.h>
 #include <net/netlink.h>
 #include "xiaomi_touch_common.h"
 #if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
 #include "../../../gpu/drm/mediatek/mediatek_v2/mi_disp/mi_disp_notifier.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 //#include "../tp_get_lcm_name/tp_get_lcd_name.h"
 #define NETLINK_TEST 24
@@ -410,7 +414,6 @@ int netlink_init(void)
 	netlink_cfg.groups = 0;
 	netlink_cfg.flags = 0;
 	netlink_cfg.input = nl_data_ready;
-	netlink_cfg.cb_mutex = NULL;
 	nl_sk = netlink_kernel_create(&init_net, NETLINK_TEST, &netlink_cfg);
 	if (!nl_sk) {
 		mi_ts_err("create netlink socket error\n");
@@ -774,7 +777,7 @@ static void xiaomi_touch_set_mode(struct xiaomi_touch_panel_data *panel,
 	}
 }
 
-static void xiaomi_touch_reset_mode(struct xiaomi_touch_panel_data *panel,
+static noinline void xiaomi_touch_reset_mode(struct xiaomi_touch_panel_data *panel,
 				   int touch_id, int mode)
 {
 	int values[CMD_DATA_BUF_SIZE] = { 0 };
@@ -1099,7 +1102,7 @@ static void xiaomi_touch_stop_panel(int touch_id)
 		struct xiaomi_touch_interface *data = touch_pdata->touch_data[touch_id];
 
 		/* Withdraw the contiguous callback section, not its live locks/data. */
-		memset(&data->setModeValue, 0,
+		memset((char *)data + offsetof(struct xiaomi_touch_interface, setModeValue), 0,
 		       offsetof(struct xiaomi_touch_interface, long_mode_len) -
 		       offsetof(struct xiaomi_touch_interface, setModeValue));
 #if IS_ENABLED(CONFIG_MIEV)
@@ -1904,7 +1907,7 @@ static const struct file_operations xiaomitouch_dev_fops = {
 	.unlocked_ioctl = xiaomi_touch_dev_ioctl,
 	.compat_ioctl = xiaomi_touch_dev_ioctl,
 	.release = xiaomi_touch_dev_release,
-	.llseek	= no_llseek,
+	.llseek	= noop_llseek,
 };
 static struct xiaomi_touch xiaomi_touch_dev = {
 	.misc_dev = {
@@ -4090,7 +4093,7 @@ out:
 	return ret;
 }
 
-static int xiaomi_touch_remove(struct platform_device *pdev)
+static void xiaomi_touch_remove(struct platform_device *pdev)
 {
 	struct xiaomi_touch_pdata *pdata = platform_get_drvdata(pdev);
 	int i;
@@ -4123,7 +4126,7 @@ static int xiaomi_touch_remove(struct platform_device *pdev)
 	xiaomi_touch_free_pdata(pdata);
 	platform_set_drvdata(pdev, NULL);
 	mutex_unlock(&touch_lifecycle_lock);
-	return 0;
+	return;
 }
 static struct platform_driver xiaomi_touch_device_driver = {
 	.probe		= xiaomi_touch_probe,

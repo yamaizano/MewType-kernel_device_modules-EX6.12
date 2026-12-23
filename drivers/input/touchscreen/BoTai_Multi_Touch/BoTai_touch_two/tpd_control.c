@@ -4,6 +4,7 @@
  */
 
 #include "tpd2.h"
+#include <linux/of.h>
 #include <linux/slab.h>
 #include <linux/device.h>
 #include <linux/miscdevice.h>
@@ -28,6 +29,8 @@
 	|| defined(CONFIG_MTK_S7020) \
 	|| defined(CONFIG_TOUCHSCREEN_MTK_SYNAPTICS_3320_50)
 #include <linux/input/mt.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif /* CONFIG_MTK_S3320 */
 /* for magnify velocity******************************************** */
 #define TOUCH_IOC_MAGIC 'A'
@@ -404,7 +407,7 @@ static struct miscdevice tpd2_misc_device = {
 static int __init tpd2_device_init_two(void);
 static void __exit tpd2_device_exit_two(void);
 static int tpd2_probe(struct platform_device *pdev);
-static int tpd2_remove(struct platform_device *pdev);
+static void tpd2_remove(struct platform_device *pdev);
 static struct work_struct tpd2_init_work;
 static struct workqueue_struct *tpd2_init_workqueue;
 static int tpd2_suspend_flag;
@@ -733,10 +736,10 @@ static int tpd2_probe(struct platform_device *pdev)
 
 	return 0;
 }
-static int tpd2_remove(struct platform_device *pdev)
+static void tpd2_remove(struct platform_device *pdev)
 {
 	input_unregister_device(tpd2->dev);
-	return 0;
+	return;
 }
 
 /* called when loaded into kernel */

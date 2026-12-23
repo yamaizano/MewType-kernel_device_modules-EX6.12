@@ -19,6 +19,8 @@
 #include <linux/i2c.h>
 
 #include "goodix_ts_core.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define TS_DRIVER_NAME				"gtx8_i2c"
 #define I2C_MAX_TRANSFER_SIZE		256

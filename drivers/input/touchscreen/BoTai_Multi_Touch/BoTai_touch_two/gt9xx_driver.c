@@ -19,6 +19,7 @@
  */
 
 #include "tpd2.h"
+#include <linux/vmalloc.h>
 
 
 #include "tpd2_gt9xx_common.h"
@@ -28,6 +29,7 @@
 #endif
 #ifdef GTP_PROXIMITY
 #include <linux/hwmsensor.h>
+#include <linux/vmalloc.h>
 #include <linux/hwmsen_dev.h>
 #include <linux/sensors_io.h>
 #endif

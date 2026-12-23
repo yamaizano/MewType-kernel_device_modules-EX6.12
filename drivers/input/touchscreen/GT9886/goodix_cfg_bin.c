@@ -18,6 +18,7 @@
  *
  */
 #include "goodix_cfg_bin.h"
+#include <linux/of.h>
 #define CFG_TAG ""
 int goodix_start_cfg_bin(struct goodix_ts_core *ts_core)
 {

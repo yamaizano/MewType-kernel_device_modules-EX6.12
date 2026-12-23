@@ -11,6 +11,7 @@
 
 #include "nt36xxx.h"
 #include "nt36xxx_mp_ctrlram.h"
+#include <linux/of.h>
 
 #if NVT_TOUCH_MP
 
