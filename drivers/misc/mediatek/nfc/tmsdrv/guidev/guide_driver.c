@@ -4,6 +4,7 @@
  */
 
 #include "guide_driver.h"
+#include <linux/of.h>
 
 /*********** PART0: Global Variables Area ***********/
 struct guide_dev *guidev = NULL;

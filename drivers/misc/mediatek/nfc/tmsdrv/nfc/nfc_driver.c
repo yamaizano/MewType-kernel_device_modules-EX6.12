@@ -4,6 +4,7 @@
  */
 
 #include "nfc_driver.h"
+#include <linux/mod_devicetable.h>
 
 /*********** PART0: Global Variables Area ***********/
 size_t last_count = 0;
@@ -449,7 +450,7 @@ static int nfc_device_close(struct inode *inode, struct file *file)
 
 static const struct file_operations nfc_fops = {
     .owner          = THIS_MODULE,
-    .llseek         = no_llseek,
+    .llseek         = noop_llseek,
     .open           = nfc_device_open,
     .release        = nfc_device_close,
     .read           = nfc_device_read,

@@ -4,6 +4,7 @@
  */
 
 #include "ese_common.h"
+#include <linux/of.h>
 
 /*********** PART0: Global Variables Area ***********/
 

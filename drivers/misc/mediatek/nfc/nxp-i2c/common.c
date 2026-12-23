@@ -22,6 +22,7 @@
 #include <linux/delay.h>
 
 #include "common_ese.h"
+#include <linux/of.h>
 
 int nfc_parse_dt(struct device *dev, struct platform_configs *nfc_configs,
 		 uint8_t interface)

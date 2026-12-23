@@ -4,6 +4,7 @@
  */
 
 #include "ese_driver.h"
+#include <linux/mod_devicetable.h>
 
 #define CLOCK_SPI 1
 #ifdef CLOCK_SPI
