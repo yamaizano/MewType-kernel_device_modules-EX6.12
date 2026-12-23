@@ -6,6 +6,8 @@
 #ifndef _MTK_CCU_COMMON_H
 #define _MTK_CCU_COMMON_H
 
+
+struct platform_device;
 #include <linux/interrupt.h>
 #include <linux/cdev.h>
 #include <linux/remoteproc/mtk_ccu.h>

@@ -7,6 +7,8 @@
 #ifndef __RPOC_MTK_CCU_H
 #define __RPOC_MTK_CCU_H
 
+
+struct platform_device;
 #include <linux/remoteproc.h>
 #include <linux/platform_device.h>
 

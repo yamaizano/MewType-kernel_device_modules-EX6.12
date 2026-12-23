@@ -14,6 +14,7 @@
 #include "rpmsg_internal.h"
 #include <linux/soc/mediatek/mtk-mbox.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
+#include <linux/platform_device.h>
 
 #define to_mtk_rpmsg_device(r) container_of(r, struct mtk_rpmsg_device, rpdev)
 #define to_mtk_rpmsg_endpoint(r) container_of(r, struct mtk_rpmsg_endpoint, ept)
@@ -130,7 +131,7 @@ mtk_rpmsg_create_channel(struct mtk_rpmsg_device *mdev, u32 chan_id, char *name)
 	mbdev = mdev->mbdev;
 	spin_lock_init(&mchan->channel_lock);
 	mchan->info.src = chan_id;
-	strlcpy(mchan->info.name, name, RPMSG_NAME_SIZE);
+	strscpy(mchan->info.name, name, RPMSG_NAME_SIZE);
 
 	count = mbdev->recv_count;
 	for (i = 0; i < count; ++i) {

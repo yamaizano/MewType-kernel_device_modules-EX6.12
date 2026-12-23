@@ -6,6 +6,8 @@
 #ifndef __MTK_TINYSYS_IPI_H__
 #define __MTK_TINYSYS_IPI_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-mbox.h>
 

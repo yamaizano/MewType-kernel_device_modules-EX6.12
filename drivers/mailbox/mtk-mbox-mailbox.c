@@ -35,6 +35,7 @@
 /* for secure mode*/
 #include <linux/arm-smccc.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
+#include <linux/platform_device.h>
 
 enum mtk_tinysys_sspm_kernel_op {
 	MTK_TINYSYS_SSPM_KERNEL_OP_MBOX_CLEAR = 0,
@@ -326,12 +327,12 @@ static const struct of_device_id tinysys_mbox_of_ids[] = {
 	{}
 };
 
-static int tinysys_mbox_remove(struct platform_device *pdev)
+static void tinysys_mbox_remove(struct platform_device *pdev)
 {
 #ifdef CONFIG_MTK_SCMI_TIMEOUT_HOOK
 	unregister_trace_android_vh_scmi_timeout_sync(scmi_timeout_set, NULL);
 #endif
-	return 0;
+	return;
 }
 
 static struct platform_driver tinysys_mbox_drv = {

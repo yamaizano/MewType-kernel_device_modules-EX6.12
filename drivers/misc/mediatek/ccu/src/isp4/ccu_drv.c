@@ -78,6 +78,7 @@ static wait_queue_head_t wait_queue_deque;
 static wait_queue_head_t wait_queue_enque;
 
 #include <linux/dma-buf.h>
+#include <linux/of.h>
 
 // static uint32_t ccu_version;
 static uint32_t clock_num;
@@ -117,7 +118,7 @@ static irqreturn_t ccu_isr_callback_xxx(int irq, void *device_id)
 
 static int ccu_probe(struct platform_device *dev);
 
-static int ccu_remove(struct platform_device *dev);
+static void ccu_remove(struct platform_device *dev);
 
 static int ccu_suspend(struct platform_device *dev, pm_message_t mesg);
 
@@ -1566,7 +1567,7 @@ EXIT:
 }
 
 
-static int ccu_remove(struct platform_device *pDev)
+static void ccu_remove(struct platform_device *pDev)
 {
 	/*    struct resource *pRes; */
 
@@ -1599,7 +1600,7 @@ static int ccu_remove(struct platform_device *pDev)
 	class_destroy(ccu_class);
 	ccu_class = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 static int ccu_suspend(struct platform_device *pdev, pm_message_t mesg)

@@ -2,6 +2,7 @@
 // Copyright (c) 2016 MediaTek Inc.
 
 #include <linux/types.h>
+#include <linux/mod_devicetable.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>

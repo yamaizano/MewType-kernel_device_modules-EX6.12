@@ -6,6 +6,8 @@
 #ifndef __MTK_MBOX_H__
 #define __MTK_MBOX_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/completion.h>
 #include <linux/mutex.h>
