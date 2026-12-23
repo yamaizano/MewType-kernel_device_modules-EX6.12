@@ -6,6 +6,8 @@
 #ifndef ADSP_CLK_TINYSYS_H
 #define ADSP_CLK_TINYSYS_H
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include "adsp_clk.h"
 

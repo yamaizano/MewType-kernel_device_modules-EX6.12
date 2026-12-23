@@ -9,6 +9,7 @@
 #include <linux/platform_device.h>
 #include "adsp_platform_driver.h"
 #include "adsp_qos.h"
+#include <linux/of.h>
 
 #define SCENE_MASK(scene)           (1ULL << (scene))
 #define SCENE_STA_SET(status, scene) ((status) |= SCENE_MASK(scene))

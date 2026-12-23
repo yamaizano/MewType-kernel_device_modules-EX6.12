@@ -281,10 +281,10 @@ ERROR:
 	return ret;
 }
 
-static int adspsys_drv_remove(struct platform_device *pdev)
+static void adspsys_drv_remove(struct platform_device *pdev)
 {
 	pm_runtime_disable(&pdev->dev);
-	return 0;
+	return;
 }
 
 static int adsp_core_drv_probe(struct platform_device *pdev)
@@ -377,9 +377,9 @@ static int adsp_core_drv_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int adsp_core_drv_remove(struct platform_device *pdev)
+static void adsp_core_drv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static int adsp_qos_scene_probe(struct platform_device *pdev)
@@ -396,9 +396,9 @@ static int adsp_qos_scene_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int adsp_qos_scene_remove(struct platform_device *pdev)
+static void adsp_qos_scene_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static int adsp_pd_event(struct notifier_block *nb,
@@ -439,9 +439,9 @@ static int adsp_slp_prot_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int adsp_slp_prot_remove(struct platform_device *pdev)
+static void adsp_slp_prot_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static struct platform_driver adspsys_driver = {

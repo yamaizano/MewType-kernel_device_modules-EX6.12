@@ -37,6 +37,7 @@
 #include <linux/printk.h>
 #include <linux/miscdevice.h>
 /* #include <linux/wakelock.h> */
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/compat.h>
 #include <linux/uaccess.h>
@@ -3916,10 +3917,10 @@ static int VowDrv_probe(struct platform_device *dev)
 	return 0;
 }
 
-static int VowDrv_remove(struct platform_device *dev)
+static void VowDrv_remove(struct platform_device *dev)
 {
 	VOWDRV_DEBUG("%s()\n", __func__);
-	return 0;
+	return;
 }
 
 static void VowDrv_shutdown(struct platform_device *dev)

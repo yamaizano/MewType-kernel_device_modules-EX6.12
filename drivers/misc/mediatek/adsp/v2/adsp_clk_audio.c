@@ -7,6 +7,7 @@
 #include <linux/pm_runtime.h>
 #include "adsp_clk_audio.h"
 #include "adsp_core.h"
+#include <linux/platform_device.h>
 
 enum adsp_clk {
 	CLK_TOP_ADSP_SEL,

@@ -9,6 +9,7 @@
 #include <linux/platform_device.h>
 #include "adsp_platform_driver.h"
 #include "adsp_ipic.h"
+#include <linux/of.h>
 
 #define IPIC_CHN_BASE              ipic_ctrl.ipic_chn
 #define IPIC_SRC_CLR               ipic_ctrl.ipic_src_clr

@@ -6,6 +6,8 @@
 #ifndef __ADSP_RESERVEDMEM_DEFINE_H__
 #define __ADSP_RESERVEDMEM_DEFINE_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 //#define MEM_DEBUG

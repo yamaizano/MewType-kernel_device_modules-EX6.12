@@ -4,6 +4,7 @@
  */
 
 #include <linux/io.h>
+#include <linux/of.h>
 #if IS_ENABLED(CONFIG_OF_RESERVED_MEM)
 #include <linux/of.h>
 #include <linux/of_reserved_mem.h>
@@ -14,6 +15,7 @@
 #include "adsp_reserved_mem.h"
 #include "adsp_platform.h"
 #include "adsp_core.h"
+#include <linux/platform_device.h>
 
 
 #define ADSP_MEM_RESERVED_KEY "mediatek,reserve-memory-adsp_share"

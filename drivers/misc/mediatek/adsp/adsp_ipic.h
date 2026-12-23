@@ -6,6 +6,8 @@
 #ifndef ADSP_IPIC_H
 #define ADSP_IPIC_H
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 struct adsp_ipic_mbox_data {

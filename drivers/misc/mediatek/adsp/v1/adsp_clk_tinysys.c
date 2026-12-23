@@ -6,6 +6,7 @@
 #include <linux/clk.h>
 #include <linux/pm_runtime.h>
 #include "adsp_clk_tinysys.h"
+#include <linux/platform_device.h>
 
 enum adsp_clk {
 	CLK_ADSP_CK_CG,

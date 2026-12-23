@@ -6,6 +6,8 @@
 #ifndef ADSP_QOS_H
 #define ADSP_QOS_H
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/interconnect.h>
 

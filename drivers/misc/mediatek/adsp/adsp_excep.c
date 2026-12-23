@@ -13,6 +13,7 @@
 #include <linux/io.h>
 #include <linux/ktime.h>
 #if IS_ENABLED(CONFIG_PM_WAKELOCKS)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)

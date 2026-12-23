@@ -6,6 +6,8 @@
 #ifndef __ADSP_MBOX_H__
 #define __ADSP_MBOX_H__
 
+
+struct platform_device;
 #include <linux/soc/mediatek/mtk-mbox.h>
 #include <linux/soc/mediatek/mtk_tinysys_ipi.h>
 

@@ -5,6 +5,7 @@
 
 #include <linux/clk.h>
 #include "adsp_clk_tinysys.h"
+#include <linux/platform_device.h>
 
 enum adsp_clk {
 	CLK_SCP_SYS_ADSP,

@@ -6,6 +6,8 @@
 #ifndef ADSP_MT6893_H
 #define ADSP_MT6893_H
 
+
+struct platform_device;
 #include <linux/soc/mediatek/mtk-mbox.h>
 #include "adsp_platform_driver.h"
 

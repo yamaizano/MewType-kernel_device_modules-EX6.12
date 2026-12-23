@@ -15,6 +15,7 @@
 #include "audio_ipi_platform_common.h"
 #include "audio_messenger_ipi.h"
 #include "adsp_ipi_queue.h"
+#include <linux/platform_device.h>
 struct ipi_ctrl_s adsp_ipi_ctrl;
 char *adsp_core_ids[ADSP_CORE_TOTAL] = {"ADSP A"};
 #endif
