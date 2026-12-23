@@ -12,6 +12,8 @@
 #ifndef __STMMAC_PLATFORM_DATA
 #define __STMMAC_PLATFORM_DATA
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/phy.h>
 

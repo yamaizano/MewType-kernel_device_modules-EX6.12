@@ -18,6 +18,7 @@
  */
 
 #include "cfg80211.h"
+#include <linux/vmalloc.h>
 #include "main.h"
 #include "11n.h"
 #include "wmm.h"

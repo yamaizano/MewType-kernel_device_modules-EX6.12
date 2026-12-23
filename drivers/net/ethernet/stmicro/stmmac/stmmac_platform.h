@@ -9,6 +9,8 @@
 #ifndef __STMMAC_PLATFORM_H__
 #define __STMMAC_PLATFORM_H__
 
+
+struct platform_device;
 #include "stmmac.h"
 
 struct plat_stmmacenet_data *

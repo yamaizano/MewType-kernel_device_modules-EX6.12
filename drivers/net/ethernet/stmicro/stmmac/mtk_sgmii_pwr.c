@@ -10,6 +10,7 @@
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
+#include <linux/platform_device.h>
 
 static int sgmii_probe(struct platform_device *pdev)
 {
@@ -24,12 +25,12 @@ static int sgmii_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int sgmii_remove(struct platform_device *pdev)
+static void sgmii_remove(struct platform_device *pdev)
 {
 	pm_runtime_put_sync(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
 
-	return 0;
+	return;
 }
 
 int sgmii_suspend(struct device *device)
