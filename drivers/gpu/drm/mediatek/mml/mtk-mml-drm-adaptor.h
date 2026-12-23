@@ -7,6 +7,8 @@
 #ifndef __MTK_MML_DRM_ADAPTOR_H__
 #define __MTK_MML_DRM_ADAPTOR_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/types.h>
 

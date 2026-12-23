@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/mod_devicetable.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -225,14 +226,14 @@ static int mtk_mmlsys_bypass_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_mmlsys_bypass_remove(struct platform_device *pdev)
+static void mtk_mmlsys_bypass_remove(struct platform_device *pdev)
 {
 	struct mtk_mmlsys_bypass *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_mmlsys_bypass_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_mmlsys_bypass_driver_dt_match[] = {

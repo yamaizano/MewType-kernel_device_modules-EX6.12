@@ -5,6 +5,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/version.h>
 #include <linux/component.h>
 #include <linux/delay.h>
 #include <linux/module.h>
@@ -24,6 +25,7 @@
 #include "mtk-mml-tile.h"
 #include "tile_mdp_func.h"
 #include "mtk-mml-pq-core.h"
+#include <linux/of.h>
 
 #define SYS_SHADOW_CTRL		0x010
 #define SYS_MISC_REG		0x0f0
@@ -1530,7 +1532,9 @@ static int sys_comp_init(struct device *dev, struct mml_sys *sys,
 	int cnt, i;
 	struct property *prop;
 	const char *name;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 	const __be32 *p;
+#endif
 	u32 value, comp_id, selbit, selmask;
 	s32 ret;
 
@@ -1574,7 +1578,11 @@ static int sys_comp_init(struct device *dev, struct mml_sys *sys,
 
 	/* Initialize dbg-regs */
 	i = 0;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+	of_property_for_each_u32(node, "dbg-reg-offsets", value) {
+#else
 	of_property_for_each_u32(node, "dbg-reg-offsets", prop, p, value) {
+#endif
 		if (i > MML_MAX_SYS_DBG_REGS) {
 			dev_err(dev, "no dbg-reg-offsets or out of size in component %s: %d\n",
 				node->full_name, i);
@@ -2902,10 +2910,10 @@ static int probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	mml_sys_destroy(pdev, platform_get_drvdata(pdev), &mml_comp_ops);
-	return 0;
+	return;
 }
 
 static const struct mml_data mt6893_mml_data = {

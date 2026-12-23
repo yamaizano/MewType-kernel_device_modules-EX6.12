@@ -5,6 +5,7 @@
  */
 
 #include <linux/component.h>
+#include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/dma-mapping.h>
 #include <linux/ioport.h>
@@ -27,6 +28,7 @@
 
 #ifdef CONFIG_MTK_SMI_EXT
 #include "smi_public.h"
+#include <linux/of.h>
 #endif
 
 /* RROT register offset */
@@ -2824,10 +2826,10 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_rrot_driver_dt_match[] = {

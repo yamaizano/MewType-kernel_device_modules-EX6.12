@@ -21,6 +21,7 @@
 #include "mtk_log.h"
 #include "mtk_dump.h"
 #include "mtk_disp_pq_helper.h"
+#include <linux/of.h>
 
 #define DMDP_AAL_EN		0x0000
 #define DMDP_AAL_CFG		0x0020
@@ -598,14 +599,14 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_mdp_aal_remove(struct platform_device *pdev)
+static void disp_mdp_aal_remove(struct platform_device *pdev)
 {
 	struct mtk_dmdp_aal *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_dmdp_aal_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_dmdp_aal_data mt6885_dmdp_aal_driver_data = {

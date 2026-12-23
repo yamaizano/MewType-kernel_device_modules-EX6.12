@@ -5,6 +5,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/vmalloc.h>
 #include <linux/component.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>

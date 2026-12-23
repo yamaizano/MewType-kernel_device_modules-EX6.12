@@ -11,6 +11,7 @@
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/phy/phy.h>
+#include <linux/of.h>
 
 #define LVDSTX_CTL1	0x00
 #define LVDSTX_CTL2	0x04
@@ -229,10 +230,10 @@ static int mtk_lvds_tx_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_lvds_tx_remove(struct platform_device *pdev)
+static void mtk_lvds_tx_remove(struct platform_device *pdev)
 {
 	of_clk_del_provider(pdev->dev.of_node);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_lvds_tx_match[] = {

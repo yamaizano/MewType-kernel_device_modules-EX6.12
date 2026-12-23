@@ -4,6 +4,8 @@
  */
 
 #include <linux/debugfs.h>
+#include <linux/mod_devicetable.h>
+#include <linux/vmalloc.h>
 #include <linux/delay.h>
 #include <linux/dma-fence.h>
 #include <linux/dma-heap.h>
@@ -2940,9 +2942,9 @@ static int probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id test_of_ids[] = {

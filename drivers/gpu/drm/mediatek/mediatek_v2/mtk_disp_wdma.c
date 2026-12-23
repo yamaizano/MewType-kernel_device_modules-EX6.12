@@ -28,6 +28,7 @@
 #include "mtk_disp_wdma.h"
 #include "mtk_disp_pmqos.h"
 #include "platform/mtk_drm_platform.h"
+#include <linux/of.h>
 
 #define DO_DIV_ROUND_UP(n, d) DO_COMMON_DIV(((n) + (d) - 1), (d))
 #define DISP_REG_WDMA_INTEN 0x0000
@@ -2804,14 +2805,14 @@ static int mtk_disp_wdma_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_wdma_remove(struct platform_device *pdev)
+static void mtk_disp_wdma_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_wdma *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_wdma_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_wdma_data mt6779_wdma_driver_data = {

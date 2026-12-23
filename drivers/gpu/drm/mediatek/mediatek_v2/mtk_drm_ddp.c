@@ -4,6 +4,8 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
@@ -41,6 +43,7 @@
 #ifdef CONFIG_MI_DISP
 #ifdef CONFIG_VIS_DISPLAY_DALI
 #include "vis_display.h"
+#include <linux/of.h>
 #endif
 #endif
 
@@ -39909,9 +39912,9 @@ SKIP_OVLSYS_CONFIG:
 	return 0;
 }
 
-static int mtk_ddp_remove(struct platform_device *pdev)
+static void mtk_ddp_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id ddp_driver_dt_match[] = {

@@ -5,6 +5,7 @@
  */
 
 #include <linux/component.h>
+#include <linux/of.h>
 #include <linux/dma-mapping.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
@@ -24,6 +25,7 @@
 
 #ifdef CONFIG_MTK_SMI_EXT
 #include "smi_public.h"
+#include <linux/of.h>
 #endif
 
 #define RDMA_EN				0x000
@@ -1318,10 +1320,10 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_pq_rdma_driver_dt_match[] = {

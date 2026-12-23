@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/vmalloc.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -36,6 +37,8 @@
 #include "scp.h"
 #include <linux/iommu.h>
 #include <mtk-smmu-v3.h>
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 /* ODDMR TOP */
 #define DISP_ODDMR_TOP_CTR_1 0x0004
@@ -11505,14 +11508,14 @@ err:
 	return ret;
 }
 
-static int mtk_disp_oddmr_remove(struct platform_device *pdev)
+static void mtk_disp_oddmr_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_oddmr *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_oddmr_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_oddmr_data mt6985_oddmr_driver_data = {

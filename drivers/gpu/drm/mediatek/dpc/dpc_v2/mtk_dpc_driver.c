@@ -42,6 +42,8 @@
 #include "mtk-mml-dpc.h"
 #include "mdp_dpc.h"
 #include "mtk_vdisp.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 #define DPC_MEM_SIZE 0x2000
 
@@ -2358,10 +2360,10 @@ static int mtk_dpc_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_dpc_remove(struct platform_device *pdev)
+static void mtk_dpc_remove(struct platform_device *pdev)
 {
 	DPCFUNC();
-	return 0;
+	return;
 }
 
 static void mtk_dpc_shutdown(struct platform_device *pdev)

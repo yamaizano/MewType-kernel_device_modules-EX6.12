@@ -7,6 +7,8 @@
 #ifndef __MTK_MML_SYS_H__
 #define __MTK_MML_SYS_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/component.h>
 

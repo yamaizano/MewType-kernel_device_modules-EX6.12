@@ -12,6 +12,7 @@
 #include <drm/drm_bridge.h>
 #include <drm/drm_encoder.h>
 #include <linux/delay.h>
+#include <linux/vmalloc.h>
 #include <linux/clk.h>
 #include <linux/clocksource.h>
 #include <linux/sched.h>
@@ -16410,7 +16411,7 @@ error_:
 	return -EPROBE_DEFER;
 }
 
-static int mtk_dsi_remove(struct platform_device *pdev)
+static void mtk_dsi_remove(struct platform_device *pdev)
 {
 	struct mtk_dsi *dsi = platform_get_drvdata(pdev);
 
@@ -16431,7 +16432,7 @@ static int mtk_dsi_remove(struct platform_device *pdev)
 	}
 #endif
 
-	return 0;
+	return;
 }
 
 struct platform_driver mtk_dsi_driver = {

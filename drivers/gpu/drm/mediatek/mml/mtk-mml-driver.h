@@ -7,6 +7,8 @@
 #ifndef __MTK_MML_DRIVER_H__
 #define __MTK_MML_DRIVER_H__
 
+
+struct platform_device;
 #include <linux/component.h>
 #include <linux/platform_device.h>
 #include <linux/mailbox_client.h>

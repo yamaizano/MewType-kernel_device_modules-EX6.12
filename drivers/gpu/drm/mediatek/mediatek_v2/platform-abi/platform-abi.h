@@ -2,6 +2,8 @@
 #ifndef DISPLAY_PLATFORM_ABI_H
 #define DISPLAY_PLATFORM_ABI_H
 
+
+struct platform_device;
 /*
  * OS3.0.305 mediatek-drm Build ID: c9dd9e330e02b9c67ab167d857331bc25962a565.
  * The stock and native consumers' instructions and normalized relocations

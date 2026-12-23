@@ -4,6 +4,8 @@
  */
 
 #include <asm/barrier.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_blend.h>
@@ -118,6 +120,7 @@ module_param(debug_trigger_loop, int, 0644);
 
  #ifdef CONFIG_MI_DISP_FOD_SYNC
  #include "mi_disp/mi_drm_crtc.h"
+#include <linux/of.h>
  #endif
 int debug_pu_skip = 1;
 module_param(debug_pu_skip, int, 0644);
@@ -181,9 +184,6 @@ static unsigned int cmdq_client_num;
 
 struct timespec64 atomic_flush_tval;
 struct timespec64 rdma_sof_tval;
-#if !IS_ENABLED(CONFIG_MTK_PMQOS)
-static void mmqos_hrt_dump(void);
-#endif
 
 bool hdr_en;
 static const char * const crtc_gce_client_str[] = {
@@ -9064,9 +9064,6 @@ static int _mtk_crtc_cmdq_smi_info_dump(void *data)
 			DDPPR_ERR("wait %s fail, ret=%d\n", __func__, ret);
 
 		mtk_smi_dbg_hang_detect("disp_underrun");
-#if !IS_ENABLED(CONFIG_MTK_PMQOS)
-		mmqos_hrt_dump();
-#endif
 		mmdvfs_debug_status_dump(NULL);
 		atomic_set(&mtk_crtc->smi_info_dump_event, 0);
 

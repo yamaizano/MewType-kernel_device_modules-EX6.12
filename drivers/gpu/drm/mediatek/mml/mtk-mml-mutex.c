@@ -17,6 +17,7 @@
 #include "mtk-mml-dle-adaptor.h"
 #include "mtk-mml-drm-adaptor.h"
 #include "mtk-mml-mmp.h"
+#include <linux/of.h>
 
 #define MUTEX_INTEN	0x000
 #define MUTEX_INSTA	0x004
@@ -853,11 +854,11 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 static const struct mutex_data mt6983_mutex_data = {

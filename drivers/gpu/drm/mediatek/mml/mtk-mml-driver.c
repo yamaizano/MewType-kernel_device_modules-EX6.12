@@ -5,6 +5,8 @@
  */
 
 #include <linux/module.h>
+#include <linux/vmalloc.h>
+#include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
@@ -40,6 +42,8 @@
 
 #if IS_ENABLED(CONFIG_PROC_FS)
 #include <linux/proc_fs.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #define MML_DEBUG_PROC
 #endif
 
@@ -2576,7 +2580,7 @@ err_sys_add:
 	return ret;
 }
 
-static int mml_remove(struct platform_device *pdev)
+static void mml_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mml_dev *mml = platform_get_drvdata(pdev);
@@ -2601,7 +2605,7 @@ static int mml_remove(struct platform_device *pdev)
 	mml_sys_destroy(pdev, mml->sys, &sys_comp_ops);
 	devm_kfree(dev, mml);
 
-	return 0;
+	return;
 }
 
 static int __maybe_unused mml_pm_suspend(struct device *dev)

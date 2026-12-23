@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -36,6 +37,7 @@
 #ifdef CONFIG_LEDS_MTK_MODULE
 #define CONFIG_LEDS_BRIGHTNESS_CHANGED
 #include <linux/leds-mtk.h>
+#include <linux/of.h>
 #else
 #define mtk_leds_brightness_set(x, y, m, n) do { } while (0)
 #endif
@@ -1406,7 +1408,7 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_ccorr_remove(struct platform_device *pdev)
+static void disp_ccorr_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_ccorr *priv = dev_get_drvdata(&pdev->dev);
 
@@ -1417,7 +1419,7 @@ static int disp_ccorr_remove(struct platform_device *pdev)
 	if (priv->ddp_comp.id == DDP_COMPONENT_CCORR0)
 		mtk_leds_unregister_notifier(&leds_init_notifier);
 #endif
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_ccorr_data mt6768_ccorr_driver_data = {

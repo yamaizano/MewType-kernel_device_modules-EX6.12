@@ -8,6 +8,8 @@
 #ifndef __MTK_MML_CORE_H__
 #define __MTK_MML_CORE_H__
 
+
+struct platform_device;
 #include <linux/atomic.h>
 #include <linux/completion.h>
 #include <linux/dma-fence.h>

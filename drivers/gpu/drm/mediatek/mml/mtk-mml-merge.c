@@ -4,6 +4,7 @@
  * Author: Dennis YC Hsieh <dennis-yc.hsieh@mediatek.com>
  */
 
+#include <linux/of.h>
 #include <linux/component.h>
 #include <linux/dma-mapping.h>
 #include <linux/ioport.h>
@@ -371,10 +372,10 @@ static int probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int remove(struct platform_device *pdev)
+static void remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mml_comp_ops);
-	return 0;
+	return;
 }
 
 const struct of_device_id mml_merge_driver_dt_match[] = {

@@ -20,6 +20,8 @@
 #include "mtk-mml-pq-core.h"
 #include "mtk-mml-mmp.h"
 #include "mtk-mml-dpc.h"
+#include <linux/platform_device.h>
+#include <linux/vmalloc.h>
 
 #if IS_ENABLED(CONFIG_ARCH_DMA_ADDR_T_64BIT)
 #define MML_TRACE_MSG_LEN 1024

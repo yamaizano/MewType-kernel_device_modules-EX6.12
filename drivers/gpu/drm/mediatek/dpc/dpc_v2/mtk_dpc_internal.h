@@ -6,6 +6,8 @@
 #ifndef __MTK_DPC_INTERNAL_H__
 #define __MTK_DPC_INTERNAL_H__
 
+
+struct platform_device;
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #include <aee.h>
 #endif

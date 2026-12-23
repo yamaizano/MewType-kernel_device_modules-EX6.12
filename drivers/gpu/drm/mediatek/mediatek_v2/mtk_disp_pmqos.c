@@ -13,6 +13,7 @@
 #include "mtk_disp_vidle.h"
 
 #include <linux/clk.h>
+#include <linux/vmalloc.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
 
@@ -31,6 +32,7 @@ extern u32 *disp_perfs;
 #endif
 
 #include <linux/module.h>
+#include <linux/of.h>
 int debug_vidle_bw;
 module_param(debug_vidle_bw, int, 0644);
 

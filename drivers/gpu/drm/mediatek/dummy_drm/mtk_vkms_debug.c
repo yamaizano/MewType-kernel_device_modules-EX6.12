@@ -4,8 +4,10 @@
  */
 
 #include "mtk_vkms_drv.h"
+#include <linux/vmalloc.h>
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 #include <linux/debugfs.h>
+#include <linux/vmalloc.h>
 #include <mt-plat/mrdump.h>
 #endif
 

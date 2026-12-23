@@ -10,6 +10,7 @@
 #include "mtk_drm_drv.h"
 #include "mtk_drm_session.h"
 #include "mtk_drm_mmp.h"
+#include <linux/of.h>
 
 static DEFINE_MUTEX(disp_session_lock);
 

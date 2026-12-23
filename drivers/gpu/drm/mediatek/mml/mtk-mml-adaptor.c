@@ -5,6 +5,7 @@
  */
 
 #include <linux/sched.h>
+#include <linux/vmalloc.h>
 #include <linux/time64.h>
 #include <uapi/linux/sched/types.h>
 

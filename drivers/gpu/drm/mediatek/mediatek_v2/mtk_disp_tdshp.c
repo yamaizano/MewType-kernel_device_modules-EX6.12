@@ -6,6 +6,8 @@
 #include "mtk_disp_tdshp.h"
 #include "mtk_disp_pq_helper.h"
 #include "mtk_disp_aal.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
  /*******************************/
  /* field definition */
@@ -1440,7 +1442,7 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_tdshp_remove(struct platform_device *pdev)
+static void disp_tdshp_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_tdshp *priv = dev_get_drvdata(&pdev->dev);
 
@@ -1449,7 +1451,7 @@ static int disp_tdshp_remove(struct platform_device *pdev)
 
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 	pr_notice("%s-\n", __func__);
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_tdshp_data mt6983_tdshp_driver_data = {

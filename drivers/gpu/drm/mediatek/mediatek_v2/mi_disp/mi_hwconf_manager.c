@@ -72,10 +72,10 @@ void hw_item_add_child(hw_item *root, const char *name, const char *value)
 	} else {
 		memset(it, 0, sizeof(hw_item));
 		if (name)
-			strlcpy(it->name, name, MAX_LEN_STR);
+			strscpy(it->name, name, MAX_LEN_STR);
 
 		if (value)
-			strlcpy(it->value, value, MAX_LEN_STR);
+			strscpy(it->value, value, MAX_LEN_STR);
 
 		child = root->child;
 
@@ -98,7 +98,7 @@ void hw_item_update_child(hw_item *child, const char *name, const char *value)
 
 	memset(child->value, 0, MAX_LEN_STR);
 	if (value) {
-		strlcpy(child->value, value, MAX_LEN_STR);
+		strscpy(child->value, value, MAX_LEN_STR);
 	}
 }
 
@@ -484,7 +484,7 @@ static ssize_t hw_info_show(struct kobject *kobj,
 	/* start encrypt */
 	for (i = 0; i < strlen(src); i += blocksize) {
 		memset(padding, 0, blocksize + 1);
-		strlcpy(padding, &src[i], blocksize + 1);
+		strscpy(padding, &src[i], blocksize + 1);
 		crypto_cipher_encrypt_one(info_manager->tfm,
 					  &buf[i], padding);
 		blocks++;

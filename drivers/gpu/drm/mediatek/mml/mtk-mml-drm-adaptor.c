@@ -5,6 +5,7 @@
  */
 
 #include <linux/atomic.h>
+#include <linux/vmalloc.h>
 #include <linux/file.h>
 #include <linux/module.h>
 #include <linux/sync_file.h>
@@ -24,6 +25,7 @@
 #include "mtk-mml-sys.h"
 #include "mtk-mml-mmp.h"
 #include "mtk-mml-pq-core.h"
+#include <linux/platform_device.h>
 
 #define MML_MAX_DUR	3300000
 #define MML_MAX_W	4096

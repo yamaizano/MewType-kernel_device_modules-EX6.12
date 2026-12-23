@@ -9,6 +9,7 @@
 #include <linux/types.h>
 #include <linux/workqueue.h>
 #include <linux/wait.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/timer.h>
 

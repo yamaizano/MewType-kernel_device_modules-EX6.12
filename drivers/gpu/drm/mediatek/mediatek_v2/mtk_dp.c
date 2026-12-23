@@ -4685,7 +4685,7 @@ error:
 	return -EPROBE_DEFER;
 }
 
-static int mtk_drm_dp_remove(struct platform_device *pdev)
+static void mtk_drm_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
 
@@ -4698,7 +4698,7 @@ static int mtk_drm_dp_remove(struct platform_device *pdev)
 	mutex_destroy(&dp_lock);
 	drm_connector_cleanup(&mtk_dp->conn);
 
-	return 0;
+	return;
 }
 
 #ifdef CONFIG_PM_SLEEP

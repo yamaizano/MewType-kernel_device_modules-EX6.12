@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/iopoll.h>
@@ -11,6 +12,7 @@
 #include <linux/of_platform.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/regulator/consumer.h>
 #include <linux/sched/clock.h>
@@ -24,6 +26,8 @@
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #include <aee.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 int debug_recover;
@@ -931,9 +935,9 @@ void mtk_vdisp_dpc_register(const struct dpc_funcs *funcs)
 }
 EXPORT_SYMBOL(mtk_vdisp_dpc_register);
 
-static int mtk_vdisp_remove(struct platform_device *pdev)
+static void mtk_vdisp_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_vdisp_driver_v2_dt_match[] = {

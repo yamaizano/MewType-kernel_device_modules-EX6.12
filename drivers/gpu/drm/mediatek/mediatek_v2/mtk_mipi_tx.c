@@ -18,6 +18,7 @@
 #include "mtk_mipi_tx.h"
 #include "platform/mtk_drm_platform.h"
 #include <linux/pm_domain.h>
+#include <linux/of.h>
 
 #define MIPITX_DSI_CON 0x00
 #define RG_DSI_LDOCORE_EN BIT(0)
@@ -7295,10 +7296,10 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 				   mipi_tx->pll);
 }
 
-static int mtk_mipi_tx_remove(struct platform_device *pdev)
+static void mtk_mipi_tx_remove(struct platform_device *pdev)
 {
 	of_clk_del_provider(pdev->dev.of_node);
-	return 0;
+	return;
 }
 
 static const struct mtk_mipitx_data mt2701_mipitx_data = {

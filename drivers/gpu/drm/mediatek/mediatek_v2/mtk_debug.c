@@ -4,6 +4,8 @@
  */
 
 #include <linux/string.h>
+#include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/time.h>
 #include <linux/delay.h>
 #include <linux/wait.h>
@@ -66,6 +68,7 @@
 #endif
 #ifdef CONFIG_MI_DISP_DFS_EVENT
 #include "mi_disp/mi_disp_event.h"
+#include <linux/of.h>
 #endif
 
 #define DISP_REG_CONFIG_MMSYS_CG_SET(idx) (0x104 + 0x10 * (idx))

@@ -22,6 +22,7 @@
 #include "mtk_drm_helper.h"
 #include "mtk_log.h"
 #include "mtk_drm_mmp.h"
+#include <linux/of.h>
 
 #define to_drm_private(x) container_of(x, struct mtk_drm_private, fb_helper)
 #define ALIGN_TO_32(x) ALIGN_TO(x, 32)

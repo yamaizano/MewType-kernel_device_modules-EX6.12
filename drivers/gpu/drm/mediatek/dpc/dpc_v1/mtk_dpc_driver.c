@@ -44,6 +44,7 @@
 #include "mdp_dpc.h"
 #include "mtk_vdisp.h"
 #include <mt-plat/mtk_irq_mon.h>
+#include <linux/of.h>
 
 int dbg_runtime_ctrl;
 module_param(dbg_runtime_ctrl, int, 0644);
@@ -4833,12 +4834,12 @@ static int mtk_dpc_probe_v1(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_dpc_remove_v1(struct platform_device *pdev)
+static void mtk_dpc_remove_v1(struct platform_device *pdev)
 {
 	DPCFUNC();
 	if (!IS_ERR_OR_NULL(g_dpc_pm_user))
 		kfree(g_dpc_pm_user);
-	return 0;
+	return;
 }
 
 static void mtk_dpc_shutdown_v1(struct platform_device *pdev)

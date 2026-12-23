@@ -9,6 +9,7 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_fbconfig_kdebug.h"
+#include <linux/of.h>
 
 #define CMDQ_MBOX_BUF_LIMIT 16 /* default limit count */
 

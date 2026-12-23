@@ -17,6 +17,7 @@
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_debugfs.h"
+#include <linux/of.h>
 
 struct mtk_drm_debugfs_table {
 	char name[8];

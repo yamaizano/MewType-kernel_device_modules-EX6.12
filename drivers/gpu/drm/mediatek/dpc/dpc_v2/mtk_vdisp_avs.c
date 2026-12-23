@@ -3,6 +3,7 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/device.h>
@@ -14,6 +15,7 @@
 #include "vcp_status.h"
 #include "mtk_vdisp.h"
 #include "mtk_vdisp_avs.h"
+#include <linux/platform_device.h>
 
 #define VDISP_IPI_ACK_TIMEOUT_US 1000
 

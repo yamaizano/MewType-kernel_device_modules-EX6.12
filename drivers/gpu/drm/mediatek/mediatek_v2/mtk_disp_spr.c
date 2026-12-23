@@ -19,6 +19,7 @@
 #include "mtk_drm_fb.h"
 #include "mtk_drm_drv.h"
 #include "mtk_disp_spr.h"
+#include <linux/of.h>
 
 
 #define DISP_REG_SPR_STA			0x0000
@@ -2350,14 +2351,14 @@ static int mtk_disp_spr_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mtk_disp_spr_remove(struct platform_device *pdev)
+static void mtk_disp_spr_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_spr *priv = dev_get_drvdata(&pdev->dev);
 
 	component_del(&pdev->dev, &mtk_disp_spr_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_spr_data mt6853_spr_driver_data = {

@@ -15,6 +15,8 @@
 #include "mtk_disp_vidle.h"
 #include "mtk-smi-dbg.h"
 #include "mtk_vdisp.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define VDISPDBG(fmt, args...) \
 	pr_info("[vdisp] %s:%d " fmt "\n", __func__, __LINE__, ##args)
@@ -408,9 +410,9 @@ void mtk_vdisp_dpc_register_v1(const struct dpc_funcs *funcs)
 }
 EXPORT_SYMBOL(mtk_vdisp_dpc_register_v1);
 
-static int mtk_vdisp_remove(struct platform_device *pdev)
+static void mtk_vdisp_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_vdisp_driver_v1_dt_match[] = {

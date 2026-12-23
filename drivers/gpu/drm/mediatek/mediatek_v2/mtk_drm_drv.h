@@ -6,6 +6,8 @@
 #ifndef MTK_DRM_DRV_H
 #define MTK_DRM_DRV_H
 
+
+struct platform_device;
 #include <drm/drm_fb_helper.h>
 #include <uapi/drm/mediatek_drm.h>
 #include <linux/types.h>

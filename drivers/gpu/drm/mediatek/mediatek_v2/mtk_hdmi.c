@@ -17,6 +17,7 @@
 #include <linux/phy/phy.h>
 #include <linux/kthread.h>
 #include <linux/timer.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 #include <drm/drm_scdc_helper.h>
@@ -42,6 +43,7 @@
 #include <../../../extcon/extcon.h>
 
 #include <linux/debugfs.h>
+#include <linux/platform_device.h>
 
 #define HDMI_DE_LOG 0x01
 #define HDMI_DE_FUNC 0x02
@@ -212,7 +214,7 @@ static DEVICE_ATTR_RO(name);
 static int create_switch_class(void)
 {
 	if (!switch_class_hdmi) {
-		switch_class_hdmi = class_create(THIS_MODULE, "switch");
+		switch_class_hdmi = class_create("switch");
 		if (IS_ERR(switch_class_hdmi))
 			return PTR_ERR(switch_class_hdmi);
 		atomic_set(&device_count_hdmi, 0);
@@ -4117,7 +4119,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_drm_hdmi_remove(struct platform_device *pdev)
+static void mtk_drm_hdmi_remove(struct platform_device *pdev)
 {
 	struct mtk_hdmi *hdmi = platform_get_drvdata(pdev);
 
@@ -4127,7 +4129,7 @@ static int mtk_drm_hdmi_remove(struct platform_device *pdev)
 	mtk_hdmi_clk_disable(hdmi);
 	hdmitx_debug_uninit();
 
-	return 0;
+	return;
 }
 
 struct ipi_cmd_s {

@@ -17,6 +17,7 @@
 #include "mtk_drm_crtc.h"
 #include "mtk_disp_pmqos.h"
 #include "mtk_disp_oddmr/mtk_disp_oddmr.h"
+#include <linux/platform_device.h>
 
 struct aod_scp_ipi_receive_info {
 	unsigned int aod_id;

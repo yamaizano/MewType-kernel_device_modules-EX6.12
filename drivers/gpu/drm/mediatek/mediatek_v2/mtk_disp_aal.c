@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/of.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -13,6 +14,7 @@
 #include <linux/workqueue.h>
 #include <linux/delay.h>
 #include <linux/time.h>
+#include <linux/vmalloc.h>
 #include <linux/sched.h>
 #include <uapi/linux/sched/types.h>
 
@@ -51,6 +53,8 @@
 
 #if IS_ENABLED(CONFIG_MTK_MME_SUPPORT)
 #include "mmevent_function.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 #define MME_AAL_BUFFER_SIZE (240 * 1024)
 #endif
 
@@ -3792,7 +3796,7 @@ error_dev_init:
 	return ret;
 }
 
-static int disp_aal_remove(struct platform_device *pdev)
+static void disp_aal_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_aal *priv = dev_get_drvdata(&pdev->dev);
 
@@ -3804,7 +3808,7 @@ static int disp_aal_remove(struct platform_device *pdev)
 		mtk_leds_unregister_notifier(&leds_init_notifier);
 #endif
 
-	return 0;
+	return;
 }
 
 static const struct mtk_disp_aal_data mt6768_aal_driver_data = {
