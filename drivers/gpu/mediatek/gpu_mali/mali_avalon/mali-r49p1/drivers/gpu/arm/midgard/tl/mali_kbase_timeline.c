@@ -24,6 +24,7 @@
 #include "mali_kbase_tracepoints.h"
 
 #include <mali_kbase.h>
+#include <linux/vmalloc.h>
 #include <linux/atomic.h>
 #include <linux/file.h>
 #include <linux/mutex.h>

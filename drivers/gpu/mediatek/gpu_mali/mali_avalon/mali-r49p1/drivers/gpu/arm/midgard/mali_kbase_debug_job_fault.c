@@ -20,6 +20,7 @@
  */
 
 #include <mali_kbase.h>
+#include <linux/vmalloc.h>
 #include <linux/spinlock.h>
 #include <mali_kbase_hwaccess_jm.h>
 

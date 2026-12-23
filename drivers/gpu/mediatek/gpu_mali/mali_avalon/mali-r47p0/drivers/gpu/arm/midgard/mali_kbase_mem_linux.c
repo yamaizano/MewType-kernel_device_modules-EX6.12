@@ -24,6 +24,7 @@
  */
 
 #include <linux/compat.h>
+#include <linux/vmalloc.h>
 #include <linux/kernel.h>
 #include <linux/bug.h>
 #include <linux/mm.h>

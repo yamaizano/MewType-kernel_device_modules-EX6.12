@@ -4,6 +4,7 @@
  */
 
 #include <mali_kbase.h>
+#include <linux/vmalloc.h>
 #include <mali_kbase_defs.h>
 #include <mali_kbase_sync.h>
 #include <mali_kbase_mem_linux.h>

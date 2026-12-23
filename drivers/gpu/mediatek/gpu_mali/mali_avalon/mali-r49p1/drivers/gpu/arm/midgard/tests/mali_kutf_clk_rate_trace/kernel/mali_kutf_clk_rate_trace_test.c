@@ -42,6 +42,7 @@
 #include <kutf/kutf_helpers_user.h>
 
 #include "../mali_kutf_clk_rate_trace_test.h"
+#include <linux/of.h>
 
 #define MINOR_FOR_FIRST_KBASE_DEV (-1)
 

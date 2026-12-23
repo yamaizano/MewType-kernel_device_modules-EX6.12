@@ -6,6 +6,7 @@
 #include <linux/scmi_protocol.h>
 #include <tinysys-scmi.h>
 #include "mtk_gpu_power_model_sspm_ipi.h"
+#include <linux/of.h>
 
 static int init_flag;
 static bool ipi_register_flag;

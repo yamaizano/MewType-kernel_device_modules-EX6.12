@@ -30,6 +30,8 @@
 #include <linux/mali_kbase_debug_coresight_csf.h>
 #include <coresight-priv.h>
 #include "sources/coresight_mali_sources.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static int coresight_mali_source_trace_id(struct coresight_device *csdev)
 {

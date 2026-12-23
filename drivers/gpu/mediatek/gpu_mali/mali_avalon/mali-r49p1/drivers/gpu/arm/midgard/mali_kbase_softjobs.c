@@ -20,6 +20,7 @@
  */
 
 #include <mali_kbase.h>
+#include <linux/vmalloc.h>
 
 #include <linux/dma-buf.h>
 #include <asm/cacheflush.h>

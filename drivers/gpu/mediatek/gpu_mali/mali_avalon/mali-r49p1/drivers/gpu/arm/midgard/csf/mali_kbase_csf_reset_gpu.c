@@ -43,6 +43,7 @@
 #if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
 #include <ged_mali_event.h>
 #include <platform/mtk_platform_common/mtk_platform_mali_event.h>
+#include <linux/platform_device.h>
 #endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 
 enum kbasep_soft_reset_status {

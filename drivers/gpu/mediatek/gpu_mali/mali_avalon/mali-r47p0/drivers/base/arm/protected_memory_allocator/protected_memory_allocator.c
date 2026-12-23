@@ -44,6 +44,7 @@
 #if IS_ENABLED(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM) && IS_ENABLED(CONFIG_MTK_GZ_KREE)
 #include <trusted_mem_api.h>
 #include <mtk_heap.h>
+#include <linux/of_platform.h>
 #endif /* CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM && CONFIG_MTK_GZ_KREE */
 #endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP */
 
@@ -1011,14 +1012,14 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 }
 #endif /* CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
 
-static int protected_memory_allocator_remove(struct platform_device *pdev)
+static void protected_memory_allocator_remove(struct platform_device *pdev)
 {
 	struct protected_memory_allocator_device *pma_dev = platform_get_drvdata(pdev);
 	struct simple_pma_device *epma_dev;
 	struct device *dev;
 
 	if (!pma_dev)
-		return -EINVAL;
+		return;
 
 	epma_dev = container_of(pma_dev, struct simple_pma_device, pma_dev);
 	dev = epma_dev->dev;
@@ -1034,7 +1035,7 @@ static int protected_memory_allocator_remove(struct platform_device *pdev)
 
 	dev_info(&pdev->dev, "Protected memory allocator removed successfully\n");
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id protected_memory_allocator_dt_ids[] = {

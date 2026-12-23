@@ -26,6 +26,8 @@
 #include <linux/protected_memory_allocator.h>
 
 #include <kutf/kutf_suite.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /* Name of the KUTF application for the suite. */
 #define PMA_APP_NAME "pma_unit"

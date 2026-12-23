@@ -37,6 +37,7 @@
 
 #if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
 #include <platform/mtk_platform_common.h>
+#include <linux/platform_device.h>
 #endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 
 enum kbasep_soft_reset_status {

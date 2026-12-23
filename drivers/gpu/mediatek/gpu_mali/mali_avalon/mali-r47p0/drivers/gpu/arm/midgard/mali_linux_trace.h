@@ -437,7 +437,7 @@ TRACE_EVENT(mali_mem_alloc,
 		__entry->pid = pid;
 		__entry->size = size;
 		__entry->gpu_addr = gpu_addr;
-		__assign_str(category, category);
+		__assign_str(category);
 	),
 	TP_printk("gpu_id=%u pid=%u size=%llu gpu_addr=%llu usage=%s",
 		__entry->gpu_id,
@@ -462,7 +462,7 @@ TRACE_EVENT(mali_mem_free,
 		__entry->pid = pid;
 		__entry->size = size;
 		__entry->gpu_addr = gpu_addr;
-		__assign_str(category, category);
+		__assign_str(category);
 	),
 	TP_printk("gpu_id=%u pid=%u size=%llu gpu_addr=%llu usage=%s",
 		__entry->gpu_id,
@@ -489,7 +489,7 @@ TRACE_EVENT(mali_mem_update,
 		__entry->size_a = size_a;
 		__entry->size_b = size_b;
 		__entry->gpu_addr = gpu_addr;
-		__assign_str(category, category);
+		__assign_str(category);
 	),
 	TP_printk("gpu_id=%u pid=%u size_a=%llu size_b=%llu gpu_addr=%llu usage=%s",
 		__entry->gpu_id,

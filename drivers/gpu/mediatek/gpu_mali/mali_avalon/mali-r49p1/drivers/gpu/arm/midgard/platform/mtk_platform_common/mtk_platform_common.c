@@ -4,6 +4,7 @@
  */
 
 #include <mali_kbase.h>
+#include <linux/of.h>
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/sysfs.h>
@@ -103,6 +104,7 @@ static struct proc_dir_entry *proc_root;
 
 #if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
 #include <platform/mtk_platform_common/mtk_platform_whitebox_missing_doorbell.h>
+#include <linux/of.h>
 #endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 static bool mfg_powered;

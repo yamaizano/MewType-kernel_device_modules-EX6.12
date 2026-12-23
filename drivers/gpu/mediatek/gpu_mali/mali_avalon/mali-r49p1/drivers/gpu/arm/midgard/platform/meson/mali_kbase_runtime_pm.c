@@ -31,6 +31,7 @@
 #include <linux/regulator/consumer.h>
 
 #include "mali_kbase_config_platform.h"
+#include <linux/of.h>
 
 static struct reset_control **resets;
 static int nr_resets;

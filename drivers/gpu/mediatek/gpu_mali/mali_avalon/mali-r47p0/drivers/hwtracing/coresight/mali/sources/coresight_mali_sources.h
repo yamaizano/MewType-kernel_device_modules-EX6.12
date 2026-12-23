@@ -22,6 +22,8 @@
 #ifndef _CORESIGHT_MALI_SOURCES_H
 #define _CORESIGHT_MALI_SOURCES_H
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/sysfs.h>
 #include <linux/version.h>

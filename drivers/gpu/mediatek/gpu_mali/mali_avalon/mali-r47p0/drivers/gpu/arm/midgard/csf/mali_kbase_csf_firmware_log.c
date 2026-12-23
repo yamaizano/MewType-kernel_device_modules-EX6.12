@@ -20,6 +20,7 @@
  */
 
 #include <mali_kbase.h>
+#include <linux/of.h>
 #include "backend/gpu/mali_kbase_pm_internal.h"
 #include <csf/mali_kbase_csf_firmware_log.h>
 #include <csf/mali_kbase_csf_trace_buffer.h>
@@ -237,7 +238,7 @@ static const struct file_operations kbasep_csf_firmware_log_debugfs_fops = {
 	.owner = THIS_MODULE,
 	.open = kbasep_csf_firmware_log_debugfs_open,
 	.read = kbasep_csf_firmware_log_debugfs_read,
-	.llseek = no_llseek,
+	.llseek = noop_llseek,
 };
 
 DEFINE_DEBUGFS_ATTRIBUTE(kbase_csf_firmware_log_mode_fops, kbase_csf_firmware_log_mode_read,

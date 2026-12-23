@@ -34,6 +34,7 @@
 #include <trace/events/power_gpu_frequency.h>
 #else
 #include "mali_power_gpu_frequency_trace.h"
+#include <linux/of.h>
 #endif
 
 #ifndef CLK_RATE_TRACE_OPS

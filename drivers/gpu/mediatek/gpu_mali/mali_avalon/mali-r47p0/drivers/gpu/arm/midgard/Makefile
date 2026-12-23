@@ -161,7 +161,7 @@ endif
 # This is to prevent any build issue due to wrong path.
 
 # MTK modify for Google build.sh
-# src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
+# src:=$(if $(patsubst /%,,$(src)),$(src),$(src))
 KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
 
 #

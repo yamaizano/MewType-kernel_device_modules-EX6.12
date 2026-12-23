@@ -24,6 +24,7 @@
  */
 
 #include <mali_kbase.h>
+#include <linux/of.h>
 #include <hw_access/mali_kbase_hw_access_regmap.h>
 
 #include <mali_kbase_gpuprops_private_types.h>
@@ -51,6 +52,7 @@
 #if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
 #include <mtk_gpufreq.h>
 #include <platform/mtk_platform_common.h>
+#include <linux/of.h>
 #endif /* CONFIG_MALI_MTK_COMMON */
 
 int kbase_gpuprops_get_curr_config_props(struct kbase_device *kbdev,

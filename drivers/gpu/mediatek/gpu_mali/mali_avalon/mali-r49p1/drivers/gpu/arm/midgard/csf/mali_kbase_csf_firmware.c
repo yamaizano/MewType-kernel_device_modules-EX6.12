@@ -20,6 +20,7 @@
  */
 
 #include "mali_kbase.h"
+#include <linux/of.h>
 #include "mali_kbase_csf_firmware_cfg.h"
 #include "mali_kbase_csf_firmware_log.h"
 #include "mali_kbase_csf_firmware_core_dump.h"
@@ -32,6 +33,7 @@
 #include "mali_kbase_ctx_sched.h"
 #include "mali_kbase_csf_scheduler.h"
 #include <mali_kbase_hwaccess_time.h>
+#include <linux/vmalloc.h>
 #include "device/mali_kbase_device.h"
 #include "backend/gpu/mali_kbase_pm_internal.h"
 #include "tl/mali_kbase_timeline_priv.h"
@@ -75,6 +77,7 @@
 #if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
 #include <ged_mali_event.h>
 #include <platform/mtk_platform_common/mtk_platform_mali_event.h>
+#include <linux/of.h>
 #endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 
 #define MALI_MAX_DEFAULT_FIRMWARE_NAME_LEN ((size_t)20)

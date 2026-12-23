@@ -6,6 +6,7 @@
 #include <mali_kbase_defs.h>
 #include <platform/mtk_platform_common.h>
 #include <platform/mtk_platform_common/mtk_platform_adaptive_power_policy.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS)
 static int mtk_debug_adaptive_power_policy(struct seq_file *file, void *data)

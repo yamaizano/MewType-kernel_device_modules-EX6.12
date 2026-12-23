@@ -24,6 +24,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/vmalloc.h>
 #include <linux/dma-mapping.h>
 #include <linux/migrate.h>
 #include <mali_kbase.h>

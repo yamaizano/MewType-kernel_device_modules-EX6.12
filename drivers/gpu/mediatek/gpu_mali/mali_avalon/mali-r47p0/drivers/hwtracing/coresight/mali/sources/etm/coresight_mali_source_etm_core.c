@@ -20,9 +20,11 @@
  */
 
 #include <linux/of_platform.h>
+#include <linux/mod_devicetable.h>
 #include <coresight-priv.h>
 #include <coresight-etm4x.h>
 #include "sources/coresight_mali_sources.h"
+#include <linux/platform_device.h>
 
 #define CS_ETM_BASE_ADDR 0xE0041000
 #define CS_MALI_TRACE_ID 0x00000010

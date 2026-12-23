@@ -20,11 +20,13 @@
  */
 
 #include "mali_kbase.h"
+#include <linux/vmalloc.h>
 #include "mali_kbase_regs_history_debugfs.h"
 
 #if defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_NO_MALI)
 
 #include <linux/debugfs.h>
+#include <linux/vmalloc.h>
 #include <linux/version_compat_defs.h>
 
 /**

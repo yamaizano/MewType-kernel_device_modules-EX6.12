@@ -24,6 +24,7 @@
  */
 
 #include <context/mali_kbase_context_internal.h>
+#include <linux/vmalloc.h>
 #include <hw_access/mali_kbase_hw_access_regmap.h>
 #include <mali_kbase.h>
 #include <mali_kbase_ctx_sched.h>

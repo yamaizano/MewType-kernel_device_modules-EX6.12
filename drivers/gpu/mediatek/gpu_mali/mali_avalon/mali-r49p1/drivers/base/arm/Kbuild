@@ -21,8 +21,8 @@
 #
 # ccflags
 #
-src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
-ccflags-y += -I$(srctree)/$(src)/../../../include
+src:=$(if $(patsubst /%,,$(src)),$(src),$(src))
+ccflags-y += -I$(src)/../../../include
 
 subdir-ccflags-y += $(ccflags-y)
 
