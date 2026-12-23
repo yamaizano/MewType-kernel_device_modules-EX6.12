@@ -39,6 +39,7 @@
 #include "haptic_util.h"
 #include "rt6010.h"
 #include "haptic_drv.h"
+#include <linux/of.h>
 
 #define EFS_RETRY_TIMES             3
 #define EFS_BYTE_NUM                4

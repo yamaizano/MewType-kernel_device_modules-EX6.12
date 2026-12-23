@@ -29,6 +29,7 @@
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
 #include <linux/poll.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/regulator/consumer.h>
 #include <linux/spinlock.h>
@@ -692,7 +693,7 @@ static const struct file_operations fp_fops = {
 	.poll = fp_poll,
 	.unlocked_ioctl = fp_ioctl,
 	.compat_ioctl = fp_compat_ioctl,
-	.llseek = no_llseek,
+	.llseek = noop_llseek,
 };
 
 static ssize_t intr2_show(struct device *dev, struct device_attribute *attr,
@@ -964,7 +965,7 @@ err_region:
 	return ret;
 }
 
-static int fp_remove(struct platform_device *pdev)
+static void fp_remove(struct platform_device *pdev)
 {
 	struct fp_device *fp = platform_get_drvdata(pdev);
 
@@ -996,7 +997,7 @@ static int fp_remove(struct platform_device *pdev)
 	cdev_del(&fp->id_cdev);
 	cdev_del(&fp->main_cdev);
 	unregister_chrdev_region(fp->devt, FP_MINOR_COUNT);
-	return 0;
+	return;
 }
 
 static int fp_suspend(struct device *dev)

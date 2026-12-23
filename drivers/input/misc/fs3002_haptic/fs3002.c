@@ -27,6 +27,7 @@
 #include "fs_haptic.h"
 #include "ringbuffer.h"
 #include "fs3002.h"
+#include <linux/of.h>
 
 #define FS3002_MIN(x, y) ((x) < (y) ? (x) : (y))
 

@@ -11,6 +11,7 @@
 // published by the Free Software Foundation.
 
 #include <linux/mfd/cs40l26.h>
+#include <linux/mod_devicetable.h>
 
 static const struct regmap_config cs40l26_regmap = {
 	.reg_bits = 32,

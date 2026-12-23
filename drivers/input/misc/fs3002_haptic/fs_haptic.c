@@ -19,6 +19,7 @@
 #include "ringbuffer.h"
 #include "fs_haptic.h"
 #include "fs3002.h"
+#include <linux/of.h>
 
 #define FS3002_CHIP_ID		(0x36)
 #define FS_REG_DEVID		(0x01)
@@ -428,7 +429,7 @@ static int foursemi_i2c_probe(struct i2c_client *i2c)//, const struct i2c_device
 
 	if (gpio_is_valid(foursemi->irq_gpio)) 
 	{
-		ret = devm_gpio_request_one(&i2c->dev, foursemi->irq_gpio, GPIOF_DIR_IN, "foursemi_int");
+		ret = devm_gpio_request_one(&i2c->dev, foursemi->irq_gpio, GPIOF_IN, "foursemi_int");
 		if (ret) 
 		{
 			pr_err("%s: int request failed\n", FSERROR);

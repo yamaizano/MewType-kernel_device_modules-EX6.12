@@ -737,7 +737,7 @@ static int silfp_class_init(void)
 {
     int ret = 0;
     struct device *silfp_class_device;
-    fp_cls = class_create(THIS_MODULE, CLASS_NODE);
+    fp_cls = class_create(CLASS_NODE);
 
     if (IS_ERR(fp_cls)) {
         LOG_MSG_DEBUG(ERR_LOG, "Failed to create class %s!\n", CLASS_NODE);

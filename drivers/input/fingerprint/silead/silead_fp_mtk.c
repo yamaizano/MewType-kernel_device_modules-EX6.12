@@ -1,3 +1,4 @@
+#include <linux/of.h>
 /*
  * @file   silead_fp_mtk.c
  * @brief  Contains silead_fp device implements for Mediatek platform.
@@ -41,6 +42,8 @@
 #include <linux/delay.h>
 #if !defined(CONFIG_MTK_CLKMGR)
 #include <linux/clk.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif	/* !defined(CONFIG_MTK_CLKMGR) */
 
 #if (!defined(CONFIG_SILEAD_FP_PLATFORM))
@@ -384,7 +387,7 @@ int silfp_set_spi(struct silfp_data *fp_dev, bool enable)
 #else
     int ret = -ENOENT;
     struct mt_spi_t *ms = NULL;
-    ms = spi_master_get_devdata(fp_dev->spi->master);
+    ms = spi_controller_get_devdata(fp_dev->spi->controller);
 
     if ( /*!fp_dev->pin.spi_id || */ !ms ) {
         LOG_MSG_DEBUG(ERR_LOG, "%s: not support\n", __func__);

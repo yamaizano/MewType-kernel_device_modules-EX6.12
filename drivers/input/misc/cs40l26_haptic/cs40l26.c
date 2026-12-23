@@ -18,6 +18,7 @@
 //#define DISABLE_HIBERNATE
 
 #include <linux/mfd/cs40l26.h>
+#include <linux/of.h>
 
 #define CS_DEBUG
 #if defined(CS_DEBUG)

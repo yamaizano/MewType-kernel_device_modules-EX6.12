@@ -17,6 +17,7 @@
 #include <linux/of_irq.h>
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/regmap.h>
 
@@ -309,7 +310,7 @@ err_unprepare_clk:
 	return ret;
 }
 
-static int kpd_pdrv_remove(struct platform_device *pdev)
+static void kpd_pdrv_remove(struct platform_device *pdev)
 {
 	struct mtk_keypad *keypad = platform_get_drvdata(pdev);
 
@@ -318,7 +319,7 @@ static int kpd_pdrv_remove(struct platform_device *pdev)
 	input_unregister_device(keypad->input_dev);
 	clk_disable_unprepare(keypad->clk);
 
-	return 0;
+	return;
 }
 
 static int kpd_pdrv_suspend(struct platform_device *pdev, pm_message_t state)

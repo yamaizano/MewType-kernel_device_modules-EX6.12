@@ -13,6 +13,7 @@
  * option) any later version.
  */
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/kernel.h>
 #include <linux/i2c.h>
 #include <linux/of_gpio.h>
@@ -39,6 +40,7 @@
 
 #ifdef AAC_RICHTAP_SUPPORT
 #include <linux/mman.h>
+#include <linux/of.h>
 struct aw86927 *g_aw_haptic = NULL;
 #endif
 
@@ -956,7 +958,7 @@ static int awinic_i2c_probe(struct i2c_client *i2c)
 
 	if (gpio_is_valid(awinic->irq_gpio)) {
 		ret = devm_gpio_request_one(&i2c->dev, awinic->irq_gpio,
-					    GPIOF_DIR_IN, "awinic_int");
+					    GPIOF_IN, "awinic_int");
 		if (ret) {
 			aw_err("%s: int request failed\n", __func__);
 			goto err_irq_gpio_request;

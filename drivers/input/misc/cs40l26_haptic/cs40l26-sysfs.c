@@ -13,6 +13,7 @@
 #define DEBUG
 
 #include <linux/mfd/cs40l26.h>
+#include <linux/of.h>
 
 static const struct regmap_config cs40l26_broadcast_regmap = {
 	.reg_bits =		32,

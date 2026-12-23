@@ -9,6 +9,7 @@
 
 #include "haptic_hv.h"
 #include "haptic_hv_reg.h"
+#include <linux/of.h>
 
 
 #ifdef AW_DOUBLE

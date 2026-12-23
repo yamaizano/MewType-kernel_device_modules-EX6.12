@@ -40,6 +40,7 @@
 #include "aw86927.h"
 #include "aw_config.h"
 #include <linux/thermal.h>
+#include <linux/of.h>
 
 #define AW86927_BROADCAST_ADDR			(0x00)
 #define AW86927_LEFT_CHIP_ADDR			(0x5A)

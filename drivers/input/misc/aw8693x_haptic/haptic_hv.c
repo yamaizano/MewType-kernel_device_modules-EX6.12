@@ -8,6 +8,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/vmalloc.h>
 #include <linux/of_gpio.h>
 #include <linux/firmware.h>
 #include <linux/proc_fs.h>
@@ -16,6 +17,7 @@
 #include "haptic_hv_reg.h"
 #include <linux/miscdevice.h>
 #include "ringbuffer.h"
+#include <linux/of.h>
 
 #define HAPTIC_HV_DRIVER_VERSION	"v1.9.0.10"
 
@@ -5220,7 +5222,7 @@ static int aw_i2c_probe(struct i2c_client *i2c)
 #endif
 #ifndef AW_VIM3
     if (gpio_is_valid(aw_haptic->irq_gpio)) {
-        ret = devm_gpio_request_one(&i2c->dev, aw_haptic->irq_gpio, GPIOF_DIR_IN, "aw_int");
+        ret = devm_gpio_request_one(&i2c->dev, aw_haptic->irq_gpio, GPIOF_IN, "aw_int");
         if (ret) {
             aw_err("int request failed");
             return ret;

@@ -35,6 +35,7 @@
 #include "richtap_drv.h"
 #include "input_drv.h"
 #include "rt6010.h"
+#include <linux/of.h>
 
 #ifdef  ENABLE_PIN_CONTROL
 static const char *const pctl_names[] = {
