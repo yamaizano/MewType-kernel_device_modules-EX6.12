@@ -4,6 +4,7 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/module.h>

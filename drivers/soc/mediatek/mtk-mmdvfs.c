@@ -3,6 +3,8 @@
  * Copyright (C) 2019 MediaTek Inc.
  */
 #include <linux/clk.h>
+#include <linux/of.h>
+#include <linux/version.h>
 #include <linux/debugfs.h>
 #include <linux/device.h>
 #include <linux/err.h>
@@ -21,6 +23,7 @@
 
 #if IS_ENABLED(CONFIG_MMPROFILE)
 #include "../../misc/mediatek/mmp/mmprofile.h"
+#include <linux/of.h>
 
 struct mmdvfs_mmp_events_t {
 	mmp_event mmdvfs;
@@ -627,14 +630,19 @@ static int mmdvfs_probe(struct platform_device *pdev)
 	u32 num_clksrc, hopping_rate, num_hopping_rate;
 	u32 num_lp_clksrc = 0;
 	struct property *mux_prop, *clksrc_prop;
-	struct property *hopping_prop, *hopping_rate_prop;
+	struct property *hopping_prop;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
+	struct property *hopping_rate_prop;
+#endif
 	struct property *aov_prop;
 	struct property *lp_mux_prop;
 	const char *mux_name, *clksrc_name, *hopping_name;
 	char prop_name[32];
 	const char *aov_prop_name;
 	const char *lp_clksrc_name;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 	const __be32 *p;
+#endif
 	s32 ret, i = 0;
 	unsigned long freq;
 	struct dev_pm_opp *opp;
@@ -692,8 +700,12 @@ static int mmdvfs_probe(struct platform_device *pdev)
 		snprintf(prop_name, sizeof(prop_name) - 1,
 			 "mediatek,hopping-%s", hopping_name);
 		num_hopping_rate = 0;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+		of_property_for_each_u32(dev->of_node, prop_name, hopping_rate) {
+#else
 		of_property_for_each_u32(dev->of_node, prop_name,
 					 hopping_rate_prop, p, hopping_rate) {
+#endif
 			if (num_hopping_rate >= MAX_OPP_NUM) {
 				pr_notice("Too many items in %s\n", prop_name);
 				return -EINVAL;

@@ -22,6 +22,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6765-power.h>
+#include <linux/of.h>
 
 
 #define MT6765_TOP_AXI_PROT_EN_INFRA_1_MD1	(BIT(7))

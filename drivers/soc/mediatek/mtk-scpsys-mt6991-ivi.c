@@ -22,6 +22,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6991-ivi-power.h>
+#include <linux/of.h>
 
 #define SCPSYS_BRINGUP			(0)
 #if SCPSYS_BRINGUP

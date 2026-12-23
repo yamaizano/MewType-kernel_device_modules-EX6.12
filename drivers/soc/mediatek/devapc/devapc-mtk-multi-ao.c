@@ -20,6 +20,8 @@
 #endif
 #include <../drivers/misc/mediatek/include/mt-plat/aee.h>
 #include "devapc-mtk-multi-ao.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 static struct mtk_devapc_context {
 	struct clk *devapc_infra_clk;

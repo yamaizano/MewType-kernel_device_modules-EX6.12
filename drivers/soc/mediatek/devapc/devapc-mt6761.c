@@ -5,6 +5,7 @@
 
 
 #include <linux/kernel.h>
+#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/interrupt.h>
 #include <linux/device.h>
@@ -43,6 +44,7 @@
 
 #if defined(CONFIG_MTK_AEE_FEATURE) && defined(DEVAPC_ENABLE_AEE)
 #include "aee.h"
+#include <linux/of.h>
 #endif
 
 /* 0 for early porting */
@@ -806,10 +808,10 @@ static int devapc_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int devapc_remove(struct platform_device *dev)
+static void devapc_remove(struct platform_device *dev)
 {
 	clk_disable_unprepare(dapc_infra_clk);
-	return 0;
+	return;
 }
 
 static int devapc_suspend(struct platform_device *dev, pm_message_t state)

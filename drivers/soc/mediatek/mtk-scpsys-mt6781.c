@@ -22,6 +22,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6781-power.h>
+#include <linux/of.h>
 
 // Define MTCMOS Bus Protect Mask
 #define DIS_PROT_STEP1_0_MASK            (BIT(11)|BIT(12))

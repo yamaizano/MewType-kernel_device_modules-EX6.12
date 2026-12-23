@@ -22,6 +22,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6761-power.h>
+#include <linux/of.h>
 
 /*
  * MT6761 power domain support

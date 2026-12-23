@@ -22,6 +22,7 @@
 #include "mt8183-pm-domains.h"
 #include "mt8192-pm-domains.h"
 #include "mt8188-pm-domains.h"
+#include <linux/of.h>
 
 #define MTK_POLL_DELAY_US		10
 #define MTK_POLL_TIMEOUT		USEC_PER_SEC

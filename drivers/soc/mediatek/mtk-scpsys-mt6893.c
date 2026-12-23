@@ -20,6 +20,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6893-power.h>
+#include <linux/of.h>
 
 
 #define MT6893_TOP_AXI_PROT_EN_1_MFG1	(BIT(19) | BIT(20) |  \

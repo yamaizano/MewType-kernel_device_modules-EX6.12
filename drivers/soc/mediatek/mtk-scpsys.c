@@ -30,6 +30,7 @@
 #include <dt-bindings/power/mt7623a-power.h>
 #include <dt-bindings/power/mt8173-power.h>
 #include <dt-bindings/power/mt8192-power.h>
+#include <linux/of.h>
 
 #define MTK_POLL_DELAY_US		10
 #define MTK_POLL_TIMEOUT		USEC_PER_SEC
@@ -1708,11 +1709,6 @@ static int mtk_pd_set_performance(struct generic_pm_domain *genpd,
 	return 0;
 }
 
-static unsigned int mtk_pd_get_performance(struct generic_pm_domain *genpd,
-					   struct dev_pm_opp *opp)
-{
-	return dev_pm_opp_get_level(opp);
-}
 
 static int mtk_pd_get_regmap(struct platform_device *pdev, struct regmap **regmap,
 			const char *name)
@@ -1953,8 +1949,6 @@ struct scp *init_scp(struct platform_device *pdev,
 		if (of_count_phandle_with_args(pdev->dev.of_node,
 		    "operating-points-v2", NULL) > 0) {
 			genpd->set_performance_state = mtk_pd_set_performance;
-			genpd->opp_to_performance_state =
-				mtk_pd_get_performance;
 		}
 	}
 

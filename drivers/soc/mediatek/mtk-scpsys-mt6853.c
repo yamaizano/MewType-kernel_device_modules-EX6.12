@@ -22,6 +22,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6853-power.h>
+#include <linux/of.h>
 
 
 #define MT6853_TOP_AXI_PROT_EN_MD	(BIT(7))

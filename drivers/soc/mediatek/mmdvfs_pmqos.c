@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/version.h>
 #include <linux/clk.h>
 #include <linux/kthread.h>
 #include <linux/platform_device.h>
@@ -662,9 +663,13 @@ static int mmdvfs_probe(struct platform_device *pdev)
 {
 	u32 i, value = 0;
 	struct device_node *node = pdev->dev.of_node;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 	struct property *prop;
+#endif
 	struct mm_freq_config *mm_freq;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 	const __be32 *p;
+#endif
 	u64 freq_steps[MAX_FREQ_STEP] = {0};
 
 #ifdef MMDVFS_MMP
@@ -688,7 +693,11 @@ static int mmdvfs_probe(struct platform_device *pdev)
 	mtk_pm_qos_add_request(&vcore_request, MTK_PM_QOS_VCORE_OPP,
 		MTK_PM_QOS_VCORE_OPP_DEFAULT_VALUE);
 	step_size = 0;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+	of_property_for_each_u32(node, VCORE_NODE_NAME, value) {
+#else
 	of_property_for_each_u32(node, VCORE_NODE_NAME, prop, p, value) {
+#endif
 		if (step_size >= MAX_FREQ_STEP) {
 			pr_notice(
 				"vcore_steps is over the MAX_STEP (%d)\n",
@@ -700,7 +709,11 @@ static int mmdvfs_probe(struct platform_device *pdev)
 	}
 
 	mux_size = 0;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
+	of_property_for_each_u32(node, FMETER_MUX_NODE_NAME, value) {
+#else
 	of_property_for_each_u32(node, FMETER_MUX_NODE_NAME, prop, p, value) {
+#endif
 		if (mux_size >= MAX_MUX_SIZE) {
 			pr_notice(
 				"fmeter_mux_ids is over the MAX_MUX_SIZE (%d)\n",
@@ -739,7 +752,7 @@ static int mmdvfs_probe(struct platform_device *pdev)
 
 }
 
-static int mmdvfs_remove(struct platform_device *pdev)
+static void mmdvfs_remove(struct platform_device *pdev)
 {
 	u32 i;
 
@@ -749,7 +762,7 @@ static int mmdvfs_remove(struct platform_device *pdev)
 		mtk_pm_qos_remove_notifier(
 			all_freqs[i]->pm_qos_class, &all_freqs[i]->nb);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mmdvfs_of_ids[] = {

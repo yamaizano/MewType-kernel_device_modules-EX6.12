@@ -22,6 +22,7 @@
 #include "mtk-scpsys.h"
 
 #include <dt-bindings/power/mt6768-power.h>
+#include <linux/of.h>
 
 /* Define MTCMOS Bus Protect Mask */
 #define MT6768_TOP_AXI_PROT_EN_INFRA_1_MD	(BIT(7))

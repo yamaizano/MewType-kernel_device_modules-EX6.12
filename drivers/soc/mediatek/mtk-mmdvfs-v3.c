@@ -33,6 +33,7 @@
 #include "../../misc/mediatek/smi/mtk-smi-dbg.h"
 #include "mtk-smmu-v3.h"
 #include "mtk-mmdebug-vcp.h"
+#include <linux/of.h>
 
 static u8 mmdvfs_clk_num;
 static struct mtk_mmdvfs_clk *mtk_mmdvfs_clks;
