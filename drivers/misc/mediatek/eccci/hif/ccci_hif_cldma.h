@@ -6,7 +6,10 @@
 #ifndef __MODEM_CD_H__
 #define __MODEM_CD_H__
 
+
+struct platform_device;
 #include <linux/atomic.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/dmapool.h>
 #include <linux/timer.h>

@@ -3,6 +3,7 @@
  * Copyright (C) 2016 MediaTek Inc.
  */
 #include "udc.h"
+#include <linux/vmalloc.h>
 
 struct udc_func_info udc_func_table;
 

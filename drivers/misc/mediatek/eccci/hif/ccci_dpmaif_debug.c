@@ -4,6 +4,7 @@
  */
 
 #include <linux/poll.h>
+#include <linux/vmalloc.h>
 #include <linux/proc_fs.h>
 
 #include "ccci_dpmaif_debug.h"

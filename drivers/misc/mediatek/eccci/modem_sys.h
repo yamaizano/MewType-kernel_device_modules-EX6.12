@@ -6,6 +6,8 @@
 #ifndef __MODEM_SYS_H__
 #define __MODEM_SYS_H__
 
+
+struct platform_device;
 #include <linux/wait.h>
 #include <linux/skbuff.h>
 #include <linux/timer.h>
@@ -13,6 +15,7 @@
 #include <linux/ktime.h>
 #include <linux/netdevice.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/kobject.h>
 #include <linux/sysfs.h>

@@ -13,6 +13,7 @@
 #include <linux/ktime.h>
 #include <linux/netdevice.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/kobject.h>
 #include <linux/sysfs.h>

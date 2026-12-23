@@ -6,6 +6,9 @@
 #ifndef __MODEM_CCIF_H__
 #define __MODEM_CCIF_H__
 
+
+struct platform_device;
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/dmapool.h>
 #include <linux/atomic.h>
