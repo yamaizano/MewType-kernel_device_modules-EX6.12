@@ -33,6 +33,7 @@
 struct block2mtd_dev {
 	struct list_head list;
 	struct block_device *bdev;
+	struct file *bdev_file;
 	struct mtd_info mtd;
 	struct mutex write_mutex;
 };
@@ -62,7 +63,7 @@ static struct page *page_read(struct address_space *mapping, pgoff_t index)
 /* erase a specified part of the device */
 static int _block2mtd_erase(struct block2mtd_dev *dev, loff_t to, size_t len)
 {
-	struct address_space *mapping = dev->bdev->bd_inode->i_mapping;
+	struct address_space *mapping = dev->bdev_file->f_mapping;
 	struct page *page;
 	pgoff_t index = to >> PAGE_SHIFT;	// page index
 	int pages = len >> PAGE_SHIFT;
@@ -111,7 +112,7 @@ static int block2mtd_read(struct mtd_info *mtd, loff_t from, size_t len,
 		size_t *retlen, u_char *buf)
 {
 	struct block2mtd_dev *dev = mtd->priv;
-	struct address_space *mapping = dev->bdev->bd_inode->i_mapping;
+	struct address_space *mapping = dev->bdev_file->f_mapping;
 	struct page *page;
 	pgoff_t index = from >> PAGE_SHIFT;
 	int offset = from & (PAGE_SIZE-1);
@@ -145,7 +146,7 @@ static int _block2mtd_write(struct block2mtd_dev *dev, const u_char *buf,
 		loff_t to, size_t len, size_t *retlen)
 {
 	struct page *page;
-	struct address_space *mapping = dev->bdev->bd_inode->i_mapping;
+	struct address_space *mapping = dev->bdev_file->f_mapping;
 	pgoff_t index = to >> PAGE_SHIFT;	// page index
 	int offset = to & ~PAGE_MASK;	// page offset
 	int cpylen;
@@ -209,9 +210,9 @@ static void block2mtd_free_device(struct block2mtd_dev *dev)
 
 	kfree(dev->mtd.name);
 
-	if (dev->bdev) {
-		invalidate_mapping_pages(dev->bdev->bd_inode->i_mapping, 0, -1);
-		blkdev_put(dev->bdev, dev);
+	if (dev->bdev_file) {
+		invalidate_mapping_pages(dev->bdev_file->f_mapping, 0, -1);
+		bdev_fput(dev->bdev_file);
 	}
 
 	kfree(dev);
@@ -221,6 +222,7 @@ static struct block2mtd_dev *add_device(const char *devname, int erase_size)
 {
 	const blk_mode_t mode = BLK_OPEN_READ | BLK_OPEN_WRITE;
 	struct block_device *bdev;
+	struct file *bdev_file;
 	struct block2mtd_dev *dev;
 	loff_t size;
 	char *name;
@@ -233,11 +235,13 @@ static struct block2mtd_dev *add_device(const char *devname, int erase_size)
 		return NULL;
 
 	/* Use the GKI block-device API with the same holder for get and put. */
-	bdev = blkdev_get_by_path(devname, mode, dev, NULL);
-	if (IS_ERR(bdev)) {
-		pr_err("cannot open %s: %pe\n", devname, bdev);
+	bdev_file = bdev_file_open_by_path(devname, mode, dev, NULL);
+	if (IS_ERR(bdev_file)) {
+		pr_err("cannot open %s: %pe\n", devname, bdev_file);
 		goto err_free_block2mtd;
 	}
+	dev->bdev_file = bdev_file;
+	bdev = file_bdev(bdev_file);
 	dev->bdev = bdev;
 
 	if (MAJOR(bdev->bd_dev) == MTD_BLOCK_MAJOR) {

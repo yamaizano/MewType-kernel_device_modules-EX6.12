@@ -5,6 +5,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
@@ -49,6 +50,7 @@
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MMC_MTK_SW_CQHCI)
 #include "mtk-mmc-swcqhci.h"
+#include <linux/of.h>
 #endif
 
 #define PAD_DS_TUNE_DLY_SEL       (0x1 << 0)	/* RW */
@@ -4738,7 +4740,7 @@ host_free:
 	return ret;
 }
 
-static int msdc_drv_remove(struct platform_device *pdev)
+static void msdc_drv_remove(struct platform_device *pdev)
 {
 	struct mmc_host *mmc;
 	struct msdc_host *host;
@@ -4769,7 +4771,7 @@ static int msdc_drv_remove(struct platform_device *pdev)
 	msdc_uninstall_tracepoints();
 	mmc_mtk_biolog_exit();
 
-	return 0;
+	return;
 }
 
 static void msdc_save_reg(struct msdc_host *host)
@@ -5037,13 +5039,10 @@ static int __maybe_unused msdc_resume(struct device *dev)
 static void msdc_vh_mmc_update_mmc_queue(void *data,
 			struct mmc_card *card, struct mmc_queue *mq)
 {
-	bool cache_enabled;
-
 	if (!mmc_card_mmc(card))
 		return;
 
-	cache_enabled = !!test_bit(QUEUE_FLAG_WC, &mq->queue->queue_flags);
-	blk_queue_write_cache(mq->queue, cache_enabled, false);
+	mq->queue->limits.features &= ~BLK_FEAT_FUA;
 	blk_queue_flag_set(QUEUE_FLAG_SAME_FORCE, mq->queue);
 	dev_dbg(mmc_dev(card->host), "disable fua and force complete on same CPU in mmc queue\n");
 }
