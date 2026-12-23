@@ -7,7 +7,9 @@
 #define __STEP_C_H__
 
 
-//#include <linux/pm_wakeup.h>
+//#include <linux/device.h>
+#include <linux/device.h>
+#include <linux/pm_wakeup.h>
 #include <linux/interrupt.h>
 #include <linux/platform_device.h>
 #include <linux/workqueue.h>

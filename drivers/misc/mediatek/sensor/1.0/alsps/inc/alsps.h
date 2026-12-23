@@ -6,6 +6,8 @@
 #ifndef __ALSPS_H__
 #define __ALSPS_H__
 
+
+struct platform_device;
 #include <linux/atomic.h>
 #include <linux/i2c.h>
 #include <linux/io.h>

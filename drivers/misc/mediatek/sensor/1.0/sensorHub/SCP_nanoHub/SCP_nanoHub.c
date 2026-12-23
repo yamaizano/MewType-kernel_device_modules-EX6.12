@@ -6,6 +6,7 @@
 #define pr_fmt(fmt) "[sensorHub] " fmt
 
 #include <linux/interrupt.h>
+#include <linux/vmalloc.h>
 #include <linux/slab.h>
 #include <linux/irq.h>
 #include <linux/miscdevice.h>
@@ -21,6 +22,7 @@
 #include <linux/types.h>
 #include <linux/module.h>
 #include <asm/arch_timer.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/suspend.h>
 #include <linux/time.h>
@@ -2408,7 +2410,7 @@ exit:
 	return err;
 }
 
-static int sensorHub_remove(struct platform_device *pdev)
+static void sensorHub_remove(struct platform_device *pdev)
 {
 	struct SCP_sensorHub_data *obj = obj_data;
 
@@ -2418,7 +2420,7 @@ static int sensorHub_remove(struct platform_device *pdev)
 #if IS_ENABLED(CONFIG_USE_PSENSOR_STK33652)
 	regulator_put(psensor_mt6370_ldo);
 #endif
-	return 0;
+	return;
 }
 
 static int sensorHub_suspend(struct platform_device *pdev,

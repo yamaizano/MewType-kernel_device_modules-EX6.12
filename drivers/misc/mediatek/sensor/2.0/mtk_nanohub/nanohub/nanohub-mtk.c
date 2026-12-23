@@ -164,7 +164,7 @@ static void nanohub_ipi_comms_init(struct nanohub_ipi_data *ipi_data)
 	sema_init(&scp_nano_ipi_sem, 1);
 }
 
-static int nanohub_ipi_remove(struct platform_device *pdev);
+static void nanohub_ipi_remove(struct platform_device *pdev);
 
 struct platform_device nanohub_ipi_pdev = {
 	.name = "nanohub_ipi",
@@ -256,9 +256,9 @@ exit_kfree:
 	return status;
 }
 
-static int nanohub_ipi_remove(struct platform_device *pdev)
+static void nanohub_ipi_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static struct platform_driver nanohub_ipi_pdrv = {

@@ -13,6 +13,7 @@
 #include "cust_alsps.h"
 #include "ltr559.h"
 #include "alsps.h"
+#include <linux/platform_device.h>
 
 /******************************************************************************
  * configuration

@@ -9,6 +9,8 @@
 #ifndef __CM36558_H__
 #define __CM36558_H__
 
+
+struct platform_device;
 #include <linux/ioctl.h>
 
 /*CM36558 als/ps sensor register related macro*/

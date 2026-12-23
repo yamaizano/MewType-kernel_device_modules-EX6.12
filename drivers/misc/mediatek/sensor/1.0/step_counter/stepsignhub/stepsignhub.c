@@ -11,6 +11,7 @@
 #include <SCP_sensorHub.h>
 #include <linux/notifier.h>
 #include "include/scp.h"
+#include <linux/platform_device.h>
 
 enum STEP_CDS_TRC {
 	STEP_CDSH_TRC_INFO = 0X10,

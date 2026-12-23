@@ -6,6 +6,8 @@
 #define pr_fmt(fmt) "Barometer " fmt
 
 #include "inc/barometer.h"
+#include <linux/mod_devicetable.h>
+#include <linux/platform_device.h>
 
 struct baro_context *baro_context_obj /* = NULL*/;
 
@@ -378,10 +380,10 @@ static ssize_t barodevnum_show(struct device *dev,
 	return snprintf(buf, PAGE_SIZE, "%d\n", 0);
 }
 
-static int barometer_remove(struct platform_device *pdev)
+static void barometer_remove(struct platform_device *pdev)
 {
 	pr_debug("%s\n", __func__);
-	return 0;
+	return;
 }
 
 static int barometer_probe(struct platform_device *pdev)

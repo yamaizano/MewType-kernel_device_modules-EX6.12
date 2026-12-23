@@ -23,6 +23,7 @@
 #include <linux/fs.h>
 #include <linux/io.h>
 #include <linux/module.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <hwmsensor.h>
 #include "cust_alsps.h"

@@ -16,6 +16,7 @@
 #include <linux/poll.h>
 #include "sensor_attr.h"
 #include "sensor_event.h"
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 enum situation_index_table {

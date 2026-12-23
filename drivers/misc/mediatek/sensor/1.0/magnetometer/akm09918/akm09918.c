@@ -6,8 +6,10 @@
 #define pr_fmt(fmt) "[AKM09918] " fmt
 
 #include "cust_mag.h"
+#include <linux/mod_devicetable.h>
 #include "akm09918.h"
 #include "mag.h"
+#include <linux/platform_device.h>
 
 #define DEBUG 0
 #define AKM09918_DEV_NAME	"akm09918"
@@ -1185,13 +1187,13 @@ static ssize_t show_shipment_test(struct device_driver *ddri, char *buf)
 	res = FctShipmntTestProcess_Body();
 	if (res == 1) {
 		pr_debug("shipment_test pass\n");
-		strlcpy(result, "y", sizeof(result));
+		strscpy(result, "y", sizeof(result));
 	} else if (res == -1) {
 		pr_debug("shipment_test fail\n");
-		strlcpy(result, "n", sizeof(result));
+		strscpy(result, "n", sizeof(result));
 	} else {
 		pr_debug("shipment_test NaN\n");
-		strlcpy(result, "NaN", sizeof(result));
+		strscpy(result, "NaN", sizeof(result));
 	}
 
 	return sprintf(buf, "%s\n", result);
@@ -1529,7 +1531,7 @@ static int akm09918_resume(struct device *dev)
 static int akm09918_i2c_detect(struct i2c_client *client,
 					struct i2c_board_info *info)
 {
-	strlcpy(info->type, AKM09918_DEV_NAME, sizeof(info->type));
+	strscpy(info->type, AKM09918_DEV_NAME, sizeof(info->type));
 	return 0;
 }
 
@@ -1834,7 +1836,7 @@ static int akm09918_i2c_probe(struct i2c_client *client,
 	ctl.flush = akm09918_flush;
 	ctl.is_report_input_direct = false;
 	ctl.is_support_batch = data->hw->is_batch_supported;
-	strlcpy(ctl.libinfo.libname, "akm", sizeof(ctl.libinfo.libname));
+	strscpy(ctl.libinfo.libname, "akm", sizeof(ctl.libinfo.libname));
 	ctl.libinfo.layout = AKECS_SetCert();
 	ctl.libinfo.deviceid = akm_device;
 

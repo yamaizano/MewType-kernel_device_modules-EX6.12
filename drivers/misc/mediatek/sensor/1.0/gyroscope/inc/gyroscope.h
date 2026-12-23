@@ -6,6 +6,8 @@
 #ifndef __GYROSCOPE_H__
 #define __GYROSCOPE_H__
 
+
+struct platform_device;
 //#include <linux/wakelock.h>
 #include "sensor_attr.h"
 #include <hwmsen_helper.h>

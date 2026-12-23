@@ -10,6 +10,7 @@
 #include <gyroscope.h>
 #include <SCP_sensorHub.h>
 #include "SCP_power_monitor.h"
+#include <linux/platform_device.h>
 
 /* name must different with gsensor gyrohub */
 #define GYROHUB_DEV_NAME    "gyro_hub"
@@ -932,7 +933,7 @@ exit:
 	return err;
 }
 
-static int gyrohub_remove(struct platform_device *pdev)
+static void gyrohub_remove(struct platform_device *pdev)
 {
 	int err = 0;
 	struct platform_driver *paddr =
@@ -945,7 +946,7 @@ static int gyrohub_remove(struct platform_device *pdev)
 	gyro_factory_device_deregister(&gyrohub_factory_device);
 
 	kfree(platform_get_drvdata(pdev));
-	return 0;
+	return;
 }
 
 static int gyrohub_suspend(struct platform_device *pdev, pm_message_t msg)

@@ -18,6 +18,7 @@
 #include <hwmsensor.h>
 #include <SCP_sensorHub.h>
 #include "SCP_power_monitor.h"
+#include <linux/platform_device.h>
 
 /* trace */
 enum BAR_TRC {
@@ -474,7 +475,7 @@ exit:
 	return err;
 }
 
-static int barohub_remove(struct platform_device *pdev)
+static void barohub_remove(struct platform_device *pdev)
 {
 	int err = 0;
 	struct platform_driver *paddr =
@@ -489,7 +490,7 @@ static int barohub_remove(struct platform_device *pdev)
 	obj_ipi_data = NULL;
 	kfree(platform_get_drvdata(pdev));
 
-	return 0;
+	return;
 }
 static int barohub_suspend(struct platform_device *pdev, pm_message_t msg)
 {

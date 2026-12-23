@@ -6,6 +6,8 @@
 #define pr_fmt(fmt) "<STEP_COUNTER> " fmt
 
 #include "step_counter.h"
+#include <linux/mod_devicetable.h>
+#include <linux/platform_device.h>
 
 static struct step_c_context *step_c_context_obj;
 static struct step_c_init_info *
@@ -697,10 +699,10 @@ static ssize_t step_cdevnum_show(struct device *dev,
 	return snprintf(buf, PAGE_SIZE, "%d\n", 0);
 }
 
-static int step_counter_remove(struct platform_device *pdev)
+static void step_counter_remove(struct platform_device *pdev)
 {
 	pr_debug("%s\n", __func__);
-	return 0;
+	return;
 }
 
 static int step_counter_probe(struct platform_device *pdev)

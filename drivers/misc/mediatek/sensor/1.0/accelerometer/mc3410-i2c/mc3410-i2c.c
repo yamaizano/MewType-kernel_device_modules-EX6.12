@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "mc3410-i2c.h"
+#include <linux/mod_devicetable.h>
 #include "accel.h"
 #include "cust_acc.h"
 

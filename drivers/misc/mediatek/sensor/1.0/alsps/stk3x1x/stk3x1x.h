@@ -5,6 +5,8 @@
 #ifndef __STK3X1X_H__
 #define __STK3X1X_H__
 
+
+struct platform_device;
 #include <linux/ioctl.h>
 #include <sensor_list.h>
 

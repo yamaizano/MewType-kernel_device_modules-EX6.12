@@ -5,9 +5,11 @@
 
 #define pr_fmt(fmt) "<ACCELEROMETER> " fmt
 #include "inc/accel.h"
+#include <linux/mod_devicetable.h>
 #include "inc/accel_factory.h"
 #include "sensor_performance.h"
 #include <linux/vmalloc.h>
+#include <linux/platform_device.h>
 
 struct acc_context *acc_context_obj /* = NULL*/;
 
@@ -489,10 +491,10 @@ static ssize_t acccali_store(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
-static int gsensor_remove(struct platform_device *pdev)
+static void gsensor_remove(struct platform_device *pdev)
 {
 	pr_debug("%s\n", __func__);
-	return 0;
+	return;
 }
 
 static int gsensor_probe(struct platform_device *pdev)

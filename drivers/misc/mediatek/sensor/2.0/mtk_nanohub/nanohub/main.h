@@ -21,6 +21,7 @@
 #include <linux/list.h>
 #include <linux/spinlock.h>
 #include <linux/semaphore.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 #include "comms.h"
