@@ -19,6 +19,7 @@
 #include "aw35615_global.h"
 
 #ifdef AW_KERNEL_VER_OVER_4_19_1
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/sched/clock.h>
 #else
@@ -31,6 +32,7 @@
 #include "PD_Types.h"
 #include "TypeC_Types.h"
 #include "sysfs_header.h"
+#include <linux/of.h>
 
 /*****************************************************************************/
 /*****************************************************************************/

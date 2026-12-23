@@ -32,6 +32,7 @@
 #endif // AW_DEBUG
 
 #include "aw35615_driver.h"
+#include <linux/of.h>
 
 #define AW35615_DRIVER_VERSION		"V1.7.0"
 extern void tcpm_set_aw_pps_ops(struct aw_tcpm_ops_ptr *pps_ops);

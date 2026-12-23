@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #if IS_ENABLED(CONFIG_TCPC_CLASS)
 #include <linux/interrupt.h>
 #include <linux/of.h>
@@ -16,6 +17,7 @@
 #include "inc/tcpci_typec.h"
 #include "inc/tcpci_core.h"
 #include "inc/std_tcpci_v10.h"
+#include <linux/platform_device.h>
 
 #define MT6375_INFO_EN		1
 #define MT6375_DBGINFO_EN	0
@@ -2548,7 +2550,7 @@ err:
 	return ret;
 }
 
-static int mt6375_tcpc_remove(struct platform_device *pdev)
+static void mt6375_tcpc_remove(struct platform_device *pdev)
 {
 	struct mt6375_tcpc_data *ddata = platform_get_drvdata(pdev);
 
@@ -2562,7 +2564,7 @@ static int mt6375_tcpc_remove(struct platform_device *pdev)
 	}
 	tcpc_device_unregister(ddata->dev, ddata->tcpc);
 
-	return 0;
+	return;
 }
 
 static void mt6375_tcpc_shutdown(struct platform_device *pdev)

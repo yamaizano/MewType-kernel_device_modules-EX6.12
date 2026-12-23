@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #if IS_ENABLED(CONFIG_TCPC_CLASS)
 #include <linux/device.h>
 #include <linux/slab.h>

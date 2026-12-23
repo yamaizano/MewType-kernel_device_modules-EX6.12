@@ -1,3 +1,4 @@
+#include <linux/of.h>
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2020 MediaTek Inc.
@@ -10,6 +11,7 @@
 #include "inc/pd_policy_engine.h"
 #include "inc/pd_dpm_core.h"
 #include "pd_dpm_prv.h"
+#include <linux/of.h>
 
 /* Display Port DFP_U / UFP_U */
 

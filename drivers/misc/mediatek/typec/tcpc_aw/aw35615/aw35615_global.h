@@ -16,6 +16,7 @@
 #include "../inc/tcpm.h"
 
 #ifdef AW_KERNEL_VER_OVER_4_19_1
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #else
 #include <linux/wakelock.h>
