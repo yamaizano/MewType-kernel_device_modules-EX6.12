@@ -6,6 +6,8 @@
 #ifndef UFS_MEDIATEK_MBRAIN_H
 #define UFS_MEDIATEK_MBRAIN_H
 
+
+struct platform_device;
 #include <linux/types.h>
 #include <linux/platform_device.h>
 

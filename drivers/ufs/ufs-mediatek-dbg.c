@@ -5,11 +5,13 @@
  *	Stanley Chu <stanley.chu@mediatek.com>
  */
 #include <linux/atomic.h>
+#include <linux/of.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/module.h>
+#include <linux/vmalloc.h>
 #include <linux/proc_fs.h>
 #include <linux/regulator/consumer.h>
 #include <linux/sched/clock.h>
@@ -56,6 +58,7 @@ static char *ufs_aee_buffer;
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #include <mt-plat/aee.h>
+#include <linux/of.h>
 #endif
 
 extern void mt_irq_dump_status(unsigned int irq);

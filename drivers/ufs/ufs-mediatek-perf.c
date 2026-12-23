@@ -841,7 +841,7 @@ static void ufs_mtk_mcq_disable_irq(struct ufs_hba *hba)
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
 	u32 irq, i;
 
-	if (!is_mcq_enabled(hba))
+	if (!hba->mcq_enabled)
 		return;
 
 	if (host->mcq_nr_intr == 0)
@@ -859,7 +859,7 @@ static void ufs_mtk_mcq_enable_irq(struct ufs_hba *hba)
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
 	u32 irq, i;
 
-	if (!is_mcq_enabled(hba))
+	if (!hba->mcq_enabled)
 		return;
 
 	if (host->mcq_nr_intr == 0)
@@ -2067,7 +2067,7 @@ static int ufs_mtk_cpu_online_notify(unsigned int cpu, struct hlist_node *node)
 	host = hlist_entry_safe(node, struct ufs_mtk_host, cpuhp_node);
 	hba = host->hba;
 
-	if (is_mcq_enabled(hba) && cpu != 0) {
+	if (hba->mcq_enabled && cpu != 0) {
 		ufs_mtk_mcq_set_irq_affinity(hba, cpu);
 
 		/* Migrate irq of cpu0 to cpu3 */
@@ -2299,10 +2299,10 @@ static int ufs_mtk_pre_pwr_change(struct ufs_hba *hba,
 				  struct ufs_pa_layer_attr *dev_req_params)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
-	struct ufs_dev_params host_cap;
+	struct ufs_host_params host_cap;
 	int ret;
 
-	ufshcd_init_pwr_dev_param(&host_cap);
+	ufshcd_init_host_params(&host_cap);
 	host_cap.hs_rx_gear = UFS_HS_G5;
 	host_cap.hs_tx_gear = UFS_HS_G5;
 
@@ -2311,7 +2311,7 @@ static int ufs_mtk_pre_pwr_change(struct ufs_hba *hba,
 		host_cap.desired_working_mode = UFS_PWM_MODE;
 	}
 
-	ret = ufshcd_get_pwr_dev_param(&host_cap,
+	ret = ufshcd_negotiate_pwr_params(&host_cap,
 				       dev_max_params,
 				       dev_req_params);
 	if (ret) {
@@ -2812,14 +2812,7 @@ static void _ufshcd_enable_intr(struct ufs_hba *hba, u32 intrs)
 {
 	u32 set = ufshcd_readl(hba, REG_INTERRUPT_ENABLE);
 
-	if (hba->ufs_version == ufshci_version(1, 0)) {
-		u32 rw;
-
-		rw = set & INTERRUPT_MASK_RW_VER_10;
-		set = rw | ((set ^ intrs) & intrs);
-	} else {
-		set |= intrs;
-	}
+	set |= intrs;
 
 	ufshcd_writel(hba, set, REG_INTERRUPT_ENABLE);
 }
@@ -2865,7 +2858,7 @@ static int ufs_mtk_link_set_hpm(struct ufs_hba *hba)
 	if (err)
 		return err;
 
-	if (is_mcq_enabled(hba)) {
+	if (hba->mcq_enabled) {
 		ufs_mtk_config_mcq(hba, false);
 		/* Enable required interrupts */
 		_ufshcd_enable_intr(hba, UFSHCD_ENABLE_MTK_MCQ_INTRS);
@@ -3141,7 +3134,7 @@ static int ufs_mtk_apply_dev_quirks(struct ufs_hba *hba)
 	u16 mid = dev_info->wmanufacturerid;
 	unsigned int cpu;
 
-	if (is_mcq_enabled(hba)) {
+	if (hba->mcq_enabled) {
 		/* Use none scheduler for mcq */
 		if (hba->host->nr_hw_queues > 1) {
 			hba->host->tag_set.flags |=
@@ -3777,7 +3770,7 @@ out:
  *
  * Always return 0
  */
-static int ufs_mtk_remove(struct platform_device *pdev)
+static void ufs_mtk_remove(struct platform_device *pdev)
 {
 	struct ufs_hba *hba = platform_get_drvdata(pdev);
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
@@ -3795,7 +3788,6 @@ static int ufs_mtk_remove(struct platform_device *pdev)
 
 	ufs_mtk_uninstall_tracepoints();
 
-	return 0;
 }
 
 #ifdef CONFIG_PM_SLEEP

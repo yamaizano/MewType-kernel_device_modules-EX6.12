@@ -21,6 +21,7 @@
 #include <linux/mmc/sd.h>
 #include <linux/module.h>
 #include <linux/moduleparam.h>
+#include <linux/vmalloc.h>
 #include <linux/mutex.h>
 #include <linux/netlink.h>
 #include <linux/of.h>
