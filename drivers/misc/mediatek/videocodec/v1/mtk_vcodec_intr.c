@@ -13,6 +13,7 @@
 #include "val_api_private.h"
 #include "drv_api.h"
 #include "videocodec_kernel_driver.h"
+#include <linux/platform_device.h>
 
 void dec_isr(struct mtk_vcodec_dev *dev)
 {

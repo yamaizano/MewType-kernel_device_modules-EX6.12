@@ -4,6 +4,7 @@
  * Author: Tiffany Lin <tiffany.lin@mediatek.com>
  */
 #include <linux/of_address.h>
+#include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <linux/delay.h>
@@ -29,6 +30,8 @@
 
 #if VCODEC_EMI_BW
 #include "mtk-interconnect.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 //#include "vcodec_bw.h"
 #endif
 

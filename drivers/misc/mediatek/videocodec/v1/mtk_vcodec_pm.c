@@ -9,6 +9,9 @@
 #include <linux/module.h>
 #include <soc/mediatek/smi.h>
 #include <linux/pm_runtime.h>
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 int mtk_vcodec_init_pm(struct mtk_vcodec_dev *mtkdev)
 {
 	struct platform_device *pdev;

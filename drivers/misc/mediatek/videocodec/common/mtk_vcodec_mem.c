@@ -5,6 +5,7 @@
  */
 
 #include <linux/dma-heap.h>
+#include <linux/vmalloc.h>
 #include <uapi/linux/dma-heap.h>
 #include "mtk_heap.h"
 #include "mtk_vcodec_mem.h"

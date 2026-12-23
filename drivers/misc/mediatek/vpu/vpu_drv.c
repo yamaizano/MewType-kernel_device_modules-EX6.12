@@ -5,6 +5,7 @@
  */
 
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -34,6 +35,7 @@
 /* 64 bit */
 #include <linux/fs.h>
 #include <linux/compat.h>
+#include <linux/of.h>
 #endif
 
 #define VPU_DEV_NAME            "vpu"
@@ -49,7 +51,7 @@ unsigned int efuse_data;
 
 static int vpu_probe(struct platform_device *dev);
 
-static int vpu_remove(struct platform_device *dev);
+static void vpu_remove(struct platform_device *dev);
 
 static int vpu_suspend(struct platform_device *dev, pm_message_t mesg);
 
@@ -1608,7 +1610,7 @@ out:
 }
 
 
-static int vpu_remove(struct platform_device *pDev)
+static void vpu_remove(struct platform_device *pDev)
 {
 	/*    struct resource *pRes;*/
 	int irq_num, i;
@@ -1638,7 +1640,7 @@ static int vpu_remove(struct platform_device *pDev)
 	device_destroy(vpu_class, vpu_devt);
 	class_destroy(vpu_class);
 	vpu_class = NULL;
-	return 0;
+	return;
 }
 
 static int vpu_suspend(struct platform_device *pdev, pm_message_t mesg)

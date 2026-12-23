@@ -16,6 +16,9 @@
 #include "vdec_fmt_pm.h"
 #include "vdec_fmt_utils.h"
 #include "iommu_debug.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 
 static struct mtk_vdec_fmt *fmt_mtkdev;
 
@@ -1271,7 +1274,7 @@ static const struct of_device_id vdec_fmt_match[] = {
 };
 
 
-static int vdec_fmt_remove(struct platform_device *pdev)
+static void vdec_fmt_remove(struct platform_device *pdev)
 {
 	struct mtk_vdec_fmt *fmt = platform_get_drvdata(pdev);
 
@@ -1281,7 +1284,7 @@ static int vdec_fmt_remove(struct platform_device *pdev)
 	cdev_del(fmt->fmt_cdev);
 	unregister_chrdev_region(fmt->fmt_devno, 1);
 
-	return 0;
+	return;
 }
 
 static const struct dev_pm_ops vdec_fmt_pm_ops = {

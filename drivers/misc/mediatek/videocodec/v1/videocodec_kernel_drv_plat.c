@@ -30,6 +30,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/sched.h>
 #include <linux/suspend.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 #if IS_ENABLED(CONFIG_MTK_CLKMGR)

@@ -7,6 +7,8 @@
 #ifndef _MTK_VCODEC_INTR_H_
 #define _MTK_VCODEC_INTR_H_
 
+
+struct platform_device;
 #include <linux/interrupt.h>
 #include <linux/irq.h>
 #include <linux/platform_device.h>

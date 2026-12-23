@@ -7,6 +7,7 @@
  * Handle about VPU memory management.
  */
 #include <linux/of.h>
+#include <linux/vmalloc.h>
 #include <linux/highmem.h>
 
 #include <linux/err.h>

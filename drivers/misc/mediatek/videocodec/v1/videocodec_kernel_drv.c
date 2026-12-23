@@ -29,6 +29,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/sched.h>
 #include <linux/suspend.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/dma-buf.h>
 #include <linux/dma-heap.h>
@@ -943,11 +944,8 @@ static int vcodec_probe(struct platform_device *pdev)
 		pdev->dev.dma_parms =
 			devm_kzalloc(&pdev->dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
-	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
-		if (ret)
-			pr_info("Failed to set DMA segment size\n");
-	}
+	if (pdev->dev.dma_parms)
+		dma_set_max_seg_size(&pdev->dev, (unsigned int)DMA_BIT_MASK(34));
 	dev->dec_irq = VDEC_IRQ_ID;
 	dev->enc_irq = VENC_IRQ_ID;
 	dev->dec_reg_base[VDEC_BASE] = KVA_VDEC_BASE;
@@ -971,9 +969,9 @@ static int vcodec_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int vcodec_remove(struct platform_device *pDev)
+static void vcodec_remove(struct platform_device *pDev)
 {
-	return 0;
+	return;
 }
 
 #if IS_ENABLED(CONFIG_MTK_HIBERNATION)
