@@ -595,10 +595,10 @@ static int helio_dvfsrc_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int helio_dvfsrc_remove(struct platform_device *pdev)
+static void helio_dvfsrc_remove(struct platform_device *pdev)
 {
 	helio_dvfsrc_remove_interface(&pdev->dev);
-	return 0;
+	return;
 }
 
 static const struct of_device_id helio_dvfsrc_of_match[] = {

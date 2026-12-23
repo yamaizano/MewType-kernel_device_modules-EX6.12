@@ -18,6 +18,7 @@
 #include <mtk_slbc_sram.h>
 
 #include <slbc_trace.h>
+#include <linux/of.h>
 
 /* mask */
 #define SLBC_TRACE_LOG_LVL(x) (!((1UL << ((x) - 1)) & slbc_trace->log_mask))

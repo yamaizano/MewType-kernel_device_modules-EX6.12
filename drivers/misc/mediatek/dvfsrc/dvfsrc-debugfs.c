@@ -2,6 +2,7 @@
 /*
  * Copyright (C) 2024 MediaTek Inc.
  */
+#include <linux/of.h>
 #include <linux/arm-smccc.h>
 #include <linux/device.h>
 #include <linux/debugfs.h>
@@ -148,10 +149,10 @@ static int mtk_dvfsrc_debugfs_probe(struct platform_device *pdev)
 }
 
 
-static int mtk_dvfsrc_debugfs_remove(struct platform_device *pdev)
+static void mtk_dvfsrc_debugfs_remove(struct platform_device *pdev)
 {
 	 debugfs_remove_recursive(mtk_dvfsrc_dir);
-	return 0;
+	return;
 }
 
 static const int mt6991_regs[] = {

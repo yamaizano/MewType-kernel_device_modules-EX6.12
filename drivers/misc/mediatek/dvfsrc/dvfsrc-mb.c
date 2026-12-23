@@ -8,6 +8,7 @@
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include "dvfsrc-mb.h"
+#include <linux/of.h>
 
 static struct mtk_dvfsrc_mb *dvfsrc_drv;
 static uint32_t data_version;

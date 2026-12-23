@@ -12,6 +12,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
@@ -1324,11 +1325,11 @@ static int slbc_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int slbc_remove(struct platform_device *pdev)
+static void slbc_remove(struct platform_device *pdev)
 {
 	slbc_unregister_common_ops(&common_ops);
 
-	return 0;
+	return;
 }
 
 static int slbc_suspend(struct platform_device *pdev, pm_message_t state)
