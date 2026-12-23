@@ -16,6 +16,7 @@
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/pm.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/regmap.h>
 #include <linux/seq_file.h>

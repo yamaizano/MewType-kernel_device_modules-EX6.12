@@ -201,6 +201,8 @@ void mbraink_get_thread_stat_info(pid_t current_pid_idx, pid_t current_tid,
 	unsigned short processlist_temp[MAX_MONITOR_PROCESS_NUM];
 	unsigned int current_count = 0;
 
+	(void)current_tid;
+
 	/*Check if there is a config to set montor process pid list*/
 	spin_lock_irqsave(&monitor_pidlist_lock, flags);
 	if (mbraink_monitor_pidlist_data.is_set == 0) {
@@ -301,8 +303,6 @@ void mbraink_get_thread_stat_info(pid_t current_pid_idx, pid_t current_tid,
 			/*buffer is full this time*/
 			break;
 		}
-		/*move to the next pid and reset the current tid*/
-		current_tid = 1;
 	}
 
 	read_unlock(&tasklist_lock);

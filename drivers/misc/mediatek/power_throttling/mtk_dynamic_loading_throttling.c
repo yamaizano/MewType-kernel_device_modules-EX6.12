@@ -17,6 +17,7 @@
 #include <linux/mfd/mt6397/core.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/power_supply.h>
 #include <linux/reboot.h>
@@ -25,6 +26,7 @@
 #include <linux/suspend.h>
 #include "mtk_low_battery_throttling.h"
 #include "mtk_dynamic_loading_throttling.h"
+#include <linux/of.h>
 
 #define POWER_UVLO_VOLT_LEVEL		2600
 #define IMAX_MAX_VALUE			5500

@@ -16,6 +16,7 @@
 #include <linux/regmap.h>
 
 #include "pmic_lvsys_notify.h"
+#include <linux/of_platform.h>
 
 #define LVSYS_DBG		0
 #define LVSYS_VIO18_SWITCH	0

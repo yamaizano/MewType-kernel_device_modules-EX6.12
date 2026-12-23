@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/vmalloc.h>
 #include <linux/fs.h>
 #include <linux/rtc.h>
 #include <linux/sched/clock.h>

@@ -14,6 +14,7 @@
 
 #include <swpm_module_psp.h>
 #include <dvfsrc-mb.h>
+#include <linux/of.h>
 
 struct device *mbraink_v6899_device;
 

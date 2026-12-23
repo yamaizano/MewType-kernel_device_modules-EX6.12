@@ -17,6 +17,7 @@
 #include "mtk_mdpm_platform_data.h"
 #include "mtk_mdpm_platform_table.h"
 #include "mtk_ccci_common.h"
+#include <linux/platform_device.h>
 
 static u32 cnted_share_mem[SHARE_MEM_SIZE];
 static int mt_mdpm_debug;

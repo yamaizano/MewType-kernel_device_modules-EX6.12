@@ -2,6 +2,7 @@
 /*
  * Copyright (C) 2019 MediaTek Inc.
  */
+#include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/device.h>
 #include <linux/err.h>
