@@ -24,6 +24,8 @@
 
 #include <soc/mediatek/mmdvfs_v3.h>
 #include "camera_pda.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 // --------- define region --------
 // #define FPGA_UT
@@ -2567,11 +2569,11 @@ static int PDA_probe(struct platform_device *pdev)
 	return nRet;
 }
 
-static int PDA_remove(struct platform_device *pdev)
+static void PDA_remove(struct platform_device *pdev)
 {
 	PDA_UnRegCharDev();
 	pm_runtime_disable(&pdev->dev);
-	return 0;
+	return;
 }
 
 static int PDA_suspend(struct platform_device *pdev, pm_message_t mesg)
@@ -2660,10 +2662,10 @@ static int PDA2_probe(struct platform_device *pdev)
 	return nRet;
 }
 
-static int PDA2_remove(struct platform_device *pdev)
+static void PDA2_remove(struct platform_device *pdev)
 {
 	pm_runtime_disable(&pdev->dev);
-	return 0;
+	return;
 }
 
 //////////////////////////////////////// PDA driver //////////////////////////

@@ -8,6 +8,7 @@
 #include <linux/clk.h>
 #include "imgsensor_clk.h"
 #include <linux/clk-provider.h>
+#include <linux/platform_device.h>
 
 
 /*by platform settings and elements should not be reordered */

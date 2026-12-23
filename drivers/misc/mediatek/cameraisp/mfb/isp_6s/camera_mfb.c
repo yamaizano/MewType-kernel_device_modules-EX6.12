@@ -4,6 +4,7 @@
  */
 
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -64,6 +65,7 @@
 #endif
 
 #ifdef MFB_USE_WAKELOCK
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -78,6 +80,7 @@
 #ifndef __MFB_EP_NO_CLKMGR__
 #if !defined(CONFIG_MTK_LEGACY) && defined(CONFIG_COMMON_CLK) /*CCF*/
 #include <linux/clk.h>
+#include <linux/of.h>
 struct MFB_CLK_STRUCT {
 	struct clk *CG_MFB_IMG_0;
 	struct clk *CG_MFB_IMG_1;
@@ -4611,8 +4614,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int MFB_remove(struct platform_device *pDev)
-{
+static void MFB_remove(struct platform_device *pDev) {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -4670,7 +4672,7 @@ static signed int MFB_remove(struct platform_device *pDev)
 	device_destroy(pMFBClass, MFBDevNo);
 	class_destroy(pMFBClass);
 	pMFBClass = NULL;
-	return 0;
+	return;
 }
 
 /******************************************************************************

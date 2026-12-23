@@ -91,6 +91,7 @@
 
 /*  #include "smi_common.h" */
 #ifdef CONFIG_PM_SLEEP
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -114,6 +115,7 @@ int wpe_get_cnt;
 
 /* CCF */
 #include <linux/clk.h>
+#include <linux/of.h>
 struct WPE_CLK_STRUCT {
 	struct clk *CG_IMGSYS_LARB9;
 	struct clk *CG_IMGSYS_WPE_A;
@@ -5422,8 +5424,7 @@ EXIT:
 /***********************************************************************
  * Called when the device is being detached from the driver
  ***********************************************************************/
-static signed int WPE_remove(struct platform_device *pDev)
-{
+static void WPE_remove(struct platform_device *pDev) {
 	/*struct resource *pRes; */
 	signed int IrqNum;
 	int i;
@@ -5447,7 +5448,7 @@ static signed int WPE_remove(struct platform_device *pDev)
 	class_destroy(pWPEClass);
 	pWPEClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /***********************************************************************

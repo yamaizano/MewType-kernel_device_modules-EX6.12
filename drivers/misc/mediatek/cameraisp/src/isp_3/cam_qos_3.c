@@ -11,6 +11,7 @@
 
 
 #include <linux/kernel.h>
+#include <linux/of.h>
 #include <linux/printk.h>
 #include <linux/types.h>
 #include <linux/module.h>
@@ -74,6 +75,7 @@ static struct m4u_port_larbX_cam m4u_port;
 
 #ifdef CAM_QOS_DBGFS
 #include <linux/debugfs.h>
+#include <linux/of.h>
 
 struct dentry *cam_qos_dbg_root;
 #endif

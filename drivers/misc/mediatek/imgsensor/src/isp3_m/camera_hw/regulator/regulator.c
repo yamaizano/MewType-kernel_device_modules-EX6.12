@@ -4,6 +4,7 @@
  */
 
 #include "regulator.h"
+#include <linux/of.h>
 // #include "upmu_common.h"
 
 // #include <asm/siginfo.h>

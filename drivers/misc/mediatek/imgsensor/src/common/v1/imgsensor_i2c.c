@@ -4,6 +4,7 @@
  */
 
 #include "imgsensor_common.h"
+#include <linux/mod_devicetable.h>
 #include "imgsensor_i2c.h"
 #include <linux/ratelimit.h>
 

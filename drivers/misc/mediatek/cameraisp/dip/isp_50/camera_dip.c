@@ -16,6 +16,7 @@
 /* MET: define to enable MET*/
 
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -85,6 +86,7 @@
 /* #include "smi_common.h" */
 
 #if IS_ENABLED(CONFIG_PM_SLEEP)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -120,6 +122,7 @@
 
 #if (DIP_BOTTOMHALF_WORKQ == 1)
 #include <linux/workqueue.h>
+#include <linux/of.h>
 #endif
 
 /* ----------------------------------------------------------- */
@@ -4850,8 +4853,7 @@ EXIT:
 /**************************************************************
  * Called when the device is being detached from the driver
  **************************************************************/
-static signed int DIP_remove(struct platform_device *pDev)
-{
+static void DIP_remove(struct platform_device *pDev) {
 	/*    struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -4875,7 +4877,7 @@ static signed int DIP_remove(struct platform_device *pDev)
 	class_destroy(pIspClass);
 	pIspClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 static signed int DIP_suspend(

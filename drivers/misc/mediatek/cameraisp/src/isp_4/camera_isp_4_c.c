@@ -18,6 +18,7 @@
 //#define ISP_MET_READY
 
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -67,6 +68,7 @@
 
 
 #if IS_ENABLED(CONFIG_PM_SLEEP)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #else
 #include <linux/wakelock.h>
@@ -136,6 +138,7 @@
 
 #if (ISP_BOTTOMHALF_WORKQ == 1)
 #include <linux/workqueue.h>
+#include <linux/of.h>
 #endif
 
 #define ISP_WORK               1
@@ -8937,8 +8940,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  *****************************************************************************/
-static signed int ISP_remove(struct platform_device *pDev)
-{
+static void ISP_remove(struct platform_device *pDev) {
 	/*    struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -8966,7 +8968,7 @@ static signed int ISP_remove(struct platform_device *pDev)
 	class_destroy(pIspClass);
 	pIspClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 static signed int ISP_suspend(

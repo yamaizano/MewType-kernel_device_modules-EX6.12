@@ -11,6 +11,7 @@
  *
  *****************************************************************************/
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -103,6 +104,7 @@ static unsigned long __read_mostly tracing_mark_write_addr;
 
 //#include <linux/wakelock.h>
 #if IS_ENABLED(CONFIG_PM_SLEEP) // modified by gasper for build pass
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -113,6 +115,7 @@ static unsigned long __read_mostly tracing_mark_write_addr;
 /* CCF */
 #if !IS_ENABLED(CONFIG_MTK_LEGACY) && IS_ENABLED(CONFIG_COMMON_CLK) /*CCF*/
 #include <linux/clk.h>
+#include <linux/of.h>
 struct FDVT_CLK_STRUCT {
 #define SMI_CLK
 #ifndef SMI_CLK
@@ -4215,8 +4218,7 @@ EXIT:
 /*****************************************************************************
  * Called when the device is being detached from the driver
  *****************************************************************************/
-static signed int FDVT_remove(struct platform_device *pDev)
-{
+static void FDVT_remove(struct platform_device *pDev) {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -4270,7 +4272,7 @@ static signed int FDVT_remove(struct platform_device *pDev)
 	class_destroy(pFDVTClass);
 	pFDVTClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /*****************************************************************************

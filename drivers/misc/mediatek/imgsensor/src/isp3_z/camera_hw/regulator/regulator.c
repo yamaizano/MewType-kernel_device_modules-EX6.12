@@ -4,6 +4,7 @@
  */
 
 #include "regulator.h"
+#include <linux/of.h>
 
 
 static const int regulator_voltage[] = {

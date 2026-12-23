@@ -12,6 +12,7 @@
  *
  ******************************************************************************/
 #include <linux/cdev.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/interrupt.h>
 #include <linux/platform_device.h>
@@ -85,11 +86,13 @@
 
 /*  #include "smi_common.h" */
 
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 /* CCF */
 #if !IS_ENABLED(CONFIG_MTK_LEGACY) && IS_ENABLED(CONFIG_COMMON_CLK) /*CCF*/
 #include <linux/clk.h>
+#include <linux/of.h>
 struct RSC_CLK_STRUCT {
 /* TODO */
 #define SMI_CLK
@@ -3040,8 +3043,7 @@ EXIT:
 /*******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int RSC_remove(struct platform_device *pDev)
-{
+static void RSC_remove(struct platform_device *pDev) {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -3074,7 +3076,7 @@ static signed int RSC_remove(struct platform_device *pDev)
 	pm_qos_remove_request(&rsc_pm_qos_request);
 #endif
 
-	return 0;
+	return;
 }
 
 /*******************************************************************************

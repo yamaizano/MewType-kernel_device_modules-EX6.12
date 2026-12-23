@@ -4,6 +4,7 @@
  */
 
 #include "imgsensor_common.h"
+#include <linux/mod_devicetable.h>
 #include "imgsensor_i2c.h"
 #include "kd_imgsensor_api.h"
 #include <linux/ratelimit.h>
@@ -96,7 +97,7 @@ static int imgsensor_get_temp(struct thermal_zone_device *tz, int *temperature)
 	s32 temp;
 
 	ret = Get_Camera_Temperature(
-		(enum CAMERA_DUAL_CAMERA_SENSOR_ENUM)tz->devdata,
+		(enum CAMERA_DUAL_CAMERA_SENSOR_ENUM)thermal_zone_device_priv(tz),
 		&valid, &temp);
 
 	if (ret != IMGSENSOR_RETURN_SUCCESS ||

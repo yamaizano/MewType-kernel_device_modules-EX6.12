@@ -6,6 +6,8 @@
 #ifndef __MTK_PDA_HW_H__
 #define __MTK_PDA_HW_H__
 
+
+struct platform_device;
 #include <linux/completion.h>
 #include <linux/io.h>
 #include <linux/types.h>

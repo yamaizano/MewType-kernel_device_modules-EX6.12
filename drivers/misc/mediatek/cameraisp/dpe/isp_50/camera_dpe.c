@@ -5,6 +5,7 @@
  */
 
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -77,6 +78,7 @@
 /*  #include "smi_common.h" */
 
 #if IS_ENABLED(CONFIG_PM_SLEEP)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -94,6 +96,7 @@ struct wakeup_source *dpe_wake_lock;
 #ifndef __DPE_EP_NO_CLKMGR__
 #if !defined(USE_DEPRECATED_CONFIG) && defined(CONFIG_COMMON_CLK) /*CCF*/
 #include <linux/clk.h>
+#include <linux/of.h>
 struct DPE_CLK_STRUCT {
 	struct clk *CG_IMGSYS_DPE;
 };
@@ -3725,8 +3728,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int DPE_remove(struct platform_device *pDev)
-{
+static void DPE_remove(struct platform_device *pDev) {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -3750,7 +3752,7 @@ static signed int DPE_remove(struct platform_device *pDev)
 	class_destroy(pDPEClass);
 	pDPEClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /******************************************************************************

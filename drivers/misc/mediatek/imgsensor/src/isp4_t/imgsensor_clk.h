@@ -5,6 +5,8 @@
 
 #ifndef __IMGSENSOR_CLK_H__
 #define __IMGSENSOR_CLK_H__
+
+struct platform_device;
 #include "imgsensor_common.h"
 
 #include <linux/atomic.h>

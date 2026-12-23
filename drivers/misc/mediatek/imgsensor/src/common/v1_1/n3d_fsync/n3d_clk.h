@@ -6,8 +6,11 @@
 #ifndef __N3D_CLK_H__
 #define __N3D_CLK_H__
 
+
+struct platform_device;
 #include <linux/device.h>
 #if IS_ENABLED(CONFIG_PM_SLEEP)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 

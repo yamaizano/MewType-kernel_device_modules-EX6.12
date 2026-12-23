@@ -6,6 +6,8 @@
 #ifndef __IMGSENSOR_PWR_CTRL_H__
 #define __IMGSENSOR_PWR_CTRL_H__
 
+
+struct platform_device;
 #include <linux/mutex.h>
 
 #include "imgsensor_sensor.h"

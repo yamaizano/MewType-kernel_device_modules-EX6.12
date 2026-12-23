@@ -12,6 +12,7 @@
  *
  ******************************************************************************/
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -82,11 +83,13 @@
 #include <linux/compat.h>
 #endif
 
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 /* CCF */
 #if !IS_ENABLED(CONFIG_MTK_LEGACY) && IS_ENABLED(CONFIG_COMMON_CLK) /*CCF*/
 #include <linux/clk.h>
+#include <linux/of.h>
 struct MFB_CLK_STRUCT {
 #define SMI_CLK
 #ifndef SMI_CLK
@@ -3376,8 +3379,7 @@ EXIT:
 /******************************************************************************
  * Called when the device is being detached from the driver
  ******************************************************************************/
-static signed int MFB_remove(struct platform_device *pDev)
-{
+static void MFB_remove(struct platform_device *pDev) {
 	/*struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -3401,7 +3403,7 @@ static signed int MFB_remove(struct platform_device *pDev)
 	class_destroy(pMFBClass);
 	pMFBClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /******************************************************************************

@@ -6,6 +6,8 @@
 
 #ifndef __IMGSENSOR_HW_MCLK_h__
 #define __IMGSENSOR_HW_MCLK_h__
+
+struct platform_device;
 #include "imgsensor_common.h"
 
 #include <linux/of.h>

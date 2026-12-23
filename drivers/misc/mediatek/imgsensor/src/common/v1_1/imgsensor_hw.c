@@ -11,6 +11,7 @@
 
 #include "imgsensor_sensor.h"
 #include "imgsensor_hw.h"
+#include <linux/of.h>
 
 /*the index is consistent with enum IMGSENSOR_HW_PIN*/
 char * const imgsensor_hw_pin_names[] = {

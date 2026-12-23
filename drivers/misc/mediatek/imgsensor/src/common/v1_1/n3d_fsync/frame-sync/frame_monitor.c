@@ -4,6 +4,7 @@
  */
 
 #include "frame_monitor.h"
+#include <linux/of.h>
 
 
 #ifndef FS_UT
@@ -20,6 +21,8 @@
 
 #ifdef FS_UT
 #include <stdint.h> // for uint32_t
+#include <linux/of.h>
+#include <linux/platform_device.h>
 #endif
 
 

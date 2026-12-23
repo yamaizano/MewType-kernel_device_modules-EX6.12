@@ -14,6 +14,7 @@
 
 
 #include "imgsensor_hw.h"
+#include <linux/of.h>
 
 char * const imgsensor_prj_names[] = {
 	"k69v1_64_basic_ref",

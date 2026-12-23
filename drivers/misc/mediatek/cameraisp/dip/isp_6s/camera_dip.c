@@ -87,6 +87,7 @@
 /* #include "smi_common.h" */
 
 #ifdef CONFIG_PM_WAKELOCKS
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #else
 #include <linux/wakelock.h>
@@ -128,6 +129,7 @@ int get_cnt;
 #endif
 
 #include "camera_dip.h"
+#include <linux/of.h>
 
 /*  */
 #ifndef MTRUE
@@ -7554,8 +7556,7 @@ EXIT:
 /**************************************************************
  * Called when the device is being detached from the driver
  **************************************************************/
-static signed int DIP_remove(struct platform_device *pDev)
-{
+static void DIP_remove(struct platform_device *pDev) {
 	/*    struct resource *pRes;*/
 	signed int IrqNum;
 	int i;
@@ -7579,7 +7580,7 @@ static signed int DIP_remove(struct platform_device *pDev)
 	class_destroy(pIspClass);
 	pIspClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 static signed int DIP_suspend(

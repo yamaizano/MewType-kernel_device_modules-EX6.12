@@ -4,6 +4,7 @@
  */
 
 #include "mclk.h"
+#include <linux/platform_device.h>
 
 struct MCLK_PINCTRL_NAMES mclk_pinctrl_list[MCLK_STATE_MAX_NUM] = {
 	{"off"},

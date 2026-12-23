@@ -4,6 +4,7 @@
  */
 
 #include "imgsensor_cfg_table.h"
+#include <linux/mod_devicetable.h>
 #include <linux/platform_device.h>
 #include <linux/delay.h>
 #include <linux/cdev.h>
@@ -3166,7 +3167,7 @@ static int imgsensor_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int imgsensor_remove(struct platform_device *pdev)
+static void imgsensor_remove(struct platform_device *pdev)
 {
 #ifdef IMGSENSOR_DFS_CTRL_ENABLE
 	imgsensor_dfs_exit(&pgimgsensor->dfs_ctx);
@@ -3180,7 +3181,7 @@ static int imgsensor_remove(struct platform_device *pdev)
 #ifdef SENINF_USE_WAKE_LOCK
 	imgsensor_clk_exit(&pgimgsensor->clk);
 #endif
-	return 0;
+	return;
 }
 
 static int imgsensor_suspend(struct platform_device *pdev, pm_message_t mesg)

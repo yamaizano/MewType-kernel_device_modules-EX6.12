@@ -10,6 +10,7 @@
  *
  *****************************************************************************/
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/cdev.h>
 #include <linux/platform_device.h>
@@ -133,7 +134,9 @@ static unsigned long __read_mostly tracing_mark_write_addr;
 
 //#include <linux/wakelock.h>
 #if IS_ENABLED(CONFIG_PM_SLEEP) // modified by gasper for build pass
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
+#include <linux/of.h>
 #endif /* CONFIG_PM_SLEEP */
 
 #if CHECK_SERVICE_IF_0
@@ -4757,8 +4760,7 @@ EXIT:
 /*****************************************************************************
  * Called when the device is being detached from the driver
  *****************************************************************************/
-static signed int FDVT_remove(struct platform_device *pDev)
-{
+static void FDVT_remove(struct platform_device *pDev) {
 	/*struct resource *pRes;*/
 	signed int irq_num;
 	int i;
@@ -4812,7 +4814,7 @@ static signed int FDVT_remove(struct platform_device *pDev)
 	class_destroy(pFDVTClass);
 	pFDVTClass = NULL;
 	/*  */
-	return 0;
+	return;
 }
 
 /*****************************************************************************

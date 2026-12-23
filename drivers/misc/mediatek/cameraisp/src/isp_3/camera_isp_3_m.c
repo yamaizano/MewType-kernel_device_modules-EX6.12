@@ -13,6 +13,7 @@
  *
  **********************************************************************/
 #include <linux/cdev.h>
+#include <linux/of.h>
 #include <linux/device.h>
 #include <linux/interrupt.h>
 #include <linux/platform_device.h>
@@ -67,6 +68,7 @@ static u32 PMQoS_BW_value[ISP_PASS1_PATH_TYPE_AMOUNT][_rt_dma_max_];
 
 /*      */
 #if IS_ENABLED(CONFIG_PM_SLEEP)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 
@@ -86,6 +88,7 @@ static u32 PMQoS_BW_value[ISP_PASS1_PATH_TYPE_AMOUNT][_rt_dma_max_];
 #if (LOG_CONSTRAINT_ADJ == 1)
 /* for kernel log reduction */
 #include <linux/printk.h>
+#include <linux/of.h>
 #endif
 
 #define CAMSV_DBG
@@ -13145,8 +13148,7 @@ static signed int ISP_probe(struct platform_device *pDev)
 /*******************************************************************************
  * Called when the device is     being detached from     the     driver
  ******************************************************************************/
-static signed int ISP_remove(struct platform_device *pDev)
-{
+static void ISP_remove(struct platform_device *pDev) {
 	signed int IrqNum;
 	/*      */
 	log_inf("+");
@@ -13174,7 +13176,7 @@ static signed int ISP_remove(struct platform_device *pDev)
 	pIspClass = NULL;
 	/*      */
 	log_inf("-");
-	return 0;
+	return;
 }
 
 /*******************************************************************************

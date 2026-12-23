@@ -32,8 +32,8 @@ imgsensor_isp6s_mon-objs += ../common/$(COMMON_VERSION)/seninf.o
 # for adding sensor driver
 define add_subdrv
 $(eval subdrv-rpath = $1)
-$(info path: $(srctree)/$(src)/$1/Makefile)
-$(eval include $(srctree)/$(src)/$1/Makefile)
+$(info path: $(src)/$1/Makefile)
+$(eval include $(src)/$1/Makefile)
 endef
 
 define FILTER_DRV
