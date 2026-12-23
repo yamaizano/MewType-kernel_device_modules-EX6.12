@@ -15,6 +15,7 @@
 #include <linux/platform_device.h>
 #include <mtk-hw-semaphore.h>
 #include <mtk-smi-dbg.h>
+#include <linux/of.h>
 
 #define MASTER_MAX_NR		(8)
 #define MTCMOS_MAX_NR		(32)

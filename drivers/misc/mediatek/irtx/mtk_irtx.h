@@ -11,6 +11,7 @@
  * GNU General Public License for more details.
  */
 #include <linux/regulator/consumer.h>
+struct platform_device;
 
 struct mt_irtx {
 	unsigned int pwm_ch;

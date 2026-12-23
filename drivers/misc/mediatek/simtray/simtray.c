@@ -54,11 +54,11 @@ static int simtray_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int simtray_remove(struct platform_device *pdev)
+static void simtray_remove(struct platform_device *pdev)
 {
 	sysfs_remove_file(&pdev->dev.kobj, &dev_attr_status.attr);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id simtray_of_match[] = {

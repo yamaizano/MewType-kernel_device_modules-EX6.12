@@ -27,6 +27,7 @@
 #include <linux/kdev_t.h>
 #include <linux/device.h>
 
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/kfifo.h>
 #include <linux/poll.h>

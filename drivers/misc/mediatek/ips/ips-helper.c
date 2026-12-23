@@ -2,6 +2,7 @@
 /*
  * Copyright (C) 2023 MediaTek Inc.
  */
+#include <linux/of.h>
 #include <linux/arm-smccc.h>
 #include <linux/clk.h>
 #include <linux/device.h>
@@ -539,12 +540,12 @@ static int mtkips_helper_probe(struct platform_device *pdev)
 }
 
 
-static int mtkips_helper_remove(struct platform_device *pdev)
+static void mtkips_helper_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
 	ips_unregister_sysfs(dev);
-	return 0;
+	return;
 }
 
 static int mtkips_pm_suspend(struct device *dev)

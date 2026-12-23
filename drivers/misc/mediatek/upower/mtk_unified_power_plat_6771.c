@@ -33,6 +33,7 @@
 
 #ifndef EARLY_PORTING_SPOWER
 #include "mtk_common_static_power.h"
+#include <linux/platform_device.h>
 #endif
 
 #define IS_CPUFREQ_EFUSE_DEVINFO_ENABLED 0

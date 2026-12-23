@@ -22,6 +22,7 @@
 #include <net/sock.h>
 
 #include "carevent.h"
+#include <linux/platform_device.h>
 
 static u32 get_status(u32 gpio_num);
 static int report_car_sleep_status(u32 portid);
