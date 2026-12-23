@@ -17,11 +17,14 @@
 
 
 #include <linux/delay.h>
+#include <linux/mod_devicetable.h>
+#include <linux/platform_device.h>
 #include <linux/kthread.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/slab.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <gz-trusty/smcall.h>
 #include <gz-trusty/trusty.h>
@@ -55,6 +58,7 @@
 /*devapc related function is not supported in Kernel-4.19*/
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MTK_DEVAPC) && !IS_ENABLED(CONFIG_DEVAPC_LEGACY)
 #include <mt-plat/devapc_public.h>
+#include <linux/platform_device.h>
 #endif
 
 #endif
@@ -1145,13 +1149,13 @@ static int gz_main_probe(struct platform_device *pdev)
 	return res;
 }
 
-static int gz_main_remove(struct platform_device *pdev)
+static void gz_main_remove(struct platform_device *pdev)
 {
 	KREE_DEBUG("%s gz driver exit\n", __func__);
 
 	remove_files();
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id gz_main_of_match[] = {

@@ -65,19 +65,6 @@ struct args {
 #define FFA_INFO(fmt...) pr_info("[FFA]" fmt)
 #define FFA_ERR(fmt...) pr_info("[FFA][ERR]" fmt)
 
-static const int ffa_linux_errmap[] = {
-	/* better than switch case as long as return value is continuous */
-	0,		/* FFA_RET_SUCCESS */
-	-EOPNOTSUPP,	/* FFA_RET_NOT_SUPPORTED */
-	-EINVAL,	/* FFA_RET_INVALID_PARAMETERS */
-	-ENOMEM,	/* FFA_RET_NO_MEMORY */
-	-EBUSY,		/* FFA_RET_BUSY */
-	-EINTR,		/* FFA_RET_INTERRUPTED */
-	-EACCES,	/* FFA_RET_DENIED */
-	-EAGAIN,	/* FFA_RET_RETRY */
-	-ECANCELED,	/* FFA_RET_ABORTED */
-};
-
 static struct ffa_mem_list_head *ffa_mem_list_lock(void)
 {
 	spin_lock(&ffa_mem_lock);
@@ -87,15 +74,6 @@ static struct ffa_mem_list_head *ffa_mem_list_lock(void)
 static void ffa_mem_list_unlock(void)
 {
 	spin_unlock(&ffa_mem_lock);
-}
-
-static inline int ffa_to_linux_errno(int errno)
-{
-	int err_idx = -errno;
-
-	if (err_idx >= 0 && err_idx < ARRAY_SIZE(ffa_linux_errmap))
-		return ffa_linux_errmap[err_idx];
-	return -EINVAL;
 }
 
 static void ffa_mem_list_dump(void)
@@ -205,7 +183,7 @@ int kmalloc_aligned(size_t mem_size, void **origin_ptr, void **ptr)
 	void *__ptr;
 
 	FFA_ERR("%s %d\n", __func__, __LINE__);
-	__ptr = kmalloc_large(mem_size + alignment, GFP_KERNEL);
+	__ptr = __kmalloc_large_noprof(mem_size + alignment, GFP_KERNEL);
 	if (!IS_ERR_OR_NULL(__ptr)) {
 		*origin_ptr = __ptr;
 		*ptr = (void *) (((u64)__ptr + mask) & ~mask);

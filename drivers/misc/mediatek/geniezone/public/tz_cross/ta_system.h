@@ -21,6 +21,8 @@
 #ifndef __TRUSTZONE_TA_SYSTEM__
 #define __TRUSTZONE_TA_SYSTEM__
 
+
+struct platform_device;
 /* / Special handle for system connect. */
 /* / NOTE: Handle manager guarantee normal handle will have bit31=0. */
 #define MTEE_SESSION_HANDLE_SYSTEM 0xFFFF1234
