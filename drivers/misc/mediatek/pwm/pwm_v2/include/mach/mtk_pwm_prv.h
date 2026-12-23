@@ -6,6 +6,8 @@
 #ifndef __MT_PWM_PRV_H__
 #define __MT_PWM_PRV_H__
 
+
+struct platform_device;
 #if IS_ENABLED(CONFIG_OF)
 extern void __iomem *pwm_base;
 extern struct remap *pwm_infracfg_base;

@@ -9,6 +9,7 @@
 
 #define pr_fmt(fmt)	KBUILD_MODNAME ": " fmt
 
+#include <linux/of.h>
 #include <linux/clockchips.h>
 #include <linux/clocksource.h>
 #include <linux/interrupt.h>
@@ -142,7 +143,7 @@ static int mtk_syst_clkevt_oneshot(struct clock_event_device *clkevt)
 }
 
 //#ifndef MODULE
-static u64 notrace mtk_gpt_read_sched_clock(void)
+static u64 notrace __maybe_unused mtk_gpt_read_sched_clock(void)
 {
 	return readl_relaxed(gpt_sched_reg);
 }
@@ -346,7 +347,12 @@ static int __init mtk_gpt_init(struct device_node *node)
 			      node->name, timer_of_rate(&to), 300, 32,
 			      clocksource_mmio_readl_up);
 	gpt_sched_reg = timer_of_base(&to) + GPT_CNT_REG(TIMER_CLK_SRC);
+#if !IS_ENABLED(CONFIG_MTK_TIMER)
+	/* sched_clock_register() is not exported to modules in 6.12; the
+	 * built-in timer-mediatek driver registers the sched clock instead.
+	 */
 	sched_clock_register(mtk_gpt_read_sched_clock, 32, timer_of_rate(&to));
+#endif
 
 	/* Configure clock event */
 	mtk_gpt_setup(&to, TIMER_CLK_EVT, GPT_CTRL_OP_ONESHOT);

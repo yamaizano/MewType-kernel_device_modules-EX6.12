@@ -4,6 +4,7 @@
  */
 
 #include <linux/types.h>
+#include <linux/of.h>
 
 #include <mt-plat/mtk_pwm_hal_pub.h>
 #include <mt-plat/mtk_pwm_hal.h>
@@ -16,6 +17,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
+#include <linux/platform_device.h>
 #endif
 
 /**********************************
