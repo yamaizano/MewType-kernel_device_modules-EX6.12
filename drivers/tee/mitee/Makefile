@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 $(info "Welcome to MiTee...")
-subdir-ccflags-y  += -I$(srctree)/$(src)/tee
+subdir-ccflags-y  += -I$(src)/tee
 obj-m += mitee.o
 mitee-y :=	\
 	core.o \

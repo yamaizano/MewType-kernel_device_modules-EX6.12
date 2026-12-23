@@ -1,3 +1,4 @@
+#include <linux/of.h>
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2019-2023 TRUSTONIC LIMITED

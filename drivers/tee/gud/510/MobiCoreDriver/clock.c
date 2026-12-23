@@ -14,6 +14,7 @@
  */
 
 #include "platform.h"
+#include <linux/of.h>
 
 #ifdef MC_CRYPTO_CLOCK_MANAGEMENT
 

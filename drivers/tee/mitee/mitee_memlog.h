@@ -15,6 +15,8 @@
 #ifndef _MITEE_MEMLOG_H_
 #define _MITEE_MEMLOG_H_
 
+
+struct platform_device;
 #include <asm/page.h>
 #include <linux/log2.h>
 #include <linux/notifier.h>

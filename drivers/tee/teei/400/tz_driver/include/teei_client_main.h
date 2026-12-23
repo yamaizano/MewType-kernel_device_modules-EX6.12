@@ -8,6 +8,8 @@
 #ifndef __TEEI_CLIENT_MAIN_H__
 #define __TEEI_CLIENT_MAIN_H__
 
+
+struct platform_device;
 #include <linux/suspend.h>
 
 #include <teei_ioc.h>

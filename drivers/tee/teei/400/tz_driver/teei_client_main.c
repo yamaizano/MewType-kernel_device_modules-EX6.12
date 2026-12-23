@@ -47,6 +47,7 @@
 #include <teei_keymaster.h>
 #include <irq_register.h>
 #include <../teei_fp/fp_func.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_TEE_GP_COORDINATOR)
 	extern bool register_gp_api(void);
@@ -966,10 +967,10 @@ static int teei_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int teei_remove(struct platform_device *pdev)
+static void teei_remove(struct platform_device *pdev)
 {
 	remove_sysfs(pdev);
-	return 0;
+	return;
 }
 
 static const struct of_device_id teei_of_ids[] = {

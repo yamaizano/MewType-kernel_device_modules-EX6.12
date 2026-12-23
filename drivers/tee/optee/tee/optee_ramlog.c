@@ -3,6 +3,7 @@
  * Copyright (c) 2024 MediaTek Inc.
  */
 #include <linux/module.h>
+#include <linux/vmalloc.h>
 #include <linux/arm-smccc.h>
 #include <linux/errno.h>
 #include <linux/uaccess.h>

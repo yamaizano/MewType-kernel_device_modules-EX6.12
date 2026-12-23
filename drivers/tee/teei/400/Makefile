@@ -21,14 +21,14 @@ $(info "-----------MICROTRUST_TZ_DRIVER_MTK_BOOTPROF=$(MICROTRUST_TZ_DRIVER_MTK_
 
 $(info "src=$(src)")
 
-subdir-ccflags-y  += -I$(srctree)/$(src)/common/include
+subdir-ccflags-y  += -I$(src)/common/include
 #ccflags-y  += -I$(src)/common/include
 $(info "subdir-ccflags-y=$(subdir-ccflags-y)")
 $(info "ccflags-y=$(ccflags-y)")
 subdir-ccflags-y  += \
-	-I$(srctree)/$(src)/tz_dcih \
-	-I$(srctree)/$(src)/public \
-	-I$(srctree)/$(src)/tz_driver/include
+	-I$(src)/tz_dcih \
+	-I$(src)/public \
+	-I$(src)/tz_driver/include
 
 ifneq ($(filter y m, $(CONFIG_MTPROF)),)
 subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtprof/

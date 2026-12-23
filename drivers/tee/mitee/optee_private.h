@@ -6,6 +6,8 @@
 #ifndef OPTEE_PRIVATE_H
 #define OPTEE_PRIVATE_H
 
+
+struct platform_device;
 #include <linux/arm-smccc.h>
 #include <linux/errno.h>
 #include <linux/mm.h>
