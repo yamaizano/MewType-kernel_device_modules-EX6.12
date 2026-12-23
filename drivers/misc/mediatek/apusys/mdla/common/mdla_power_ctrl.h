@@ -5,6 +5,8 @@
 #ifndef __MDLA_POWER_CTRL_H__
 #define __MDLA_POWER_CTRL_H__
 
+
+struct platform_device;
 #include <linux/types.h>
 #include <linux/platform_device.h>
 

@@ -4,6 +4,9 @@
  */
 #include "sapu_driver.h"
 #include "mtk-smmu-v3.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 
 #define ENABLE_DRAM_FB 1
 
@@ -416,20 +419,20 @@ static int apusys_sapu_probe(struct platform_device *pdev)
 
 	return ret;
 }
-static int apusys_sapu_remove(struct platform_device *pdev)
+static void apusys_sapu_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
 	if (!sapu) {
 		pr_info("%s: sapu is NULL\n", __func__);
-		return -ENODEV;
+		return;
 	}
 
 	mutex_destroy(&sapu->dmabuf_lock);
 	misc_deregister(&sapu->mdev);
 	devm_kfree(dev, sapu);
 
-	return 0;
+	return;
 }
 
 static int sapu_lock_rpmsg_probe(struct rpmsg_device *rpdev)

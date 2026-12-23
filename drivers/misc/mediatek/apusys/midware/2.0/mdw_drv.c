@@ -16,6 +16,8 @@
 #include "mdw_mem_pool.h"
 #include "mdw_ext_export.h"
 #include "mdw_trace.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 struct mdw_device *mdw_dev;
 static struct apusys_core_info *g_info;
@@ -208,7 +210,7 @@ out:
 	return ret;
 }
 
-static int mdw_platform_remove(struct platform_device *pdev)
+static void mdw_platform_remove(struct platform_device *pdev)
 {
 	struct mdw_device *mdev = platform_get_drvdata(pdev);
 
@@ -222,7 +224,7 @@ static int mdw_platform_remove(struct platform_device *pdev)
 	mdw_dev = NULL;
 	pr_info("%s +\n", __func__);
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id mdw_of_match[] = {

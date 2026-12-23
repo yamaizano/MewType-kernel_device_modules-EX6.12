@@ -6,6 +6,8 @@
 #ifndef __MVPU_PLAT_API_H__
 #define __MVPU_PLAT_API_H__
 
+
+struct platform_device;
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
 

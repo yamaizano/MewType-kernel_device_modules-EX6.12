@@ -6,6 +6,8 @@
 #ifndef APU_REGDUMP_H
 #define APU_REGDUMP_H
 
+
+struct platform_device;
 #define NAME_MAX_LEN   30
 #define REGION_MAX_NUM 70
 

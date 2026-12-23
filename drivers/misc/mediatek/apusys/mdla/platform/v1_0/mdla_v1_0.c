@@ -30,6 +30,7 @@
 #include "mdla_hw_reg_v1_0.h"
 #include "mdla_irq_v1_0.h"
 #include "mdla_pmu_v1_0.h"
+#include <linux/platform_device.h>
 
 
 static struct mdla_reg_ctl *mdla_reg_control;

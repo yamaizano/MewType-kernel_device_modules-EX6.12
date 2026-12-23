@@ -5,6 +5,8 @@
 #ifndef __VPU_MET_H__
 #define __VPU_MET_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 struct vpu_device;

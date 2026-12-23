@@ -6,6 +6,8 @@
 #ifndef APU_CE_EXCEP_V1_H
 #define APU_CE_EXCEP_V1_H
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/proc_fs.h>
 #include "apu.h"

@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #include <linux/of_device.h>
 #include <linux/types.h>
 #include <linux/rpmsg.h>
@@ -23,6 +24,7 @@
 #include "aov_recovery.h"
 #include "apu_ipi.h"
 #include "apu_hw_sema.h"
+#include <linux/platform_device.h>
 
 static struct mtk_apu *m_apu;
 

@@ -39,6 +39,7 @@
 
 #include <linux/sched/clock.h>
 #include <linux/sched/signal.h>
+#include <linux/of.h>
 
 #define HW_LOG_DUMP_RAW_BUF (1)
 #define APUSYS_RV_DEBUG_INFO_DUMP (1)
@@ -167,7 +168,7 @@ static int hw_logger_buf_alloc(struct device *dev)
 	struct arm_smccc_res smc_res;
 	int ret = 0;
 
-	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(64));
+	ret = dma_set_coherent_mask(dev, ~0ULL);
 	if (ret) {
 		HWLOGR_ERR("dma_set_coherent_mask fail (%d)\n", ret);
 		ret = -ENOMEM;
@@ -2029,7 +2030,7 @@ remove_procfs:
 	return ret;
 }
 
-static int hw_logger_remove(struct platform_device *pdev)
+static void hw_logger_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
@@ -2072,7 +2073,7 @@ static int hw_logger_remove(struct platform_device *pdev)
 		apu_mbox = NULL;
 	}
 
-	return 0;
+	return;
 }
 
 static void hw_logger_shutdown(struct platform_device *pdev)

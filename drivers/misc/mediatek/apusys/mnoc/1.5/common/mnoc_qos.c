@@ -10,6 +10,7 @@
  */
 
 /* system includes */
+#include <linux/of.h>
 #include <linux/pm_qos.h>
 #include <linux/mutex.h>
 #include <linux/timekeeping.h>

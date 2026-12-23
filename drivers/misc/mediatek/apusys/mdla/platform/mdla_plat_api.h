@@ -5,6 +5,8 @@
 #ifndef __MDLA_PLAT_API_H__
 #define __MDLA_PLAT_API_H__
 
+
+struct platform_device;
 #include <linux/types.h>
 #include <linux/of_device.h>
 

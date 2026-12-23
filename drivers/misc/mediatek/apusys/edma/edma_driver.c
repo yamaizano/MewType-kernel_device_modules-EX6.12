@@ -23,6 +23,7 @@
 #include "edma_cmd_hnd.h"
 #include "apusys_power.h"
 #include "edma_plat_internal.h"
+#include <linux/of.h>
 
 #define EDMA_DEV_NAME		"edma"
 
@@ -229,9 +230,9 @@ static int mtk_edma_sub_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_edma_sub_remove(struct platform_device *pdev)
+static void mtk_edma_sub_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static struct platform_driver mtk_edma_sub_driver = {
@@ -380,7 +381,7 @@ dev_out:
 
 }
 
-static int edma_remove(struct platform_device *pdev)
+static void edma_remove(struct platform_device *pdev)
 {
 	struct edma_device *edma_device = platform_get_drvdata(pdev);
 
@@ -396,7 +397,7 @@ static int edma_remove(struct platform_device *pdev)
 
 	edma_remove_sysfs(&pdev->dev);
 
-	return 0;
+	return;
 }
 
 

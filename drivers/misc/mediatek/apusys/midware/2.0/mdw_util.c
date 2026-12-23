@@ -3,6 +3,8 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <linux/vmalloc.h>
+
 #include "mdw_ioctl.h"
 #include "mdw_cmn.h"
 

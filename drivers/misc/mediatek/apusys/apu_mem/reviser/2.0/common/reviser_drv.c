@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>  /* Needed by all modules */
+#include <linux/of.h>
 #include <linux/kernel.h>  /* Needed for KERN_ALERT */
 #include <linux/cdev.h>
 #include <linux/device.h>
@@ -593,7 +594,7 @@ free_node:
 	return ret;
 }
 
-static int reviser_remove(struct platform_device *pdev)
+static void reviser_remove(struct platform_device *pdev)
 {
 	struct reviser_dev_info *rdv = platform_get_drvdata(pdev);
 
@@ -616,7 +617,7 @@ static int reviser_remove(struct platform_device *pdev)
 
 	LOG_INFO("remove done\n");
 
-	return 0;
+	return;
 }
 
 

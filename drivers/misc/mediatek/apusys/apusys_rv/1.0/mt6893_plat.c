@@ -12,6 +12,7 @@
 #include "../apu.h"
 #include "../apu_config.h"
 #include "../apu_hw.h"
+#include <linux/platform_device.h>
 
 static int mt6893_rproc_init(struct mtk_apu *apu)
 {

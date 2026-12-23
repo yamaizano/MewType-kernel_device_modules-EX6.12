@@ -15,6 +15,7 @@
 #include "vpu_cmd.h"
 #include "apu_tags.h"
 #include "vpu_reg.h"
+#include <linux/platform_device.h>
 
 u32 vpu_klog;
 

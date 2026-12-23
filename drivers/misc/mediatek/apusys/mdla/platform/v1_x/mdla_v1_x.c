@@ -31,6 +31,7 @@
 #include "mdla_irq_v1_x.h"
 #include "mdla_pmu_v1_x.h"
 #include "mdla_sched_v1_x.h"
+#include <linux/platform_device.h>
 
 #define DBGFS_PMU_NAME      "pmu_reg"
 #define DBGFS_USAGE_NAME    "help"

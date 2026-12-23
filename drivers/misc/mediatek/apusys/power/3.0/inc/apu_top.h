@@ -5,6 +5,8 @@
 #ifndef __APU_TOP_H__
 #define __APU_TOP_H__
 
+
+struct platform_device;
 #include <linux/clk.h>
 #include <linux/device.h>
 #if IS_ENABLED(CONFIG_DEBUG_FS)
@@ -13,6 +15,7 @@
 #include <linux/io.h>
 #include <linux/platform_device.h>
 #if IS_ENABLED(CONFIG_PM_SLEEP)
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #endif
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)

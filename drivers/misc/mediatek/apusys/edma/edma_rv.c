@@ -4,6 +4,7 @@
  */
 
 #include <linux/types.h>
+#include <linux/mod_devicetable.h>
 #include <linux/completion.h>
 #include <linux/mutex.h>
 #include <linux/rpmsg.h>

@@ -6,6 +6,8 @@
 #ifndef __MTK_APU_MDW_H__
 #define __MTK_APU_MDW_H__
 
+
+struct platform_device;
 #include <linux/miscdevice.h>
 #include <linux/iopoll.h>
 #include <linux/irqreturn.h>
@@ -226,6 +228,8 @@ enum {
 	MDW_APPTYPE_STREAMING = 2,
 };
 
+DEFINE_MIN_HEAP(uint64_t, mdw_min_heap);
+
 struct mdw_device {
 	enum mdw_driver_type driver_type;
 	union {
@@ -279,7 +283,7 @@ struct mdw_device {
 	/* cmd history */
 	uint64_t idle_time_ts;
 	uint64_t predict_cmd_ts[MDW_NUM_PREDICT_CMD];
-	struct min_heap heap;
+	struct mdw_min_heap heap;
 	atomic_t cmd_running;
 	struct mutex h_mtx;
 

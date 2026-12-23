@@ -5,6 +5,8 @@
 #ifndef __MDLA_PLAT_INTERNAL_H__
 #define __MDLA_PLAT_INTERNAL_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 
 enum PLAT_SW_CONFIG {

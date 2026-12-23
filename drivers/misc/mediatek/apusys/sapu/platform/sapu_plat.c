@@ -4,6 +4,7 @@
  */
 
 #include "sapu_plat.h"
+#include <linux/of.h>
 
 struct sapu_platdata sapu_platdata = {
 	.ops = {

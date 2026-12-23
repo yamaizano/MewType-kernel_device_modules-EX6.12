@@ -4,6 +4,9 @@
  */
 #include "sapu_plat.h"
 #include "mtk-smmu-v3.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 
 static int sapu_ha_bridge(struct sapu_mem_info *mem_info,
 			  struct sapu_ha_tranfer *ha_transfer)

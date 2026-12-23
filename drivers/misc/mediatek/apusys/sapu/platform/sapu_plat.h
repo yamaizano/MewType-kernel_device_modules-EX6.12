@@ -5,6 +5,8 @@
 
 #ifndef __SAPU_PLAT_H_
 #define __SAPU_PLAT_H_
+
+struct platform_device;
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/slab.h>

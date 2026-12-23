@@ -4,7 +4,9 @@
  */
 
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/of_device.h>
+#include <linux/mod_devicetable.h>
 #include "reviser_cmn.h"
 #include "reviser_plat.h"
 #include "reviser_device.h"

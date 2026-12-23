@@ -22,6 +22,7 @@
 #include "apu_config.h"
 #include "apusys_secure.h"
 #include "apu_regdump.h"
+#include <linux/of.h>
 
 enum CE_JOB_ID {
 	CE_JOB_ID_TPPA_PLUS_BW_ACC = 0,

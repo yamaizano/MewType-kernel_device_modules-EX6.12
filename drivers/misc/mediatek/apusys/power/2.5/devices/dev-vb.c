@@ -23,6 +23,7 @@
 #include "apusys_power.h"
 #include "apu_of.h"
 #include "apu_trace.h"
+#include <linux/of.h>
 
 #define MT6877_VPU_TBL_SZ   3
 char *mt6877_vpu_tables[MT6877_VPU_TBL_SZ] = {
@@ -413,13 +414,13 @@ out:
 }
 
 
-static int vb_remove(struct platform_device *pdev)
+static void vb_remove(struct platform_device *pdev)
 {
 	struct apu_dev *ad = platform_get_drvdata(pdev);
 
 	of_platform_depopulate(ad->dev);
 	devm_kfree(ad->dev, ad);
-	return 0;
+	return;
 }
 
 #define MT688x_VB_TABLE_CNT    3

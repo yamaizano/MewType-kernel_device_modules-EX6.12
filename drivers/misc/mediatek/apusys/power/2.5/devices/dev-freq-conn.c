@@ -24,6 +24,7 @@
 #include "apusys_power.h"
 #include "apu_of.h"
 #include "apu_trace.h"
+#include <linux/of.h>
 
 static struct wakeup_source *ws;
 
@@ -286,7 +287,7 @@ out:
 }
 
 
-static int con_devfreq_remove(struct platform_device *pdev)
+static void con_devfreq_remove(struct platform_device *pdev)
 {
 	struct apu_dev *ad = platform_get_drvdata(pdev);
 
@@ -301,7 +302,7 @@ static int con_devfreq_remove(struct platform_device *pdev)
 	apu_del_devfreq(ad);
 	ad->plat_ops->uninit_devfreq(ad);
 	wakeup_source_unregister(ws);
-	return 0;
+	return;
 }
 
 static const struct apu_plat_data mt6873_conn_data = {

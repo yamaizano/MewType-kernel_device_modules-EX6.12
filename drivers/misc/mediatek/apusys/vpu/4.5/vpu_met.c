@@ -14,6 +14,7 @@
 #include "met_vpusys_events.h"
 
 #include "apusys_trace.h"
+#include <linux/platform_device.h>
 #define vpu_trace_dump(fmt, args...) \
 { \
 	if (vpu_drv->met & VPU_MET_LEGACY) \

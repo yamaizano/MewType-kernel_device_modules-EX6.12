@@ -5,6 +5,8 @@
 #ifndef __VPU_POWER_H__
 #define __VPU_POWER_H__
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include "vpu_cfg.h"
 #include "vpu_cmn.h"

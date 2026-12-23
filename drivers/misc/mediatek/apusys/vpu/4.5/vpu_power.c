@@ -12,6 +12,7 @@
 #include "vpu_met.h"
 #include "vpu_hw.h"
 #include "apusys_power.h"
+#include <linux/platform_device.h>
 
 static void vpu_pwr_off_locked(struct vpu_device *vd, int suspend);
 static void vpu_pwr_wake_lock(struct vpu_device *vd);

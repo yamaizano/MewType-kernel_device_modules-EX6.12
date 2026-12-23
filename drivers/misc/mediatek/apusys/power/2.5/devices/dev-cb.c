@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #include <linux/err.h>
 #include <linux/pm_runtime.h>
 #include <linux/sched/clock.h>
@@ -15,6 +16,7 @@
 #include "apu_common.h"
 #include "apu_log.h"
 #include "apu_plat.h"
+#include <linux/platform_device.h>
 
 static LIST_HEAD(power_callback_device_list);
 static struct mutex power_device_list_mtx;
@@ -146,14 +148,14 @@ free_ad:
 }
 
 
-static int apu_cb_remove(struct platform_device *pdev)
+static void apu_cb_remove(struct platform_device *pdev)
 {
 	struct apu_dev *ad = platform_get_drvdata(pdev);
 
 	dev_info(&pdev->dev, "%s\n", __func__);
 	/* remove apu_device from list */
 	apu_del_devfreq(ad);
-	return 0;
+	return;
 }
 
 static const struct apu_plat_data apusys_cb_data = {

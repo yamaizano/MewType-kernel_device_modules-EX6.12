@@ -6,6 +6,8 @@
 #ifndef _APUSYS_POWER_H_
 #define _APUSYS_POWER_H_
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include "apusys_power_user.h"
 

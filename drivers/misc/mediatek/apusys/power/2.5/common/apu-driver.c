@@ -4,6 +4,7 @@
  */
 
 #include <linux/err.h>
+#include <linux/mod_devicetable.h>
 #include <linux/pm_runtime.h>
 #include <linux/sched/clock.h>
 #include <linux/slab.h>
@@ -19,6 +20,7 @@
 #include "apu_of.h"
 #include "apu_plat.h"
 #include "apu_dbg.h"
+#include <linux/platform_device.h>
 
 static struct mutex apucb_lock;
 static int apucb_user_cnt;
@@ -358,12 +360,12 @@ static int apusys_power_probe(struct platform_device *pdev)
 	return err;
 }
 
-static int apusys_power_remove(struct platform_device *pdev)
+static void apusys_power_remove(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev, "%s %d\n", __func__, __LINE__);
 	of_platform_depopulate(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
-	return 0;
+	return;
 }
 
 static const struct of_device_id apusys_power_of_match[] = {

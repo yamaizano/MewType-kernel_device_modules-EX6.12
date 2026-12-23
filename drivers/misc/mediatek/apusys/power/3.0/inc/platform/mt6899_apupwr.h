@@ -6,6 +6,8 @@
 #ifndef __MT6899_APUPWR_H__
 #define __MT6899_APUPWR_H__
 
+
+struct platform_device;
 #include <linux/io.h>
 #include <linux/clk.h>
 

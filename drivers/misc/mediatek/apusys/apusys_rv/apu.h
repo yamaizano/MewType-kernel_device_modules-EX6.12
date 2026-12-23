@@ -5,6 +5,8 @@
 
 #ifndef APU_H
 #define APU_H
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/notifier.h>
 #include <linux/spinlock.h>

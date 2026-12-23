@@ -27,6 +27,7 @@
 #include "vpu_tag.h"
 #define CREATE_TRACE_POINTS
 #include "vpu_events.h"
+#include <linux/platform_device.h>
 
 #define VPU_TS_INIT(a) \
 	struct timespec64 a##_s, a##_e

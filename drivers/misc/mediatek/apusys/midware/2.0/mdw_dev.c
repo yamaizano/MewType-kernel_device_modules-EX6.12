@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <linux/of.h>
 #include <linux/slab.h>
 
 #include "mdw_cmn.h"

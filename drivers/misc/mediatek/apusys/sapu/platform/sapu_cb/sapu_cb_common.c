@@ -3,6 +3,7 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 #include "sapu_plat.h"
+#include <linux/of.h>
 
 void plat_detect(void)
 {

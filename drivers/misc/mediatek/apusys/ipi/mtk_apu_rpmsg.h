@@ -6,6 +6,8 @@
 #ifndef __MTK_APU_RPMSG_H
 #define __MTK_APU_RPMSG_H
 
+
+struct platform_device;
 #include <linux/platform_device.h>
 #include <linux/remoteproc.h>
 

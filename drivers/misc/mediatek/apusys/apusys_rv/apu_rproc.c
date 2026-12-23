@@ -33,6 +33,8 @@
 #include "apu_regdump.h"
 #include "apusys_rv_tag.h"
 #include "aov_recovery.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 
 struct mtk_apu *g_apu_struct;
@@ -594,7 +596,7 @@ out_free_rproc:
 	return ret;
 }
 
-static int apu_remove(struct platform_device *pdev)
+static void apu_remove(struct platform_device *pdev)
 {
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
@@ -619,13 +621,13 @@ static int apu_remove(struct platform_device *pdev)
 		apusys_rv_exit_drv_tags(apu);
 	if (!hw_ops->apu_memmap_remove) {
 		WARN_ON(1);
-		return -EINVAL;
+		return;
 	}
 	hw_ops->apu_memmap_remove(apu);
 
 	rproc_free(apu->rproc);
 
-	return 0;
+	return;
 }
 
 static void apu_shutdown_contract(struct mtk_apu *apu)

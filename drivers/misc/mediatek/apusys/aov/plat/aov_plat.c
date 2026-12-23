@@ -13,6 +13,7 @@
 
 #include "v2/aov_recovery_v2.h"
 #include "v2/aov_mem_service_v2.h"
+#include <linux/platform_device.h>
 
 int aov_plat_init(struct platform_device *pdev, unsigned int version)
 {

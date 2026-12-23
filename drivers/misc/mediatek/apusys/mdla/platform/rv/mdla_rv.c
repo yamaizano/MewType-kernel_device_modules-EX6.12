@@ -21,6 +21,7 @@
 #include <platform/mdla_plat_api.h>
 
 #include "mdla_rv.h"
+#include <linux/platform_device.h>
 
 /* remove after lk/atf bootup flow ready */
 #define LK_BOOT_RDY 0
@@ -54,7 +55,7 @@ static const struct file_operations name ## _fops = {			\
 	.release = simple_attr_release,					\
 	.read	 = debugfs_attr_read,					\
 	.write	 = debugfs_attr_write,					\
-	.llseek  = no_llseek,						\
+	.llseek  = noop_llseek,						\
 }
 
 DEFINE_IPI_DBGFS_ATTRIBUTE(ulog,           MDLA_IPI_ULOG,           0, "0x%llx\n");

@@ -18,6 +18,7 @@
 #include "apu_plat.h"
 #include "apu_common.h"
 #include "apu_dbg.h"
+#include <linux/of_platform.h>
 
 static int _apu_apmix_pll_init(struct apu_clk **dst)
 {

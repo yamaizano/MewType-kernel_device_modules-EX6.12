@@ -18,13 +18,14 @@
 #include "apu_log.h"
 #include "apu_common.h"
 #include "apu_dbg.h"
+#include <linux/of.h>
 
 void __iomem *rpc_reg;
 void __iomem *spm_reg;
 void __iomem *tclk_reg;
 struct mutex rpc_lock;
 
-const int _apu_rpc_engid(enum DVFS_USER user)
+int _apu_rpc_engid(enum DVFS_USER user)
 {
 	static const int ids[] = {
 		[VPU0] = RPC_VPU0_WAKE_ID,
@@ -301,12 +302,12 @@ static int apu_rpc_probe(struct platform_device *pdev)
 	return apupw_dbg_register_nodes(dev);
 }
 
-static int apu_rpc_remove(struct platform_device *pdev)
+static void apu_rpc_remove(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev, "%s\n", __func__);
 	iounmap(spm_reg);
 	apupw_dbg_release_nodes();
-	return 0;
+	return;
 }
 
 static const struct of_device_id of_match[] = {

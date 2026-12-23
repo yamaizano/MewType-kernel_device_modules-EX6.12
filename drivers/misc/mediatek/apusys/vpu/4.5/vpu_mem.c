@@ -3,6 +3,8 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 #include <linux/of.h>
+#include <linux/vmalloc.h>
+#include <linux/mm.h>
 #include <linux/kernel.h>
 #include <linux/slab.h>
 #include <linux/dma-direction.h>

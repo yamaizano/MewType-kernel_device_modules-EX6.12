@@ -4,6 +4,7 @@
  */
 
 #include <linux/dma-mapping.h>
+#include <linux/mod_devicetable.h>
 #include <linux/interrupt.h>
 #include <linux/irq.h>
 #include <linux/wait.h>
@@ -34,6 +35,7 @@
 #define CREATE_TRACE_POINTS
 #include "apusys_rv_events.h"
 #include "apu_regdump.h"
+#include <linux/platform_device.h>
 
 #define APUSYS_RV_IPI_HANDLE_PRINT \
 	"%s: ipi_id=%d, len=%d, csum=0x%x, serial_no=%d, user_id=0x%x, " \

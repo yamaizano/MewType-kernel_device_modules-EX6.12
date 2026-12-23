@@ -24,6 +24,8 @@
 #include "../apu_hw.h"
 #include "../apu_excep.h"
 #include "apummu_tbl.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /* for IPI IRQ affinity tuning*/
 static struct cpumask perf_cpus, normal_cpus;

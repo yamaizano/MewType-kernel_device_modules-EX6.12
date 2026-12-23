@@ -5,6 +5,8 @@
 #ifndef __VPU_ALGO_H__
 #define __VPU_ALGO_H__
 
+
+struct platform_device;
 #include <linux/slab.h>
 #include "apusys_device.h"
 #include "vpu_mem.h"

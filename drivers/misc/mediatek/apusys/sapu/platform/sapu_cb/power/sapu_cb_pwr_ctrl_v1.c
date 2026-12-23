@@ -3,6 +3,7 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 #include "sapu_plat.h"
+#include <linux/platform_device.h>
 
 static void free_ref_cnt(struct kref *kref)
 {

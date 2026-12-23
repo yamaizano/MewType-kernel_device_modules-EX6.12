@@ -5,6 +5,8 @@
 #ifndef __VPU_CMN_H__
 #define __VPU_CMN_H__
 
+
+struct platform_device;
 #include <linux/types.h>
 #include <linux/ctype.h>
 #include <linux/cdev.h>

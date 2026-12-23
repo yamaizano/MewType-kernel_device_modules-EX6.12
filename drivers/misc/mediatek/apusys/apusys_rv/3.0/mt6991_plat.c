@@ -31,6 +31,8 @@
 
 
 #include "apummu_tbl.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 enum apu_hw_sem_sys_id {
 	APU_HW_SEM_SYS_APU = 0UL, // mbox0

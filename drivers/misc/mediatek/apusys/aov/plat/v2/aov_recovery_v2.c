@@ -10,6 +10,7 @@
 
 #include "aov_recovery_v2.h"
 #include "aov_recovery.h"
+#include <linux/platform_device.h>
 
 static int aov_recovery_scp_notifier_call(struct notifier_block *this,
 		unsigned long event, void *ptr)

@@ -17,6 +17,7 @@
 #include "hw_logger.h"
 #include "apu_regdump.h"
 #include "hw_logger.h"
+#include <linux/platform_device.h>
 
 static const uint32_t TaskContext[] = {
 	0x0, // GPR

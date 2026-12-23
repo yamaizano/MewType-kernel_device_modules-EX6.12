@@ -6,6 +6,8 @@
 #ifndef __AOV_MEM_SERVICE_V2_H__
 #define __AOV_MEM_SERVICE_V2_H__
 
+
+struct platform_device;
 #include <linux/types.h>
 #include <linux/platform_device.h>
 
