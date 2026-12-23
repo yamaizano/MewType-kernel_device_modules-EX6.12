@@ -4,11 +4,13 @@
  * Author: Ming-Fan Chen <ming-fan.chen@mediatek.com>
  */
 #include <dt-bindings/interconnect/mtk,mmqos.h>
+#include <linux/mod_devicetable.h>
 #include <dt-bindings/interconnect/mtk,emi.h>
 #include <dt-bindings/memory/mt6893-larb-port.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include "mmqos-mtk.h"
+#include <linux/platform_device.h>
 static const struct mtk_node_desc node_descs_mt6893[] = {
 	DEFINE_MNODE(common0, SLAVE_COMMON(0), 0, false, 0x0, MMQOS_NO_LINK),	//DISP
 	DEFINE_MNODE(mdp_common0, SLAVE_COMMON(1), 0, false, 0x0, MMQOS_NO_LINK),	//MDP

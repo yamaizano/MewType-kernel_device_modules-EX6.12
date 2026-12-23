@@ -4,6 +4,7 @@
  */
 
 #include <linux/device.h>
+#include <linux/of.h>
 #include <linux/interconnect-provider.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
@@ -15,6 +16,7 @@
 #if IS_ENABLED(CONFIG_MTK_DVFSRC)
 #include "internal.h"
 #include <trace/events/mtk_qos_trace.h>
+#include <linux/of.h>
 #endif
 
 enum mtk_icc_name {
@@ -305,14 +307,14 @@ err:
 	return ret;
 }
 
-static int emibus_icc_remove(struct platform_device *pdev)
+static void emibus_icc_remove(struct platform_device *pdev)
 {
 	struct dvfsrc_emibus_icc_provider *emibus_icc_p = platform_get_drvdata(pdev);
 
 	icc_provider_deregister(&emibus_icc_p->provider);
 	icc_nodes_remove(&emibus_icc_p->provider);
 
-	return 0;
+	return;
 }
 
 static struct platform_driver emi_icc_emibus_driver = {

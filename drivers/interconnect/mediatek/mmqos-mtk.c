@@ -1,3 +1,4 @@
+#include <linux/of.h>
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2019 MediaTek Inc.
@@ -43,6 +44,7 @@
 
 #define CREATE_TRACE_POINTS
 #include "mmqos_events.h"
+#include <linux/of.h>
 
 #if !defined(UINT64_MAX)
 #define UINT64_MAX ((uint64_t)0xFFFFFFFFFFFFFFFFULL)
@@ -2330,7 +2332,7 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 }
 EXPORT_SYMBOL_GPL(mtk_mmqos_v2_probe);
 
-int mtk_mmqos_remove(struct platform_device *pdev)
+void mtk_mmqos_remove(struct platform_device *pdev)
 {
 	struct mtk_mmqos *mmqos = platform_get_drvdata(pdev);
 	struct icc_node *node, *temp;
@@ -2343,7 +2345,6 @@ int mtk_mmqos_remove(struct platform_device *pdev)
 	unregister_mmdvfs_notifier(&mmqos->nb);
 	//destroy_workqueue(mmqos->wq);
 	mtk_mmqos_unregister_hrt_sysfs(&pdev->dev);
-	return 0;
 }
 
 void clear_chnn_bw(void)
