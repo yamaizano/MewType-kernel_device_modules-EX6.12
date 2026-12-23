@@ -2092,7 +2092,7 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev, struct devic
 	}
 
 
-	ret = dma_set_mask_and_coherent(dma_dev, DMA_BIT_MASK(64));
+	ret = dma_set_mask_and_coherent(dma_dev, ~0ULL);
 	if (ret) {
 		dev_info(dma_dev, "64-bit DMA enable failed\n");
 		return ret;
@@ -2102,12 +2102,8 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev, struct devic
 			devm_kzalloc(dma_dev,
 			sizeof(*dma_dev->dma_parms), GFP_KERNEL);
 	}
-	if (dma_dev->dma_parms) {
-		ret = dma_set_max_seg_size(dma_dev,
-			(unsigned int)DMA_BIT_MASK(64));
-		if (ret)
-			dev_info(dma_dev, "Failed to set DMA segment size\n");
-	}
+	if (dma_dev->dma_parms)
+		dma_set_max_seg_size(dma_dev, (unsigned int)~0ULL);
 
 	accumlate_memory_size = 0;
 	for (id = 0; id < NUMS_MEM_ID; id++) {
@@ -2722,7 +2718,7 @@ static int vcp_io_device_probe(struct platform_device *pdev)
 	} else
 		vcp_io_devs[vcp_support-1] = dev;
 
-	ret = dma_set_mask_and_coherent(vcp_io_devs[vcp_support-1], DMA_BIT_MASK(64));
+	ret = dma_set_mask_and_coherent(vcp_io_devs[vcp_support-1], ~0ULL);
 	if (ret) {
 		dev_info(vcp_io_devs[vcp_support-1], "64-bit DMA enable failed\n");
 		return ret;
@@ -2732,19 +2728,15 @@ static int vcp_io_device_probe(struct platform_device *pdev)
 			devm_kzalloc(vcp_io_devs[vcp_support-1],
 			sizeof(*vcp_io_devs[vcp_support-1]->dma_parms), GFP_KERNEL);
 	}
-	if (vcp_io_devs[vcp_support-1]->dma_parms) {
-		ret = dma_set_max_seg_size(vcp_io_devs[vcp_support-1],
-			(unsigned int)DMA_BIT_MASK(64));
-		if (ret)
-			dev_info(vcp_io_devs[vcp_support-1], "Failed to set DMA segment size\n");
-	}
+	if (vcp_io_devs[vcp_support-1]->dma_parms)
+		dma_set_max_seg_size(vcp_io_devs[vcp_support-1], (unsigned int)~0ULL);
 
 	return 0;
 }
 
-static int vcp_io_device_remove(struct platform_device *dev)
+static void vcp_io_device_remove(struct platform_device *dev)
 {
-	return 0;
+	return;
 }
 
 static void mbox_setup_pin_table(unsigned int mbox)
@@ -3197,7 +3189,7 @@ void dump_vcp_irq_status(void)
 }
 EXPORT_SYMBOL_GPL(dump_vcp_irq_status);
 
-static int vcp_device_remove(struct platform_device *pdev)
+static void vcp_device_remove(struct platform_device *pdev)
 {
 	pm_runtime_disable(&pdev->dev);
 
@@ -3208,7 +3200,7 @@ static int vcp_device_remove(struct platform_device *pdev)
 	kfree(vcp_mbox_pin_send);
 	vcp_mbox_pin_send = NULL;
 
-	return 0;
+	return;
 }
 
 static void vcp_device_shutdown(struct platform_device *pdev)

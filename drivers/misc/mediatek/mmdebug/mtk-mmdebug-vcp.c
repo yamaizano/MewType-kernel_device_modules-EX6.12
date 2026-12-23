@@ -5,6 +5,7 @@
  */
 
 #include <linux/delay.h>
+#include <linux/mod_devicetable.h>
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/kthread.h>

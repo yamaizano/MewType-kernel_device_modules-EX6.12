@@ -24,6 +24,8 @@
 #include "vcp_feature_define.h"
 #include "vcp_reservedmem_define.h"
 #include "vcp_status.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define POLLING_RETRY 100
 
