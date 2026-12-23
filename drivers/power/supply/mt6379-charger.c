@@ -639,12 +639,7 @@ static char *mt6379_psy_supplied_to[] = {
 	"mtk-master-charger",
 };
 
-static enum power_supply_usb_type mt6379_charger_psy_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-};
+#define mt6379_charger_psy_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP))
 
 static enum power_supply_property mt6379_charger_properties[] = {
 	POWER_SUPPLY_PROP_MANUFACTURER,
@@ -1243,7 +1238,6 @@ static const struct power_supply_desc mt6379_charger_psy_desc = {
 	.name = "mt6379-charger",
 	.type = POWER_SUPPLY_TYPE_UNKNOWN,
 	.usb_types = mt6379_charger_psy_usb_types,
-	.num_usb_types = ARRAY_SIZE(mt6379_charger_psy_usb_types),
 	.properties = mt6379_charger_properties,
 	.num_properties = ARRAY_SIZE(mt6379_charger_properties),
 	.get_property = mt6379_charger_get_property,
@@ -4266,12 +4260,12 @@ static int mt6379_charger_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mt6379_charger_remove(struct platform_device *pdev)
+static void mt6379_charger_remove(struct platform_device *pdev)
 {
 	struct mt6379_charger_data *cdata = platform_get_drvdata(pdev);
 
 	charger_device_unregister(cdata->chgdev);
-	return 0;
+	return;
 }
 
 static void mt6379_charger_shutdown(struct platform_device *pdev)

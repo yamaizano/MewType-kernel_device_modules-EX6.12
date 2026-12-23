@@ -1,6 +1,7 @@
 #define pr_fmt(fmt)     "[bq25985] %s: " fmt, __func__
 
 #include <linux/err.h>
+#include <linux/mod_devicetable.h>
 #include <linux/i2c.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>

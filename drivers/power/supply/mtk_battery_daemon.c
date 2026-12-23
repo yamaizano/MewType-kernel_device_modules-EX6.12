@@ -5,6 +5,7 @@
  */
 
 #include <linux/netlink.h>	/* netlink */
+#include <linux/vmalloc.h>
 #ifdef CONFIG_OF
 #include <linux/of_fdt.h>	/*of_dt API*/
 #endif
@@ -17,6 +18,7 @@
 #include "mtk_battery_daemon.h"
 #if IS_ENABLED(CONFIG_PMIC_LBAT_SERVICE)
 #include <pmic_lbat_service.h>
+#include <linux/vmalloc.h>
 #endif
 
 

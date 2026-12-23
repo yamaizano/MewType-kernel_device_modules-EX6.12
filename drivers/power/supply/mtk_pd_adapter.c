@@ -25,6 +25,7 @@
 #include <linux/sched.h>
 #include <linux/poll.h>
 #include <linux/power_supply.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/phy/phy.h>
 #include <linux/time.h>
@@ -1314,13 +1315,13 @@ out:
 	return ret;
 }
 
-static int mtk_pd_adapter_remove(struct platform_device *pdev)
+static void mtk_pd_adapter_remove(struct platform_device *pdev)
 {
 	struct mtk_pd_adapter_info *info = platform_get_drvdata(pdev);
 
 	if (info)
 		mtk_pd_adapter_remove_helper(info);
-	return 0;
+	return;
 }
 
 static const struct of_device_id mtk_pd_adapter_of_match[] = {

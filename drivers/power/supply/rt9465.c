@@ -22,6 +22,7 @@
 
 #include "charger_class.h"
 #include "rt9465.h"
+#include <linux/of.h>
 #define I2C_ACCESS_MAX_RETRY	5
 #define RT9465_DRV_VERSION	"1.0.11_MTK"
 

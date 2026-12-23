@@ -1574,12 +1574,7 @@ static int mt6370_chg_property_is_writeable(struct power_supply *psy,
 	}
 }
 
-static enum power_supply_usb_type mt6370_chg_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-};
+#define mt6370_chg_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP))
 
 static const struct power_supply_desc mt6370_chg_psy_desc = {
 	.type = POWER_SUPPLY_TYPE_USB,
@@ -1589,7 +1584,6 @@ static const struct power_supply_desc mt6370_chg_psy_desc = {
 	.set_property = mt6370_chg_set_property,
 	.property_is_writeable = mt6370_chg_property_is_writeable,
 	.usb_types = mt6370_chg_usb_types,
-	.num_usb_types = ARRAY_SIZE(mt6370_chg_usb_types),
 };
 
 static const struct regulator_ops mt6370_chg_otg_ops = {
@@ -4123,7 +4117,7 @@ static int mt6370_chg_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mt6375_chg_remove(struct platform_device *pdev)
+static void mt6375_chg_remove(struct platform_device *pdev)
 {
 	struct mt6375_priv *priv = platform_get_drvdata(pdev);
 
@@ -4131,7 +4125,7 @@ static int mt6375_chg_remove(struct platform_device *pdev)
 	if (priv)
 		device_remove_file(&pdev->dev, &dev_attr_shipping_mode);
 
-	return 0;
+	return;
 }
 static const struct of_device_id mt6370_chg_of_match[] = {
 	{ .compatible = "mediatek,mt6370-charger", },

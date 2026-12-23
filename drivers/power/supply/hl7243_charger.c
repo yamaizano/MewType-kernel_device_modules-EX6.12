@@ -2581,7 +2581,7 @@ static int hl7243_register_interrupt(struct hl7243_chip *hl)
     int ret;
 
     if (gpio_is_valid(hl->irq_gpio)) {
-        ret = gpio_request_one(hl->irq_gpio, GPIOF_DIR_IN,"hl7243_irq");
+        ret = gpio_request_one(hl->irq_gpio, GPIOF_IN,"hl7243_irq");
         if (ret) {
             dev_err(hl->dev, "failed to request hl7243_irq\n");
             return -EINVAL;

@@ -2115,7 +2115,7 @@ static int pdm_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int pdm_remove(struct platform_device *pdev)
+static void pdm_remove(struct platform_device *pdev)
 {
 	struct usbpd_pm *pdpm = platform_get_drvdata(pdev);
 
@@ -2125,7 +2125,7 @@ static int pdm_remove(struct platform_device *pdev)
 	cancel_delayed_work_sync(&pdpm->vbat_monitor_work);
 	cancel_work_sync(&pdpm->psy_change_work);
 
-	return 0;
+	return;
 }
 
 static struct platform_driver pdm_driver = {

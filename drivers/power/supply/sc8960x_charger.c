@@ -1368,12 +1368,7 @@ static int sc8960x_set_boost_ilmt(struct charger_device *chg_dev, u32 curr)
 	return ret;
 }
 
-static enum power_supply_usb_type sc8960x_chg_psy_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-};
+#define sc8960x_chg_psy_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP))
 
 
 static enum power_supply_property sc8960x_chg_psy_properties[] = {
@@ -1647,7 +1642,6 @@ static const struct power_supply_desc sc8960x_psy_desc = {
 	.name = "ext_charger_type",
 	.type = POWER_SUPPLY_TYPE_USB,
 	.usb_types = sc8960x_chg_psy_usb_types,
-	.num_usb_types = ARRAY_SIZE(sc8960x_chg_psy_usb_types),
 	.properties = sc8960x_chg_psy_properties,
 	.num_properties = ARRAY_SIZE(sc8960x_chg_psy_properties),
 	.property_is_writeable = sc8960x_chg_property_is_writeable,

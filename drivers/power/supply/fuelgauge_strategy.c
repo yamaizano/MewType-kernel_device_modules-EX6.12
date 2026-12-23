@@ -40,6 +40,7 @@
 #include "mtk_battery.h"
 #include "fuelgauge_class.h"
 #include "fuelgauge_strategy.h"
+#include <linux/of.h>
 
 #ifndef MCA_LOG_TAG
 #define MCA_LOG_TAG "fuelgauge_strategy"
@@ -1111,9 +1112,9 @@ static int strategy_fg_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int strategy_fg_remove(struct platform_device *pdev)
+static void strategy_fg_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static int strategy_fg_suspend(struct platform_device *pdev, pm_message_t state)

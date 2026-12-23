@@ -318,12 +318,7 @@ static const enum power_supply_property rt9490_charger_properties[] = {
 	POWER_SUPPLY_PROP_TYPE,
 };
 
-static const enum power_supply_usb_type rt9490_charger_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-};
+#define rt9490_charger_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP))
 
 static char *rt9490_charger_supplied_to[] = {
 	"battery",
@@ -2191,7 +2186,6 @@ static int rt9490_charger_probe(struct platform_device *pdev)
 	desc->properties = rt9490_charger_properties;
 	desc->num_properties = ARRAY_SIZE(rt9490_charger_properties);
 	desc->usb_types = rt9490_charger_usb_types;
-	desc->num_usb_types = ARRAY_SIZE(rt9490_charger_usb_types);
 	desc->get_property = rt9490_charger_get_property;
 	desc->set_property = rt9490_charger_set_property;
 
@@ -2252,7 +2246,7 @@ out_wq:
 	return ret;
 }
 
-static int rt9490_charger_remove(struct platform_device *pdev)
+static void rt9490_charger_remove(struct platform_device *pdev)
 {
 	struct rt9490_chg_data *data = platform_get_drvdata(pdev);
 
@@ -2261,7 +2255,7 @@ static int rt9490_charger_remove(struct platform_device *pdev)
 	destroy_workqueue(data->wq);
 	mutex_destroy(&data->lock);
 	mutex_destroy(&data->pe_lock);
-	return 0;
+	return;
 }
 static void rt9490_charger_shutdown(struct platform_device *pdev)
 {

@@ -30,6 +30,7 @@
 #include <tcpm.h>
 
 #include <linux/mfd/mt6360-private.h>
+#include <linux/of.h>
 
 static bool dbg_log_en = true;
 module_param(dbg_log_en, bool, 0644);
@@ -373,12 +374,7 @@ enum mt6360_pmu_chg_type {
 	MT6360_CHG_TYPE_MAX,
 };
 
-static enum power_supply_usb_type mt6360_charger_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-};
+#define mt6360_charger_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP))
 
 static const char * const mt6360_adc_chan_list[] = {
 	"VBUSDIV5", "VSYS", "VBAT", "IBUS", "IBAT", "TEMP_JC", "USBID", "TS",
@@ -3006,7 +3002,6 @@ static const struct power_supply_desc mt6360_charger_desc = {
 	.set_property		= mt6360_charger_set_property,
 	.property_is_writeable	= mt6360_charger_property_is_writeable,
 	.usb_types		= mt6360_charger_usb_types,
-	.num_usb_types		= ARRAY_SIZE(mt6360_charger_usb_types),
 };
 
 static char *mt6360_charger_supplied_to[] = {
@@ -3317,7 +3312,7 @@ err_mutex_init:
 	return -EPROBE_DEFER;
 }
 
-static int mt6360_pmu_chg_remove(struct platform_device *pdev)
+static void mt6360_pmu_chg_remove(struct platform_device *pdev)
 {
 	struct mt6360_chg_info *mci = platform_get_drvdata(pdev);
 
@@ -3338,7 +3333,7 @@ static int mt6360_pmu_chg_remove(struct platform_device *pdev)
 	mutex_destroy(&mci->aicr_lock);
 	mutex_destroy(&mci->pe_lock);
 	mutex_destroy(&mci->hidden_mode_lock);
-	return 0;
+	return;
 }
 
 static int __maybe_unused mt6360_pmu_chg_suspend(struct device *dev)

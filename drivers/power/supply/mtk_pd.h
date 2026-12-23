@@ -6,6 +6,8 @@
 #ifndef __MTK_PD_H
 #define __MTK_PD_H
 
+
+struct platform_device;
 #include "mtk_charger_algorithm_class.h"
 
 

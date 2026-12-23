@@ -4,6 +4,7 @@
  */
 
 #include <linux/types.h>
+#include <linux/of.h>
 #include <linux/init.h>		/* For init/exit macros */
 #include <linux/module.h>	/* For MODULE_ marcros  */
 #include <linux/platform_device.h>
@@ -2956,16 +2957,7 @@ static enum power_supply_property sgm41516d_charger_properties[] = {
 	POWER_SUPPLY_PROP_VOLTAGE_MAX,
 };
 
-static enum power_supply_usb_type sgm41516d_charger_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_C,
-	POWER_SUPPLY_USB_TYPE_PD,
-	POWER_SUPPLY_USB_TYPE_PD_DRP,
-	POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID
-};
+#define sgm41516d_charger_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_C) | BIT(POWER_SUPPLY_USB_TYPE_PD) | BIT(POWER_SUPPLY_USB_TYPE_PD_DRP) | BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID))
 
 static const struct power_supply_desc sgm41516d_charger_desc = {
 	.type			= POWER_SUPPLY_TYPE_USB,
@@ -2975,7 +2967,6 @@ static const struct power_supply_desc sgm41516d_charger_desc = {
 	.set_property		= sgm41516d_charger_set_property,
 	.property_is_writeable	= sgm41516d_charger_property_is_writeable,
 	.usb_types		= sgm41516d_charger_usb_types,
-	.num_usb_types		= ARRAY_SIZE(sgm41516d_charger_usb_types),
 };
 
 static char *sgm41516d_charger_supplied_to[] = {

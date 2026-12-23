@@ -34,6 +34,7 @@
 #endif
 #include "mtk_charger.h"
 #include "bq28z610.h"
+#include <linux/vmalloc.h>
 
 //#define BM_NO_SLEEP
 //#define BM_USE_ALARM_TIMER
@@ -1656,7 +1657,7 @@ static int power_supply_read_temp(struct thermal_zone_device *tzd,
 	struct mtk_battery_manager *bm;
 	struct mtk_battery *gm;
 
-	psy = tzd->devdata;
+	psy = thermal_zone_device_priv(tzd);
 	bm = (struct mtk_battery_manager *)power_supply_get_drvdata(psy);
 	gm = bm->gm1;
 	if (!gm->ti_bms_psy) {
@@ -2158,9 +2159,9 @@ static int mtk_bm_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_bm_remove(struct platform_device *pdev)
+static void mtk_bm_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 static void mtk_bm_shutdown(struct platform_device *pdev)

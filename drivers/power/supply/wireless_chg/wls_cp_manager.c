@@ -1145,13 +1145,13 @@ static int wls_cp_probe(struct platform_device *pdev)
 	wls_cp_info("wls_cp probe success\n");
 	return ret;
 }
-static int wls_cp_remove(struct platform_device *pdev)
+static void wls_cp_remove(struct platform_device *pdev)
 {
 	struct wls_cp_pm *wls_cm = platform_get_drvdata(pdev);
 	power_supply_unreg_notifier(&wls_cm->nb);
 	cancel_delayed_work(&wls_cm->main_sm_work);
 	cancel_work_sync(&wls_cm->psy_change_work);
-	return 0;
+	return;
 }
 static struct platform_driver wls_cp_driver = {
 	.driver = {

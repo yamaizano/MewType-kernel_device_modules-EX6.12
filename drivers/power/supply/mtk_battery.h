@@ -7,6 +7,8 @@
 #ifndef __MTK_BATTERY_INTF_H__
 #define __MTK_BATTERY_INTF_H__
 
+
+struct platform_device;
 #include <linux/alarmtimer.h>
 #include <linux/atomic.h>
 #include <linux/extcon.h>

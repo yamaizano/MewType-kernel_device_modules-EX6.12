@@ -7,6 +7,8 @@
 #ifndef __MTK_DAEMON_H__
 #define __MTK_DAEMON_H__
 
+
+struct platform_device;
 #define MAX_MSG_LEN_SND		4096
 #define MAX_MSG_LEN_RCV		9200
 #define AFW_MSG_HEADER_LEN	(sizeof(struct afw_header) - AFW_MSG_MAX_LEN)

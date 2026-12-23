@@ -1048,7 +1048,7 @@ static int sc854x_irq_register(struct sc854x *sc)
 {
     int ret;
     if (gpio_is_valid(sc->irq_gpio)) {
-        ret = gpio_request_one(sc->irq_gpio, GPIOF_DIR_IN,"sc854x_irq");
+        ret = gpio_request_one(sc->irq_gpio, GPIOF_IN,"sc854x_irq");
         if (ret) {
             dev_err(sc->dev,"failed to request sc854x_irq\n");
             return -EINVAL;

@@ -1260,16 +1260,7 @@ static enum power_supply_property mt6362_charger_properties[] = {
 	POWER_SUPPLY_PROP_CURRENT_MAX,
 };
 
-static enum power_supply_usb_type mt6362_charger_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_C,
-	POWER_SUPPLY_USB_TYPE_PD,
-	POWER_SUPPLY_USB_TYPE_PD_DRP,
-	POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID
-};
+#define mt6362_charger_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_C) | BIT(POWER_SUPPLY_USB_TYPE_PD) | BIT(POWER_SUPPLY_USB_TYPE_PD_DRP) | BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID))
 
 static const struct power_supply_desc mt6362_charger_desc = {
 	.type			= POWER_SUPPLY_TYPE_USB,
@@ -1279,7 +1270,6 @@ static const struct power_supply_desc mt6362_charger_desc = {
 	.set_property		= mt6362_charger_set_property,
 	.property_is_writeable	= mt6362_charger_property_is_writeable,
 	.usb_types		= mt6362_charger_usb_types,
-	.num_usb_types		= ARRAY_SIZE(mt6362_charger_usb_types),
 };
 
 static char *mt6362_charger_supplied_to[] = {

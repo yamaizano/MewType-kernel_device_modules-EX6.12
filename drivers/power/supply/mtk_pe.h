@@ -6,6 +6,8 @@
 #ifndef __MTK_PE_INTF_H
 #define __MTK_PE_INTF_H
 
+
+struct platform_device;
 #include "mtk_charger_algorithm_class.h"
 
 #define TA_AC_12V_INPUT_CURRENT 3200000

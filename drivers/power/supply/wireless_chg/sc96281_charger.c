@@ -19,7 +19,7 @@
 #include <linux/slab.h>
 #include <linux/delay.h>
 #include <linux/sched.h>
-#include <asm/unaligned.h>
+#include <linux/unaligned.h>
 #include <linux/of_gpio.h>
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
@@ -40,6 +40,7 @@
 #include <linux/mca/common/mca_log.h>
 #include <linux/mca/common/mca_event.h>
 #include <linux/mca/common/mca_charge_mievent.h>
+#include <linux/of.h>
 
 #ifndef MCA_LOG_TAG
 #define MCA_LOG_TAG "mca_wls_sc96281_info"

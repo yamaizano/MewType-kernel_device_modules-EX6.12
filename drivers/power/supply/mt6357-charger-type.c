@@ -826,12 +826,7 @@ static int psy_charger_type_property_is_writeable(struct power_supply *psy,
 	}
 }
 
-static enum power_supply_usb_type mt6357_charger_usb_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-};
+#define mt6357_charger_usb_types (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP))
 
 static char *mt6357_charger_supplied_to[] = {
 	"battery",
@@ -904,7 +899,6 @@ static int mt6357_charger_type_probe(struct platform_device *pdev)
 	info->psy_desc.property_is_writeable =
 			psy_charger_type_property_is_writeable;
 	info->psy_desc.usb_types = mt6357_charger_usb_types,
-	info->psy_desc.num_usb_types = ARRAY_SIZE(mt6357_charger_usb_types),
 	info->psy_cfg.drv_data = info;
 
 	info->psy_cfg.of_node = np;
@@ -989,13 +983,13 @@ static const struct of_device_id mt6357_charger_type_of_match[] = {
 	{},
 };
 
-static int mt6357_charger_type_remove(struct platform_device *pdev)
+static void mt6357_charger_type_remove(struct platform_device *pdev)
 {
 	struct mtk_charger_type *info = platform_get_drvdata(pdev);
 
 	if (info)
 		devm_kfree(&pdev->dev, info);
-	return 0;
+	return;
 }
 
 MODULE_DEVICE_TABLE(of, mt6357_charger_type_of_match);

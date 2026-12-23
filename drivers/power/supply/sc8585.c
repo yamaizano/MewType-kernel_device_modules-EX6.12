@@ -1129,7 +1129,7 @@ static int sc858x_register_interrupt(struct sc858x_chip *sc)
     int ret;
 
     if (gpio_is_valid(sc->irq_gpio)) {
-        ret = gpio_request_one(sc->irq_gpio, GPIOF_DIR_IN,"sc858x_irq");
+        ret = gpio_request_one(sc->irq_gpio, GPIOF_IN,"sc858x_irq");
         if (ret) {
             dev_err(sc->dev,"failed to request sc858x_irq\n");
             return -EINVAL;

@@ -255,7 +255,7 @@ static int ut_test_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int ut_test_remove(struct platform_device *pdev)
+static void ut_test_remove(struct platform_device *pdev)
 {
 	struct ut_info *ut = platform_get_drvdata(pdev);
 
@@ -263,7 +263,7 @@ static int ut_test_remove(struct platform_device *pdev)
 	cancel_delayed_work_sync(&ut->voter_monitor_work);
 
 	class_unregister(&ut->ut_class);
-	return 0;
+	return;
 }
 
 static const struct of_device_id ut_test_of_match[] = {

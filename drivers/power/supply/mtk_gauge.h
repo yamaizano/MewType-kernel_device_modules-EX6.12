@@ -7,6 +7,8 @@
 #ifndef __MTK_GAUGE_INTF_H__
 #define __MTK_GAUGE_INTF_H__
 
+
+struct platform_device;
 #include <linux/alarmtimer.h>
 #include <linux/hrtimer.h>
 #include <linux/nvmem-consumer.h>

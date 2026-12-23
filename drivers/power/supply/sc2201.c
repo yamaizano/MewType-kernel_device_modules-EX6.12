@@ -598,7 +598,7 @@ static int sc2201_irq_register(struct sc2201_chip *sc)
 {
 	int ret;
 
-	ret = gpio_request_one(sc->irq_gpio, GPIOF_DIR_IN, "sc2201_irq");
+	ret = gpio_request_one(sc->irq_gpio, GPIOF_IN, "sc2201_irq");
 	if (ret) {
 		sc2201_err("failed to request %d\n", sc->irq_gpio);
 		return -EINVAL;
@@ -780,7 +780,6 @@ EXPORT_SYMBOL(xm_get_chg_type);
 	chip->xmusb350_psy_desc.name = "sc2201",
  	chip->xmusb350_psy_desc.type = POWER_SUPPLY_TYPE_UNKNOWN,
 	chip->xmusb350_psy_desc.usb_types = sc2201_charger_psy_usb_types,
-	chip->xmusb350_psy_desc.num_usb_types = ARRAY_SIZE(sc2201_charger_psy_usb_types),
  	chip->xmusb350_psy_desc.properties = xmusb350_properties,
  	chip->xmusb350_psy_desc.num_properties = ARRAY_SIZE(xmusb350_properties),
  	chip->xmusb350_psy_desc.property_is_writeable = xmusb350_property_is_writeable,

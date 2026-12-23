@@ -38,6 +38,7 @@
 #include "mpc8011b.h"
 #include "mtk_battery.h"
 #include "fuelgauge_class.h"
+#include <linux/of.h>
 
 #ifndef MCA_LOG_TAG
 #define MCA_LOG_TAG "fuelgauge_8011b"

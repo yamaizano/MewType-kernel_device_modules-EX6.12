@@ -1458,7 +1458,7 @@ static int sc8541_register_interrupt(struct sc8541_chip *sc)
   	int ret;
   
   	if (gpio_is_valid(sc->irq_gpio)) {
-  		ret = gpio_request_one(sc->irq_gpio, GPIOF_DIR_IN,"sc8541_irq");
+  		ret = gpio_request_one(sc->irq_gpio, GPIOF_IN,"sc8541_irq");
   		if (ret) {
   			dev_err(sc->dev,"failed to request sc8541_irq\n");
   			return -EINVAL;

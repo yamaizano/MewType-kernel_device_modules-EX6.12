@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 #include <linux/types.h>
+#include <linux/mod_devicetable.h>
 #include <linux/init.h>		/* For init/exit macros */
 #include <linux/module.h>	/* For MODULE_ marcros  */
 #include <linux/platform_device.h>
@@ -92,16 +93,7 @@ static const unsigned int ITERM_CURRENT_STABLE[] = {
 	80000, 100000, 120000, 140000, 160000, 180000, 200000, 240000
 };
 #if 1
-static enum power_supply_usb_type sgm415xx_usb_type[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_C,
-	POWER_SUPPLY_USB_TYPE_PD,
-	POWER_SUPPLY_USB_TYPE_PD_DRP,
-	POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID
-};
+#define sgm415xx_usb_type (BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_C) | BIT(POWER_SUPPLY_USB_TYPE_PD) | BIT(POWER_SUPPLY_USB_TYPE_PD_DRP) | BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID))
 #endif
 /**********************************************************
  *
@@ -1125,7 +1117,6 @@ static struct power_supply_desc sgm415xx_power_supply_desc = {
 	.name = "primary_chg",
 	.type = POWER_SUPPLY_TYPE_USB,
 	.usb_types = sgm415xx_usb_type,
-	.num_usb_types = ARRAY_SIZE(sgm415xx_usb_type),
 	.properties = sgm415xx_power_supply_props,
 	.num_properties = ARRAY_SIZE(sgm415xx_power_supply_props),
 	.get_property = sgm415xx_charger_get_property,
