@@ -19,6 +19,7 @@
 #include <linux/usb/role.h>
 #include <musb.h>
 #include <musb_dr.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/version.h>
 #include <linux/clk.h>

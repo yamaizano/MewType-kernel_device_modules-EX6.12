@@ -17,6 +17,7 @@
 
 #include "mtu3.h"
 #include "mtu3_dr.h"
+#include <linux/platform_device.h>
 
 /* mt8678 port2/3 */
 #define PERI_WK_CTRL4	0x10

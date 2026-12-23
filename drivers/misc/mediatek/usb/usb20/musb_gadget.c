@@ -38,6 +38,7 @@
 #include "musb_trace.h"
 
 #include "u_fs.h"
+#include <linux/of.h>
 
 /* workaround for f_fs use after free issue */
 struct ffs_ep {

@@ -39,6 +39,7 @@
 #include "xhci.h"
 #include "xhci-mtk.h"
 #include "quirks.h"
+#include <linux/of_platform.h>
 
 /* ip_pw_ctrl0 register */
 #define CTRL0_IP_SW_RST	BIT(0)

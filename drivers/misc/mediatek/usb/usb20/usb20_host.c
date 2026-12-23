@@ -4,6 +4,7 @@
  */
 
 #include <usb20.h>
+#include <linux/mod_devicetable.h>
 #include <musb_io.h>
 #include <mtk_musb_reg.h>
 #include <musb_core.h>
@@ -28,6 +29,7 @@
 #include <linux/workqueue.h>
 #include <linux/mutex.h>
 #include <linux/phy/phy.h>
+#include <linux/of.h>
 
 MODULE_LICENSE("GPL v2");
 

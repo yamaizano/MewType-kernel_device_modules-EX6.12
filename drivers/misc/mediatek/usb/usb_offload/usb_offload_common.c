@@ -59,6 +59,8 @@
 #include "usb_boost.h"
 #include "usb_offload.h"
 #include "audio_task_usb_msg_id.h"
+#include <linux/of.h>
+#include <linux/of_platform.h>
 
 enum offload_smc_request {
 	OFFLOAD_SMC_AUD_SUSPEND = 6,
@@ -3273,7 +3275,7 @@ INIT_SHAREMEM_FAIL:
 	return ret;
 }
 
-static int usb_offload_remove(struct platform_device *pdev)
+static void usb_offload_remove(struct platform_device *pdev)
 {
 	int ret;
 
@@ -3293,7 +3295,7 @@ static int usb_offload_remove(struct platform_device *pdev)
 	kfree(buf_seg);
 	buf_seg = NULL;
 
-	return 0;
+	return;
 }
 
 static int usb_offload_smc_ctrl(int smc_req)

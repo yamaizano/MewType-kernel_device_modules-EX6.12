@@ -6,6 +6,8 @@
 #ifndef __USB20_H__
 #define __USB20_H__
 
+
+struct platform_device;
 #if IS_ENABLED(CONFIG_FPGA_EARLY_PORTING)
 #define FPGA_PLATFORM
 #endif

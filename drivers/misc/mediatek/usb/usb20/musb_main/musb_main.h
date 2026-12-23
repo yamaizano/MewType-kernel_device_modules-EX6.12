@@ -7,6 +7,8 @@
 #ifndef _MUSB_MAIN_H_
 #define _MUSB_MAIN_H_
 
+
+struct platform_device;
 extern int musb_init_controller(struct device *dev, int nIrq,
 					void __iomem *ctrl, void __iomem *ctrlp);
 

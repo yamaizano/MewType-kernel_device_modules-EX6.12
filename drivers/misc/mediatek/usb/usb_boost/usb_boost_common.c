@@ -16,6 +16,7 @@
 #include <linux/kdev_t.h>
 #include <linux/timekeeping.h>
 #include <linux/usb/composite.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 
 #include "usb_boost.h"

@@ -15,6 +15,8 @@
 #include "mtu3.h"
 #include "mtu3_dr.h"
 #include "mtu3_debug.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 #define USB2_PORT 2
 #define USB3_PORT 3

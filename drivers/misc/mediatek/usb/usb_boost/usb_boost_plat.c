@@ -16,6 +16,7 @@
 #include "usb_boost.h"
 #include "dvfsrc-exp.h"
 #include <linux/regulator/consumer.h>
+#include <linux/of.h>
 
 #if IS_ENABLED(CONFIG_MTK_DVFSRC_HELPER)
 extern int mtk_dvfsrc_set_vcore_avs(int enable);
@@ -237,7 +238,7 @@ static int usb_boost_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int usb_boost_remove(struct platform_device *pdev)
+static void usb_boost_remove(struct platform_device *pdev)
 {
 	struct usb_policy *req_policy, *tmp;
 
@@ -247,7 +248,7 @@ static int usb_boost_remove(struct platform_device *pdev)
 		kfree(req_policy);
 	}
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id usb_boost_of_match[] = {
