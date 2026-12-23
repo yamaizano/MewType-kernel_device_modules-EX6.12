@@ -1581,9 +1581,9 @@ static int mtkcooler_bcct_pdrv_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtkcooler_bcct_pdrv_remove(struct platform_device *pdev)
+static void mtkcooler_bcct_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 struct platform_device mtk_cooler_bcct_device = {

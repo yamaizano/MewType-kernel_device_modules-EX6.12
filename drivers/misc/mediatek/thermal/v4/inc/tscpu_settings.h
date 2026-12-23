@@ -7,6 +7,8 @@
 #ifndef __TSCPU_SETTINGS_H__
 #define __TSCPU_SETTINGS_H__
 
+
+struct platform_device;
 #include <linux/of.h>
 #include <linux/of_address.h>
 

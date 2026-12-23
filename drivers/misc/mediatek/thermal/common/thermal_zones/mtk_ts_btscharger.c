@@ -3,6 +3,7 @@
  * Copyright (C) 2019 MediaTek Inc.
  */
 #include <linux/version.h>
+#include <linux/mod_devicetable.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/dmi.h>
@@ -1295,9 +1296,9 @@ err_unreg:
 	return 0;
 }
 
-static int mtktscharger_pdrv_remove(struct platform_device *pdev)
+static void mtktscharger_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 

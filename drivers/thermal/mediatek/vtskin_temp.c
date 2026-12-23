@@ -15,15 +15,17 @@
 #include "vtskin_temp.h"
 #include <linux/math64.h>
 #include <linux/timer.h>
+#include <linux/platform_device.h>
 
 static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 {
-	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)tz->devdata;
+	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)thermal_zone_device_priv(tz);
 	struct vtskin_data *skin_data = skin_tz->skin_data;
 	struct vtskin_tz_param *skin_param = skin_data->params;
 	struct thermal_zone_device *tzd;
 	long long vtskin = 0, coef;
 	int tz_temp, i, ret;
+	const char *tz_type;
 	char *sensor_name;
 	ktime_t last_time, now_time;
 	int last_temp;
@@ -42,17 +44,18 @@ static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 		}
 
 		tzd = skin_param[skin_tz->id].tzd[i];
-		if (IS_ERR_OR_NULL(tzd) || !tzd->ops || !tzd->ops->get_temp) {
+		if (IS_ERR_OR_NULL(tzd)) {
 			dev_err(skin_data->dev, "get %s temp fail\n", sensor_name);
 			*temp = THERMAL_TEMP_INVALID;
 			return -EINVAL;
 		}
 
 		if (skin_param[skin_tz->id].operation != OP_COEF) {
-			if (strncmp(tzd->type, "vtskin", strlen("vtskin")) == 0)
+			tz_type = thermal_zone_device_type(tzd);
+			if (tz_type && strncmp(tz_type, "vtskin", strlen("vtskin")) == 0)
 				ret = __vtskin_get_temp(tzd, &tz_temp);
 			else
-				ret = tzd->ops->get_temp(tzd, &tz_temp);
+				ret = thermal_zone_get_temp(tzd, &tz_temp);
 
 			if (ret < 0) {
 				dev_err(skin_data->dev, "%s get_temp fail %d\n", sensor_name, ret);
@@ -76,10 +79,11 @@ static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 				((unsigned long long)ktime_us_delta(now_time, last_time) < 200000) )
 				tz_temp = last_temp;
 			else {
-				if (strncmp(tzd->type, "vtskin", strlen("vtskin")) == 0)
+				tz_type = thermal_zone_device_type(tzd);
+				if (tz_type && strncmp(tz_type, "vtskin", strlen("vtskin")) == 0)
 					ret = __vtskin_get_temp(tzd, &tz_temp);
 				else
-					ret = tzd->ops->get_temp(tzd, &tz_temp);
+					ret = thermal_zone_get_temp(tzd, &tz_temp);
 
 				if (ret < 0) {
 					dev_err(skin_data->dev, "%s get_temp fail %d\n", sensor_name, ret);
@@ -111,7 +115,7 @@ static int __vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 
 static int vtskin_get_temp(struct thermal_zone_device *tz, int *temp)
 {
-	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)tz->devdata;
+	struct vtskin_temp_tz *skin_tz = (struct vtskin_temp_tz *)thermal_zone_device_priv(tz);
 	struct vtskin_data *skin_data = skin_tz->skin_data;
 	int ret;
 
@@ -132,6 +136,7 @@ static int vtskin_probe(struct platform_device *pdev)
 	struct vtskin_temp_tz *skin_tz;
 	struct vtskin_data *skin_data;
 	struct thermal_zone_device *tzdev;
+	const char *tz_type;
 	int i, ret;
 
 	if (!pdev->dev.of_node) {
@@ -169,9 +174,10 @@ static int vtskin_probe(struct platform_device *pdev)
 			return ret;
 		}
 
-		ret = snprintf(skin_data->params[i].tz_name, THERMAL_NAME_LENGTH, "%s", tzdev->type);
+		tz_type = thermal_zone_device_type(tzdev);
+		ret = snprintf(skin_data->params[i].tz_name, THERMAL_NAME_LENGTH, "%s", tz_type);
 		if (ret < 0)
-			dev_notice(dev, "copy tz_name fail %s\n", tzdev->type);
+			dev_notice(dev, "copy tz_name fail %s\n", tz_type);
 	}
 
 	plat_vtskin_info = skin_data;

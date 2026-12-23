@@ -71,6 +71,7 @@
 
 #define CREATE_TRACE_POINTS
 #include "mtk_cooler_atm_events.h"
+#include <linux/of.h>
 
 
 /*****************************************************************************

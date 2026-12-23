@@ -11,6 +11,7 @@
 #include <linux/of_device.h>
 #include <linux/thermal.h>
 #include <core_ctl.h>
+#include <linux/platform_device.h>
 
 #define MAX_CPUS 8
 
@@ -104,7 +105,7 @@ static int cpu_isolate_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int cpu_isolate_remove(struct platform_device *pdev)
+static void cpu_isolate_remove(struct platform_device *pdev)
 {
 	int i;
 	int num_cpu = MAX_CPUS;
@@ -116,7 +117,7 @@ static int cpu_isolate_remove(struct platform_device *pdev)
 		thermal_cooling_device_unregister(cpu_isolate_devs[i].cdev);
 	}
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id cpu_isolate_of_match[] = {

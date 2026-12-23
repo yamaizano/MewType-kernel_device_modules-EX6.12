@@ -5,6 +5,7 @@
 
 
 #include <linux/version.h>
+#include <linux/of.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/types.h>

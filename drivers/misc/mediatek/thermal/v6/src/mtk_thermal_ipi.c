@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 #include "mtk_thermal_ipi.h"
+#include <linux/mod_devicetable.h>
 //#include "mtk_thermal_sspm_ipi.h"
 #include "mach/mtk_thermal.h"
 #include "tscpu_settings.h"
@@ -12,6 +13,7 @@
 #include <linux/delay.h>
 #include <linux/seq_file.h>
 #include "mt-plat/mtk_thermal_monitor.h"
+#include <linux/platform_device.h>
 //#define EARLY_PORTING
 #if THERMAL_ENABLE_TINYSYS_SSPM || THERMAL_ENABLE_ONLY_TZ_SSPM
 static kuid_t uid = KUIDT_INIT(0);

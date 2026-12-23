@@ -153,7 +153,7 @@ static int wifi_cooling_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static int wifi_cooling_remove(struct platform_device *pdev)
+static void wifi_cooling_remove(struct platform_device *pdev)
 {
 	struct wifi_cooling_device *wifi_cdev;
 
@@ -162,7 +162,7 @@ static int wifi_cooling_remove(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, NULL);
 
-	return 0;
+	return;
 }
 
 static struct platform_driver wifi_cooling_driver = {

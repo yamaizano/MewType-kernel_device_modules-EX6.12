@@ -5,6 +5,8 @@
 #ifndef __TSCPU_SETTINGS_H__
 #define __TSCPU_SETTINGS_H__
 
+
+struct platform_device;
 #include "mach/mtk_thermal.h"
 
 #include <linux/of.h>

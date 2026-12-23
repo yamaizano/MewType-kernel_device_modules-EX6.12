@@ -6,6 +6,8 @@
 #ifndef __TSPMIC_SETTINGS_H__
 #define __TSPMIC_SETTINGS_H__
 
+
+struct platform_device;
 #include <linux/regmap.h>
 #include <linux/of.h>
 #include <linux/of_address.h>

@@ -21,6 +21,7 @@
 #include <linux/power_supply.h>
 #include "mtk_disp_notify.h"
 #include <linux/fb.h>
+#include <linux/of.h>
 
 
 #define mtk_cooler_bcct_2nd_dprintk_always(fmt, args...) \

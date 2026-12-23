@@ -3,6 +3,7 @@
  * Copyright (c) 2019 MediaTek Inc.
  */
 #include <linux/version.h>
+#include <linux/mod_devicetable.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/dmi.h>

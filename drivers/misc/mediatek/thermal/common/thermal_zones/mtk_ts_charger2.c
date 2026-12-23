@@ -20,6 +20,7 @@
 #include <linux/uidgid.h>
 #include <linux/slab.h>
 #include <linux/power_supply.h>
+#include <linux/of.h>
 
 #define mtktscharger2_TEMP_CRIT (150000) /* 150.000 degree Celsius */
 
@@ -585,9 +586,9 @@ err_unreg:
 	return 0;
 }
 
-static int mtktscharger2_pdrv_remove(struct platform_device *pdev)
+static void mtktscharger2_pdrv_remove(struct platform_device *pdev)
 {
-	return 0;
+	return;
 }
 
 struct platform_device mtktscharger2_device = {

@@ -4,6 +4,8 @@
  */
 #ifndef __TSPMIC_SETTINGS_H__
 #define __TSPMIC_SETTINGS_H__
+
+struct platform_device;
 //#include <mach/upmu_hw.h>
 /*#include <mach/mtk_pmic_wrap.h>*/
 #include <linux/regmap.h>
