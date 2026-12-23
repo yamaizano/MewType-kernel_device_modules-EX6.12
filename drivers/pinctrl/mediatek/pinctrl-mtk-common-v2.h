@@ -9,6 +9,8 @@
 #ifndef __PINCTRL_MTK_COMMON_V2_H
 #define __PINCTRL_MTK_COMMON_V2_H
 
+
+struct platform_device;
 #include <linux/gpio/driver.h>
 
 #define MTK_INPUT      0

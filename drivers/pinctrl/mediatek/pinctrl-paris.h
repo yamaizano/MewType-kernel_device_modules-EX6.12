@@ -9,6 +9,8 @@
 #ifndef __PINCTRL_PARIS_H
 #define __PINCTRL_PARIS_H
 
+
+struct platform_device;
 #include <linux/io.h>
 #include <linux/init.h>
 #include <linux/of.h>

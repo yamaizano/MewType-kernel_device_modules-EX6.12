@@ -18,6 +18,7 @@
 
 #include "mtk-eint.h"
 #include "pinctrl-mtk-common-v2.h"
+#include <linux/of.h>
 
 /* Some SOC provide more control register other than value register.
  * In general, a value register need read-modify-write is at offset 0xXXXXXXXX0.

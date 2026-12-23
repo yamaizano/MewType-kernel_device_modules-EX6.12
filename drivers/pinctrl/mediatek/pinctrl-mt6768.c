@@ -6,8 +6,10 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #include "pinctrl-mtk-mt6768.h"
 #include "pinctrl-paris.h"
+#include <linux/platform_device.h>
 
 /* MT6768 have multiple bases to program pin configuration listed as the below:
  * gpio:0x10005000,     iocfg_lt:0x10002000, iocfg_lm:0x10002200,

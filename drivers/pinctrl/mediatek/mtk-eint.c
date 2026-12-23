@@ -25,6 +25,7 @@
 #include <linux/platform_device.h>
 
 #include "mtk-eint.h"
+#include <linux/of.h>
 
 #define MTK_EINT_EDGE_SENSITIVE           0
 #define MTK_EINT_LEVEL_SENSITIVE          1

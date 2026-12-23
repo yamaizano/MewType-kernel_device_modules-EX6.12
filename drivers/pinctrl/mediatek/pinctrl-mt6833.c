@@ -6,8 +6,10 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #include "pinctrl-mtk-mt6833.h"
 #include "pinctrl-paris.h"
+#include <linux/platform_device.h>
 
 /* MT6833 have multiple bases to program pin configuration listed as the below:
  * gpio:0x10005000,     iocfg_rb:0x11C30000, iocfg_bm:0x11D10000,

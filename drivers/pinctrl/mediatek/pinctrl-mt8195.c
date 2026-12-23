@@ -7,8 +7,10 @@
  */
 
 #include <linux/module.h>
+#include <linux/mod_devicetable.h>
 #include "pinctrl-mtk-mt8195.h"
 #include "pinctrl-paris.h"
+#include <linux/platform_device.h>
 
 /* MT8195 have multiple bases to program pin configuration listed as the below:
  * iocfg[0]:0x10005000, iocfg[1]:0x11d10000, iocfg[2]:0x11d30000,
