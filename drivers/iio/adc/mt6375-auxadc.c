@@ -22,6 +22,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/device.h>
 #include <linux/pm_wakeup.h>
 #include <linux/power_supply.h>
 #include <linux/regmap.h>
@@ -1287,7 +1288,7 @@ static int mt6375_auxadc_probe(struct platform_device *pdev)
 	return devm_iio_device_register(&pdev->dev, indio_dev);
 }
 
-static int mt6375_auxadc_remove(struct platform_device *pdev)
+static void mt6375_auxadc_remove(struct platform_device *pdev)
 {
 	struct mt6375_priv *priv = platform_get_drvdata(pdev);
 
@@ -1299,7 +1300,6 @@ static int mt6375_auxadc_remove(struct platform_device *pdev)
 			power_supply_put(priv->battery_psy);
 	}
 
-	return 0;
 }
 
 static int mt6375_auxadc_suspend_late(struct device *dev)

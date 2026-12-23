@@ -14,6 +14,7 @@
 #include <linux/iio/buffer.h>
 #include <linux/iio/triggered_buffer.h>
 #include <linux/iio/trigger_consumer.h>
+#include <linux/of.h>
 
 #define MT6362_REG_DEVINFO	(0x00)
 #define MT6362_REG_TMINFO	(0x0F)
