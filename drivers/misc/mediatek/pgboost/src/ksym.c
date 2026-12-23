@@ -5,7 +5,6 @@
 
 #include <inc/ksym.h>
 
-static unsigned long *tools_ka;
 static int *tools_ko;
 static unsigned long *tools_krb;
 static unsigned int *tools_kns;
@@ -175,9 +174,6 @@ tail:
 
 unsigned long __init tools_idx2addr(int idx)
 {
-	if (!IS_ENABLED(CONFIG_KALLSYMS_BASE_RELATIVE))
-		return *(tools_ka + idx);
-
 	if (!IS_ENABLED(CONFIG_KALLSYMS_ABSOLUTE_PERCPU))
 		return *tools_krb + (u32)(*(tools_ko + idx));
 
