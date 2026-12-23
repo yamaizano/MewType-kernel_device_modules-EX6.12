@@ -1,0 +1,7 @@
+. ${ROOT_DIR}/${DEVICE_MODULES_DIR}/build.config.mtk_kernel_device_modules
+
+PROJECT="mgk_64_k612"
+MODE="${MODE:-user}"
+DEFCONFIG_OVERLAYS="dash.config"
+SUPPORT_PLATFORM="mt6991"
+TARGET_BUILD_VARIANT=user

@@ -17,7 +17,7 @@ for fragment in ${BUILD_CONFIG_FRAGMENTS}; do
 done
 set +a
 
-KLEAF_SUPPORTED_PROJECTS="mgk_64_k66"
+KLEAF_SUPPORTED_PROJECTS="mgk_64_k612"
 
 if [ -z ${PROJECT} ]
 then
@@ -56,6 +56,8 @@ export PATH="${ROOT_DIR}/prebuilts/jdk/jdk11/linux-x86/bin:${PATH}"
 export BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 export DEFCONFIG_OVERLAYS="${DEFCONFIG_OVERLAYS}"
 export KERNEL_VERSION=${KERNEL_VERSION}
+export KERNEL_BUILD_VARIANT=${MODE}
+export SUPPORT_PLATFORM="${SUPPORT_PLATFORM}"
 
 KLEAF_GKI_CHECKER_COMMANDS=("python3 ${DEVICE_MODULES_DIR}/scripts/gki_checker.py -k ${KERNEL_VERSION} \
           -g ${ROOT_DIR}/../vendor/aosp_gki/${KERNEL_VERSION}/aarch64/vmlinux-userdebug \

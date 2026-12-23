@@ -19,7 +19,9 @@ load(
     "kernel_modules_install",
 )
 
-mgk_kmi_symbol_list = "//kernel-6.6:android/abi_gki_aarch64_mtk"
+mgk_kmi_symbol_list = "//kernel-6.12:gki/aarch64/symbols/mtk"
+mgk_additional_kmi_symbol_lists = ["//kernel-6.12:aarch64_additional_kmi_symbol_lists"]
+KMI_white_list = []
 
 filegroup(
         name = "mgk_configs",
@@ -43,8 +45,27 @@ filegroup(
         ]),
 )
 
-# mgk_64_k66
-load("//kernel_device_modules-6.6:kernel/kleaf/mgk_64.bzl",
+genrule(
+    name = "mtk_uapi_tarball",
+    srcs = glob([
+        "include/uapi/**/*.h",
+    ]),
+    outs = ["mtk-uapi-headers.tar.gz"],
+    cmd = """
+        STAGING_DIR=$(@D)/mtk_uapi_staging
+        mkdir -p $$STAGING_DIR/usr/include
+        for f in $(SRCS); do
+            REL_PATH=$${f#*include/uapi/}
+            mkdir -p $$STAGING_DIR/usr/include/$$(dirname $$REL_PATH)
+            cp $$f $$STAGING_DIR/usr/include/$$REL_PATH
+        done
+        tar -czf $@ -C $$STAGING_DIR usr
+    """,
+    visibility = ["//visibility:public"],
+)
+
+# mgk_64_k612
+load("//kernel_device_modules-6.12:kernel/kleaf/mgk_64.bzl",
      "mgk_64_defconfig",
      "mgk_64_kleaf_modules",
      "mgk_64_kleaf_eng_modules",
@@ -54,6 +75,16 @@ load("//kernel_device_modules-6.6:kernel/kleaf/mgk_64.bzl",
      "mgk_64_common_eng_modules",
      "mgk_64_common_userdebug_modules",
      "mgk_64_common_user_modules",
+     "mgk_64_kleaf_device_modules_srcs",
+     "mgk_64_kleaf_device_modules_kconfigs",
+     "mgk_64_kleaf_device_modules",
+     "mgk_64_kleaf_platform_modules",
+     "mgk_64_kleaf_eng_device_modules",
+     "mgk_64_kleaf_platform_eng_modules",
+     "mgk_64_kleaf_userdebug_device_modules",
+     "mgk_64_kleaf_platform_userdebug_modules",
+     "mgk_64_kleaf_user_device_modules",
+     "mgk_64_kleaf_platform_user_modules",
      "mgk_64_device_modules",
      "mgk_64_platform_device_modules",
      "mgk_64_device_eng_modules",
@@ -65,7 +96,7 @@ load("//kernel_device_modules-6.6:kernel/kleaf/mgk_64.bzl",
 )
 
 define_mgk(
-    name = "mgk_64_k66",
+    name = "mgk_64_k612",
     defconfig = mgk_64_defconfig,
     kleaf_modules = mgk_64_kleaf_modules,
     kleaf_eng_modules = mgk_64_kleaf_eng_modules,
@@ -75,6 +106,16 @@ define_mgk(
     common_eng_modules = mgk_64_common_eng_modules,
     common_userdebug_modules = mgk_64_common_userdebug_modules,
     common_user_modules = mgk_64_common_user_modules,
+    kleaf_device_modules_srcs = mgk_64_kleaf_device_modules_srcs,
+    kleaf_device_modules_kconfigs = mgk_64_kleaf_device_modules_kconfigs,
+    kleaf_device_modules = mgk_64_kleaf_device_modules,
+    kleaf_platform_modules = mgk_64_kleaf_platform_modules,
+    kleaf_eng_device_modules = mgk_64_kleaf_eng_device_modules,
+    kleaf_platform_eng_modules = mgk_64_kleaf_platform_eng_modules,
+    kleaf_userdebug_device_modules = mgk_64_kleaf_userdebug_device_modules,
+    kleaf_platform_userdebug_modules = mgk_64_kleaf_platform_userdebug_modules,
+    kleaf_user_device_modules = mgk_64_kleaf_user_device_modules,
+    kleaf_platform_user_modules = mgk_64_kleaf_platform_user_modules,
     device_modules = mgk_64_device_modules,
     platform_device_modules = mgk_64_platform_device_modules,
     device_eng_modules = mgk_64_device_eng_modules,
@@ -84,6 +125,8 @@ define_mgk(
     device_user_modules = mgk_64_device_user_modules,
     platform_device_user_modules = mgk_64_platform_device_user_modules,
     symbol_list = mgk_kmi_symbol_list,
+    additional_symbol_lists = mgk_additional_kmi_symbol_lists,
+    KMI_white_list = KMI_white_list,
     dtb_files = ["mediatek/mt6991.dtb", "mediatek/dash.dtbo"],
     build_dtbo_image = True,
 )
@@ -91,10 +134,10 @@ define_mgk(
 # Early bootstrap for the common kernel.
 kernel_module(
     name = "ufs_wlun_bootstrap",
-    srcs = ["//kernel_device_modules-6.6/drivers/ufs/wlun_bootstrap:sources"],
-    makefile = ["//kernel_device_modules-6.6/drivers/ufs/wlun_bootstrap:Makefile"],
+    srcs = ["//kernel_device_modules-6.12/drivers/ufs/wlun_bootstrap:sources"],
+    makefile = ["//kernel_device_modules-6.12/drivers/ufs/wlun_bootstrap:Makefile"],
     outs = ["ufs_wlun_bootstrap.ko"],
-    kernel_build = "//kernel-6.6:kernel_aarch64",
+    kernel_build = "//kernel-6.12:kernel_aarch64",
 )
 
 # Vendor modules are unsigned; strip only these, preserving GKI signatures.
@@ -115,7 +158,7 @@ pkg_files(
     name = "vendor_ramdisk_files",
     srcs = [":vendor_modules/" + m.split("/")[-1] for m in VENDOR_MODULES if "vendor_ramdisk" in VENDOR_MODULES[m]] + [
         ":vendor_modules/ufs_wlun_bootstrap.ko",
-    ] + ["//kernel-6.6:kernel_aarch64/" + m for m in EARLY_SYSTEM_MODULES],
+    ] + ["//kernel-6.12:kernel_aarch64/" + m for m in EARLY_SYSTEM_MODULES],
     strip_prefix = strip_prefix.files_only(),
     prefix = "vendor_ramdisk",
 )
@@ -135,14 +178,14 @@ write_file(
 copy_to_dist_dir(
     name = "kernel_dist",
     data = [
-        "//kernel-6.6:kernel_aarch64",
-        ":mgk_64_k66.user/mediatek/mt6991.dtb",
-        ":mgk_64_k66.user/mediatek/dash.dtbo",
-        ":mgk_64_k66_kernel_images.user_dtbo",
+        "//kernel-6.12:kernel_aarch64",
+        ":mgk_64_k612.user/mediatek/mt6991.dtb",
+        ":mgk_64_k612.user/mediatek/dash.dtbo",
+        ":mgk_64_k612_kernel_images.user_dtbo",
         ":system_modules_load",
-        ":mgk_64_k66_merged_uapi_headers.user",
+        ":mgk_64_k612_merged_uapi_headers.user",
     ] + [":vendor_modules/" + m.split("/")[-1] for m in VENDOR_MODULES if "vendor_dlkm" in VENDOR_MODULES[m]] + [
-        "//kernel-6.6:kernel_aarch64/" + m for m in SYSTEM_MODULES
+        "//kernel-6.12:kernel_aarch64/" + m for m in SYSTEM_MODULES
     ],
     archives = [":vendor_ramdisk_archive"],
     flat = True,
@@ -150,33 +193,33 @@ copy_to_dist_dir(
 
 copy_to_dist_dir(
     name = "kernel_uapi_headers_dist",
-    data = [":mgk_64_k66_merged_uapi_headers.user"],
+    data = [":mgk_64_k612_merged_uapi_headers.user"],
     flat = True,
 )
 
 kernel_module(
     name = "ufs_wlun_bootstrap.user",
-    srcs = ["//kernel_device_modules-6.6/drivers/ufs/wlun_bootstrap:sources"],
-    makefile = ["//kernel_device_modules-6.6/drivers/ufs/wlun_bootstrap:Makefile"],
+    srcs = ["//kernel_device_modules-6.12/drivers/ufs/wlun_bootstrap:sources"],
+    makefile = ["//kernel_device_modules-6.12/drivers/ufs/wlun_bootstrap:Makefile"],
     outs = ["ufs_wlun_bootstrap.ko"],
-    kernel_build = ":mgk_64_k66_kernel_aarch64.user",
+    kernel_build = ":mgk_64_k612_kernel_aarch64.user",
 )
 
 # Package the signed core modules separately from the MTK device modules.
 kernel_modules_install(
     name = "core_modules.user",
-    kernel_build = "//kernel-6.6:kernel_aarch64",
+    kernel_build = "//kernel-6.12:kernel_aarch64",
     kernel_modules = [],
 )
 
 kernel_images(
     name = "system_dlkm.user",
-    kernel_build = "//kernel-6.6:kernel_aarch64",
+    kernel_build = "//kernel-6.12:kernel_aarch64",
     kernel_modules_install = ":core_modules.user",
     build_system_dlkm = True,
     build_system_dlkm_flatten = True,
     system_dlkm_fs_types = ["erofs"],
-    modules_list = "//kernel-6.6:gki_system_dlkm_modules_arm64",
+    modules_list = "//kernel-6.12:gki_system_dlkm_modules_arm64",
 )
 
 # These consumers use the audited OS3.0.305 platform ABI. Keep the normal
@@ -184,24 +227,24 @@ kernel_images(
 kernel_module(
     name = "heap_refill_compat.user",
     srcs = [
-        ":mgk_64_k66_sources",
-        "//kernel_device_modules-6.6/drivers/dma-buf/heaps/platform-abi:sources",
+        ":mgk_64_k612_sources",
+        "//kernel_device_modules-6.12/drivers/dma-buf/heaps/platform-abi:sources",
     ],
-    makefile = ["//kernel_device_modules-6.6/drivers/dma-buf/heaps/platform-abi:Makefile"],
+    makefile = ["//kernel_device_modules-6.12/drivers/dma-buf/heaps/platform-abi:Makefile"],
     outs = ["mtk_heap_refill.ko"],
-    kernel_build = ":mgk_64_k66.user",
-    deps = [":mgk_64_k66_modules.user"],
+    kernel_build = ":mgk_64_k612.user",
+    deps = [":mgk_64_k612_modules.user"],
 )
 
 kernel_module(
     name = "display_security_compat.user",
     srcs = [
-        ":mgk_64_k66_sources",
-        "//kernel_device_modules-6.6/drivers/dma-buf/heaps/platform-abi:build_rules",
-        "//kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/platform-abi:sources",
+        ":mgk_64_k612_sources",
+        "//kernel_device_modules-6.12/drivers/dma-buf/heaps/platform-abi:build_rules",
+        "//kernel_device_modules-6.12/drivers/gpu/drm/mediatek/mediatek_v2/platform-abi:sources",
     ],
-    makefile = ["//kernel_device_modules-6.6/drivers/gpu/drm/mediatek/mediatek_v2/platform-abi:Makefile"],
+    makefile = ["//kernel_device_modules-6.12/drivers/gpu/drm/mediatek/mediatek_v2/platform-abi:Makefile"],
     outs = ["mtk_disp_sec.ko"],
-    kernel_build = ":mgk_64_k66.user",
-    deps = [":mgk_64_k66_modules.user"],
+    kernel_build = ":mgk_64_k612.user",
+    deps = [":mgk_64_k612_modules.user"],
 )

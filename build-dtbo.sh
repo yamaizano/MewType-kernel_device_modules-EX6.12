@@ -21,13 +21,13 @@ case "$FLAVOR" in
     user|userdebug|eng) ;;
     *) echo "unknown flavor '$FLAVOR' (use user|userdebug|eng)" >&2; exit 1 ;;
 esac
-KERNEL_VERSION="${KERNEL_VERSION:-6.6}"
+KERNEL_VERSION="${KERNEL_VERSION:-6.12}"
 OUT_DIR="${OUT_DIR:-$KERNEL_DIR/out}"
 ROM_BAZEL_OUT="$BUILD_TOP/out/target/product/dash/obj/KERNEL_BAZEL_OUT"
 BAZEL_OUT="${BAZEL_OUT:-$([ -d "$ROM_BAZEL_OUT" ] && echo "$ROM_BAZEL_OUT" || echo "$KERNEL_DIR/out/bazel/output_user_root")}"
 JOBS="${JOBS:-$(nproc)}"
 
-TARGET="//$MODULE:mgk_64_k66_kernel_images.${FLAVOR}_dtbo"
+TARGET="//$MODULE:mgk_64_k612_kernel_images.${FLAVOR}_dtbo"
 
 mkdir -p "$OUT_DIR"
 
@@ -47,7 +47,7 @@ cd "$KERNEL_DIR"
     --jobs="$JOBS" \
     "$TARGET"
 
-DTBO_SRC="$KERNEL_DIR/bazel-bin/$MODULE/mgk_64_k66_kernel_images.${FLAVOR}_dtbo/dtbo.img"
+DTBO_SRC="$KERNEL_DIR/bazel-bin/$MODULE/mgk_64_k612_kernel_images.${FLAVOR}_dtbo/dtbo.img"
 if [ ! -f "$DTBO_SRC" ]; then
     echo "error: $DTBO_SRC not produced" >&2
     exit 1

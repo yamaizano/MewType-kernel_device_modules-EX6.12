@@ -1,4 +1,4 @@
-load("//kernel_device_modules-6.6:kernel/kleaf/mgk_modules.bzl",
+load("//kernel_device_modules-6.12:kernel/kleaf/mgk_modules.bzl",
      "mgk_module_outs",
      "mgk_module_eng_outs",
      "mgk_module_userdebug_outs",
@@ -9,7 +9,7 @@ load("@mgk_info//:dict.bzl",
     "DEFCONFIG_OVERLAYS",
 )
 
-mgk_64_defconfig = "mgk_64_k66_defconfig"
+mgk_64_defconfig = "mgk_64_k612_defconfig"
 
 mgk_64_kleaf_modules = [
     # keep sorted
@@ -164,14 +164,8 @@ mgk_64_device_modules = [
     "drivers/gpu/drm/mediatek/mediatek_v2/mtk_sync.ko",
     "drivers/gpu/drm/mediatek/mml/mtk-mml.ko",
     "drivers/gpu/drm/panel/bridge-serdes-max96789.ko",
-    "drivers/gpu/drm/panel/k6985v1_64_alpha/panel-nt37705-alpha-cmd.ko",
-    "drivers/gpu/drm/panel/k6989v1_64_alpha/panel-ili7838e-alpha-cmd.ko",
-    "drivers/gpu/drm/panel/k6989v1_64_alpha/panel-ili7838e-dv2-alpha-cmd.ko",
-    "drivers/gpu/drm/panel/k6989v1_64_alpha/panel-ili7838e-dv2-spr-cmd.ko",
     "drivers/gpu/drm/panel/panel-ili7838e-dv3-alpha-cmd.ko",
     "drivers/gpu/drm/panel/panel-rm692h5-cmd.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692h5-alpha-cmd-spr.ko",
-    "drivers/gpu/drm/panel/k6985v1_64/td2204-wqhd-amb678zy01-s6e3hc3-cmd.ko",
     "drivers/gpu/drm/panel/mediatek-cust-panel-sample.ko",
     "drivers/gpu/drm/panel/mediatek-drm-gateic.ko",
     "drivers/gpu/drm/panel/mediatek-drm-panel-drv.ko",
@@ -230,17 +224,10 @@ mgk_64_device_modules = [
     "drivers/gpu/drm/panel/panel-boe-tv106c9mll0.ko",
     "drivers/gpu/drm/panel/panel-nt37707-c2v-arp.ko",
     "drivers/gpu/drm/panel/panel-tianma-nt36672e-vdo-120hz-vfp-6382.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692k0-visionox-fhdplus-cmd.ko",
     "drivers/gpu/drm/panel/panel-tianma-nt36672c-cphy-vdo-90hz-rt4801.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd-ltps.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692k0-vsn-fhdplus-cmd-ltps.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37707-boe-fhdplus-cmd-ltpo.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-rm692j0-tm-fhdplus-cmd-ltpo.ko",
     "drivers/gpu/drm/panel/nt50358a_i2c.ko",
     "drivers/gpu/drm/panel/panel-boe-tv080wxmlls.ko",
     "drivers/gpu/drm/panel/panel-nt51021h-wuxga-vdo-boe.ko",
-    "drivers/gpu/drm/panel/k6991v1_64_alpha/panel-nt37706a-boe-fhdplus-vdo.ko",
     "drivers/gpu/mediatek/ged/ged.ko",
     "drivers/gpu/mediatek/gpu_bm/mtk_gpu_qos.ko",
     "drivers/gpu/mediatek/gpueb/mtk_gpueb.ko",
@@ -388,7 +375,6 @@ mgk_64_device_modules = [
     "drivers/misc/mediatek/extcon/extcon-mtk-usb.ko",
     "drivers/misc/mediatek/flashlight/flashlight.ko",
     "drivers/misc/mediatek/flashlight/mtk-composite.ko",
-    "drivers/misc/mediatek/flashlight/v4l2/k6983v1_64_alpha/sy7806.ko",
     "drivers/misc/mediatek/flashlight/v4l2/lm3643.ko",
     "drivers/misc/mediatek/flashlight/v4l2/lm3644.ko",
     "drivers/misc/mediatek/flashlight/v4l2/ocp81377.ko",
@@ -639,7 +625,6 @@ mgk_64_device_modules = [
     "drivers/misc/mediatek/vmm_spm/mtk-vmm-spm.ko",
     "drivers/misc/mediatek/vow/ver02/mtk-vow.ko",
     "drivers/misc/mediatek/widevine_drm/widevine_driver.ko",
-    "drivers/misc/mediatek/wlcdrv/wlcdrv.ko",
     "drivers/misc/mediatek/elliptic/elliptic-ultrasound.ko",
     "drivers/misc/xiaomi/miev/miev.ko",
     "drivers/misc/xiaomi/mi_t1_chip/mi_t1_gpio.ko",
@@ -674,8 +659,6 @@ mgk_64_device_modules = [
     "drivers/pinctrl/mediatek/pinctrl-mtk-v2.ko",
     "drivers/power/supply/adapter_class.ko",
     "drivers/power/supply/charger_class.ko",
-    "drivers/power/supply/k6985v1_64_alpha/bq2579x.ko",
-    "drivers/power/supply/k6985v1_64_alpha/bq28z610.ko",
     "drivers/power/supply/mt6357_battery.ko",
     "drivers/power/supply/mt6358_battery.ko",
     "drivers/power/supply/mt6359p_battery.ko",
@@ -4673,3 +4656,19 @@ def get_overlay_modules_list():
         mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/eap_6653:wlan_drv_gen4m_eap_6653")
 
 get_overlay_modules_list()
+
+# GKI 6.12 Kleaf wiring: the dash device tree keeps its drivers built in-tree
+# through the device_modules lists above, so no out-of-tree DDK device modules
+# are declared here. The variables still have to exist because
+# build/bazel_mgk_rules/mgk.bzl and @mgk_info//:kleaf_device_modules.bzl load
+# them unconditionally.
+mgk_64_kleaf_device_modules_srcs = []
+mgk_64_kleaf_device_modules_kconfigs = []
+mgk_64_kleaf_device_modules = []
+mgk_64_kleaf_platform_modules = {}
+mgk_64_kleaf_eng_device_modules = []
+mgk_64_kleaf_platform_eng_modules = {}
+mgk_64_kleaf_userdebug_device_modules = []
+mgk_64_kleaf_platform_userdebug_modules = {}
+mgk_64_kleaf_user_device_modules = []
+mgk_64_kleaf_platform_user_modules = {}

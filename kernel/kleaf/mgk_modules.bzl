@@ -1,11 +1,13 @@
-load("//kernel-6.6:modules.bzl", "get_gki_modules_list")
-load("//kernel-6.6:modules.bzl", "get_kunit_modules_list")
+load("//kernel-6.12:modules.bzl", "get_gki_modules_list")
+load("//kernel-6.12:modules.bzl", "get_kunit_modules_list")
 
 COMMON_GKI_MODULES_LIST = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64")
 
 mgk_module_outs = COMMON_GKI_MODULES_LIST
 
 mgk_module_ext_outs = [
+    "block/bfq.ko",
+    "drivers/firmware/arm_ffa/ffa-core.ko",
     "drivers/firmware/arm_ffa/ffa-module.ko",
     "drivers/gpu/drm/display/drm_display_helper.ko",
     "drivers/gpu/drm/drm_dma_helper.ko",
@@ -19,6 +21,8 @@ mgk_module_ext_outs = [
     "drivers/iio/buffer/kfifo_buf.ko",
     "drivers/leds/leds-pwm.ko",
     "drivers/media/v4l2-core/v4l2-flash-led-class.ko",
+    "drivers/misc/rpmb-core.ko",
+    "drivers/mmc/core/mmc_block.ko",
     "drivers/mtd/chips/chipreg.ko",
     "drivers/mtd/mtd.ko",
     "drivers/mtd/mtd_blkdevs.ko",
@@ -29,6 +33,7 @@ mgk_module_ext_outs = [
     "drivers/perf/arm_dsu_pmu.ko",
     "drivers/power/reset/reboot-mode.ko",
     "drivers/power/reset/syscon-reboot-mode.ko",
+    "drivers/soc/mediatek/mtk-socinfo.ko",
     "drivers/tee/tee.ko",
     "drivers/thermal/thermal-generic-adc.ko",
     "drivers/usb/phy/phy-generic.ko",
@@ -37,13 +42,9 @@ mgk_module_ext_outs = [
 ]
 
 mgk_module_eng_outs = mgk_module_ext_outs + [
-    "fs/pstore/pstore_blk.ko",
-    "fs/pstore/pstore_zone.ko",
 ]
 
 mgk_module_userdebug_outs = mgk_module_ext_outs + [
-    "fs/pstore/pstore_blk.ko",
-    "fs/pstore/pstore_zone.ko",
 ]
 
 mgk_module_user_outs = mgk_module_ext_outs + [
