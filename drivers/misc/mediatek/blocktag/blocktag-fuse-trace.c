@@ -192,11 +192,10 @@ static u64 total_unlink_cnt, prev_total_unlink_cnt;
 #endif
 static DEFINE_SPINLOCK(stat_lock);
 
-static void btag_fuse_queue_request_and_unlock(void *data,
-		struct wait_queue_head *wq, bool sync)
+static void btag_fuse_request_send_ext(void *data,
+		struct fuse_req *req, struct wait_queue_head *wq)
 {
-	struct fuse_iqueue *fiq = container_of(wq, struct fuse_iqueue, waitq);
-	struct fuse_req *rq = (struct fuse_req *)fiq->pending.prev;
+	struct fuse_req *rq = req;
 	u32 opcode = rq->in.h.opcode & FUSE_OPCODE_FILTER;
 	u32 filter = rq->in.h.opcode & ~FUSE_OPCODE_FILTER;
 	struct btag_fuse_entry *e;
@@ -372,8 +371,8 @@ struct tracepoints_table {
 
 static struct tracepoints_table interests[] = {
 	{
-		.name = "android_vh_queue_request_and_unlock",
-		.func = btag_fuse_queue_request_and_unlock
+		.name = "android_vh_fuse_request_send_ext",
+		.func = btag_fuse_request_send_ext
 	},
 };
 
