@@ -64,6 +64,7 @@ static const struct file_operations vkms_driver_fops = {
 	.read		= drm_read,
 	.llseek		= noop_llseek,
 	.mmap		= mtk_drm_gem_mmap,
+	.fop_flags	= FOP_UNSIGNED_OFFSET,
 };
 
 static void vkms_atomic_commit_tail(struct drm_atomic_state *old_state)
