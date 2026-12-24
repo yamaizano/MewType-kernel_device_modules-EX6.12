@@ -27,6 +27,9 @@ int scmi_tinysys_common_set(const struct scmi_protocol_handle *ph, u32 feature_i
 {
 	int ret;
 
+	if (!tinysys_ops || !ph)
+		return -ENODEV;
+
 	ret = tinysys_ops->common_set(ph, feature_id, p1, p2, p3, p4, p5);
 
 	if (ret)
@@ -41,6 +44,9 @@ int scmi_tinysys_common_get(const struct scmi_protocol_handle *ph, u32 feature_i
 	u32 p1, struct scmi_tinysys_status *rvalue)
 {
 	int ret;
+
+	if (!tinysys_ops || !ph)
+		return -ENODEV;
 
 	ret = tinysys_ops->common_get(ph, feature_id, p1, rvalue);
 
@@ -57,6 +63,9 @@ int scmi_tinysys_slbc_ctrl(const struct scmi_protocol_handle *ph,
 	struct scmi_tinysys_slbc_ctrl_status *rvalue)
 {
 	int ret;
+
+	if (!tinysys_ops || !ph)
+		return -ENODEV;
 
 	ret = tinysys_ops->slbc_ctrl(ph, cmd, slbc_resv1, slbc_resv2, slbc_resv3, slbc_resv4, rvalue);
 
@@ -96,10 +105,16 @@ static struct notifier_block tinysys_nb = {
 
 int scmi_tinysys_event_notify(u32 feature_id, u32 notify_enable)
 {
-
+	struct scmi_device *sdev;
 	int ret = 0;
 	int f_id = feature_id;
-	struct scmi_device *sdev = t_info->sdev;
+
+	if (!t_info || !t_info->sdev || !t_info->ph)
+		return -ENODEV;
+
+	sdev = t_info->sdev;
+	if (!sdev->handle || !sdev->handle->notify_ops)
+		return -ENODEV;
 
 	if (notify_enable) {
 		ret = sdev->handle->notify_ops->devm_event_notifier_register(sdev,
@@ -150,6 +165,8 @@ static ssize_t tinysys_scmi_debug_store(struct device *kobj,
 	          pro_id, f_id, p1, p2, p3, p4, p5);
 
 	tt = get_scmi_tinysys_info();
+	if (!tt || !tt->ph)
+		return -ENODEV;
 
 	switch (pro_id) {
 	case 0:
@@ -193,26 +210,31 @@ DEVICE_ATTR_RW(tinysys_scmi_debug);
 static int scmi_tinysys_probe(struct scmi_device *sdev)
 {
 	struct device *dev = &sdev->dev;
-
 	const struct scmi_handle *handle = sdev->handle;
 	struct scmi_protocol_handle *ph;
+	struct scmi_tinysys_info_st *info;
+	int ret;
 
 	if (!handle)
 		return -ENODEV;
 
-	scmi_tinysys_register();
+	ret = scmi_tinysys_register();
+	if (ret && ret != -EBUSY)
+		return ret;
 
 	tinysys_ops = handle->devm_protocol_get(sdev, SCMI_PROTOCOL_TINYSYS, &ph);
 	if (IS_ERR(tinysys_ops))
 		return PTR_ERR(tinysys_ops);
 
-	t_info = devm_kzalloc(dev, sizeof(*t_info), GFP_KERNEL);
-	if (!t_info)
+	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
+	if (!info)
 		return -ENOMEM;
 
-	t_info->sdev = sdev;
-
-	t_info->ph = ph;
+	info->sdev = sdev;
+	info->ph = ph;
+	/* Publish info only after sdev and ph are initialized */
+	smp_wmb();
+	t_info = info;
 
 #ifdef TINYSYS_SCMI_DEBUG
 	if (device_create_file(dev, &dev_attr_tinysys_scmi_debug))

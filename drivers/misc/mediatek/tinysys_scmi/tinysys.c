@@ -283,6 +283,8 @@ static int scmi_tinysys_protocol_init(const struct scmi_protocol_handle *ph)
 const struct scmi_protocol scmi_tinysys_protocol = {
 	.id = SCMI_PROTOCOL_TINYSYS,
 	.owner = THIS_MODULE,
+	.vendor_id = "mtk",
+	.sub_vendor_id = "mtk",
 	.instance_init = &scmi_tinysys_protocol_init,
 	.ops = &tinysys_proto_ops,
 	.events = &tinysys_protocol_events,
