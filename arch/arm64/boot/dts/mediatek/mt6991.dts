@@ -1440,8 +1440,7 @@
 
 		mkp_mem: mkp-kernel-code-protection-memory {
 			compatible = "mkp-kernel-protection";
-			size = <0 0x10000>;
-			alloc-ranges = <0 0x80000000 0 0x10000>;
+			reg = <0 0x80000000 0 0x10000>;
 		};
 
 		dpmaif_resv_cache_mem: ccci-dpmaif-cache-memory {
