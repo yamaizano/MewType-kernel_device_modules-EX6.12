@@ -2387,9 +2387,9 @@ static void __exit slbc_module_exit(void)
 	platform_driver_unregister(&slbc_pdrv);
 }
 module_exit(slbc_module_exit);
-MODULE_SOFTDEP("pre: emi-slb.ko");
-MODULE_SOFTDEP("pre: slc-parity.ko");
-MODULE_SOFTDEP("pre: tinysys-scmi.ko");
+MODULE_SOFTDEP("pre: emi-slb");
+MODULE_SOFTDEP("pre: slc-parity");
+MODULE_SOFTDEP("pre: tinysys-scmi");
 MODULE_DESCRIPTION("SLBC Driver mt6989 v0.1");
 MODULE_IMPORT_NS(DMA_BUF);
 MODULE_LICENSE("GPL");
