@@ -288,6 +288,7 @@ const struct scmi_protocol scmi_tinysys_protocol = {
 	.instance_init = &scmi_tinysys_protocol_init,
 	.ops = &tinysys_proto_ops,
 	.events = &tinysys_protocol_events,
+	.supported_version = 0x10000,
 };
 
 int scmi_tinysys_register(void)
