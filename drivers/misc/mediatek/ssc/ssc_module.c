@@ -386,11 +386,15 @@ static int __init ssc_init(void)
 
 #if IS_ENABLED(CONFIG_ARM_SCMI_PROTOCOL)
 	tinfo = get_scmi_tinysys_info();
-	if (!tinfo) {
+	if (!tinfo || !tinfo->sdev || !tinfo->sdev->dev.of_node || !tinfo->ph) {
 		pr_info("[SSC] get SCMI info fail\n");
 		goto SKIP_SCMI;
 	}
 	ret = of_property_read_u32(tinfo->sdev->dev.of_node, "scmi_ssc", &ssc_scmi_feature_id);
+	if (ret) {
+		pr_info("[SSC] get scmi_ssc fail, ret %d\n", ret);
+		goto SKIP_SCMI;
+	}
 
 	pr_info("[SSC] ssc scmi id = %d\n", ssc_scmi_feature_id);
 
@@ -402,6 +406,10 @@ static int __init ssc_init(void)
 		pr_info("[SSC] SCMI notify register fail\n");
 
 	ret = of_property_read_u32(tinfo->sdev->dev.of_node, "scmi-plt", &plt_scmi_feature_id);
+	if (ret) {
+		pr_info("[SSC] get scmi-plt fail, ret %d\n", ret);
+		goto SKIP_SCMI;
+	}
 	ret = scmi_tinysys_common_set(tinfo->ph, plt_scmi_feature_id, PLT_SSC_INIT,
 					0, 0, 0, 0);
 

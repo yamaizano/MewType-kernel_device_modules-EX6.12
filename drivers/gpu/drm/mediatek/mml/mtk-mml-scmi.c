@@ -29,6 +29,13 @@ static bool mml_check_scmi_status(struct mml_scmi_support *scmi)
 		return false;
 	}
 
+	if (IS_ERR_OR_NULL(scmi->tinfo->sdev) ||
+	    IS_ERR_OR_NULL(scmi->tinfo->sdev->dev.of_node)) {
+		mml_err("%s tinfo->sdev wrong", __func__);
+		scmi->tinfo = NULL;
+		return false;
+	}
+
 	if (IS_ERR_OR_NULL(scmi->tinfo->ph)) {
 		mml_err("%s tinfo->ph wrong %pe", __func__, scmi->tinfo->ph);
 		scmi->tinfo = NULL;

@@ -57,6 +57,11 @@ unsigned int cm_mgr_to_sspm_command(unsigned int cmd, unsigned int val)
 		goto error;
 	}
 
+	if (!_tinfo || !_tinfo->ph) {
+		pr_info("cm scmi info not ready, skip cmd=%d\n", cm_ipi_d.cmd);
+		goto error;
+	}
+
 	pr_info("#@# %s(%d) cmd 0x%x, arg 0x%x\n", __func__, __LINE__, cm_ipi_d.cmd, cm_ipi_d.arg);
 	ret = scmi_tinysys_common_set(_tinfo->ph, scmi_cm_id,
 			cm_ipi_d.cmd, cm_ipi_d.arg, 0, 0, 0);
@@ -77,6 +82,12 @@ void cm_ipi_init(void)
 	unsigned int ret;
 
 	_tinfo = get_scmi_tinysys_info();
+	if (!_tinfo || !_tinfo->sdev || !_tinfo->sdev->dev.of_node ||
+	    !_tinfo->ph) {
+		pr_info("cm scmi tinysys not ready\n");
+		cm_sspm_ready = -2;
+		return;
+	}
 
 	ret = of_property_read_u32(_tinfo->sdev->dev.of_node, "scmi_cm",
 			&scmi_cm_id);

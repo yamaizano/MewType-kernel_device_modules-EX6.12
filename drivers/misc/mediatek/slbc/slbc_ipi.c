@@ -851,7 +851,7 @@ int slbc_scmi_ctrl(void *buffer, void *ptr)
 	struct slbc_ipi_data *slbc_ipi_d = buffer;
 	struct scmi_tinysys_slbc_ctrl_status *rvalue = ptr;
 
-	if (slbc_sspm_ready != 1) {
+	if (slbc_sspm_ready != 1 || !_tinfo || !_tinfo->ph) {
 		ret = -1;
 		pr_info("slbc scmi not ready, skip cmd=%d\n", slbc_ipi_d->cmd);
 		goto error;
@@ -930,7 +930,7 @@ int slbc_scmi_init(void)
 
 	_tinfo = get_scmi_tinysys_info();
 
-	if (!(_tinfo && _tinfo->sdev)) {
+	if (!(_tinfo && _tinfo->sdev && _tinfo->sdev->dev.of_node && _tinfo->ph)) {
 		pr_info("slbc call get_scmi_tinysys_info() fail\n");
 		return -EPROBE_DEFER;
 	}

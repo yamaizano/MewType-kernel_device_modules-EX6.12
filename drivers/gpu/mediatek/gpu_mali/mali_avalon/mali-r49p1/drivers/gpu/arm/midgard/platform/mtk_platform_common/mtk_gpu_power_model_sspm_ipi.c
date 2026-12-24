@@ -22,7 +22,12 @@ void gpu_send_enable_ipi(unsigned int type, unsigned int enable)
 	struct gpu_pm_ipi_cmds ipi_cmd;
 	if (!ipi_register_flag) {
 		pr_info("ipi_register_flag fail");
+		return;
 	}
+#ifdef CONFIG_MALI_SCMI_ENABLE
+	if (!_tinfo || !_tinfo->ph)
+		return;
+#endif
 
 	ipi_cmd.cmd = type;
 	ipi_cmd.power_statue= enable;
@@ -51,7 +56,8 @@ void MTK_GPU_Power_model_sspm_enable(void) {
 int MTK_GPU_Power_model_init(void) {
 #ifdef CONFIG_MALI_SCMI_ENABLE
 	_tinfo = get_scmi_tinysys_info();
-	if(_tinfo){
+	if (_tinfo && _tinfo->sdev && _tinfo->sdev->dev.of_node &&
+	    _tinfo->ph) {
 		if (!of_property_read_u32(_tinfo->sdev->dev.of_node, "scmi-gpupm",&gpu_pm_id)){
 			ipi_register_flag = true;
 		}else{
@@ -59,6 +65,7 @@ int MTK_GPU_Power_model_init(void) {
 			ipi_register_flag = false;
 		}
 	}else{
+		_tinfo = NULL;
 		pr_info("get_scmi_tinysys_info fail\n");
 	}
 #endif

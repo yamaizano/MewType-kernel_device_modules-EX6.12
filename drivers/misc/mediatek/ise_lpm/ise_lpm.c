@@ -105,7 +105,7 @@ static uint64_t ise_boot_cnt;
 static void ise_power_on(void);
 static void ise_power_off(void);
 static void ise_deinit(void);
-static void ise_scmi_init(void);
+static int ise_scmi_init(void);
 
 static unsigned long ise_req_dram(void)
 {
@@ -230,6 +230,11 @@ static void ise_power_on(void)
 	ise_req_dram();
 
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
+	if (ise_scmi_init()) {
+		pr_notice("scmi unavailable, skip ise power on handshake\n");
+		return;
+	}
+
 	ise_scmi_data.cmd = SCMI_MBOX_CMD_ISE_PWR_ON;
 
 	do {
@@ -247,7 +252,7 @@ static void ise_power_on(void)
 				retry, ++ise_boot_cnt);
 			break;
 		}
-		if(retry >= retry_limit) {
+		if (retry >= retry_limit) {
 			pr_notice("iSE power on failed\n");
 			WARN_ON_ONCE(1);
 			break;
@@ -265,33 +270,37 @@ static void ise_power_off(void)
 	struct ise_scmi_data_t ise_scmi_data;
 	uint32_t retry = 0, retry_limit = 400;
 
-	ise_scmi_data.cmd = SCMI_MBOX_CMD_ISE_PWR_OFF;
+	if (!ise_scmi_init()) {
+		ise_scmi_data.cmd = SCMI_MBOX_CMD_ISE_PWR_OFF;
 
-	do {
-		ret = scmi_tinysys_common_get(_tinfo->ph, ise_scmi_id,
-				ise_scmi_data.cmd, &rvalue);
-		pr_debug("scmi ack r1,r2,r3 = 0x%08x, 0x%08x, 0x%08x\n",
-				rvalue.r1,
-				rvalue.r2,
-				rvalue.r3);
-		if (ret)
-			pr_notice("scmi cmd %d send fail, ret = %d\n",
-					ise_scmi_data.cmd, ret);
-		if (rvalue.r1 == (uint32_t)ISE_POWER_OFF) {
-			pr_info("power off done, retry=%d\n", retry);
-			break;
-		}
-		if(retry >= retry_limit) {
-			/*
-			 * If power control already abnormal,
-			 * do not call ise_rel_dram() release iSE resource.
-			 */
-			pr_notice("power off failed\n");
-			WARN_ON_ONCE(1);
-			return;
-		}
-		udelay(1000);
-	} while (++retry);
+		do {
+			ret = scmi_tinysys_common_get(_tinfo->ph, ise_scmi_id,
+					ise_scmi_data.cmd, &rvalue);
+			pr_debug("scmi ack r1,r2,r3 = 0x%08x, 0x%08x, 0x%08x\n",
+					rvalue.r1,
+					rvalue.r2,
+					rvalue.r3);
+			if (ret)
+				pr_notice("scmi cmd %d send fail, ret = %d\n",
+						ise_scmi_data.cmd, ret);
+			if (rvalue.r1 == (uint32_t)ISE_POWER_OFF) {
+				pr_info("power off done, retry=%d\n", retry);
+				break;
+			}
+			if (retry >= retry_limit) {
+				/*
+				 * If power control already abnormal,
+				 * do not call ise_rel_dram() release iSE resource.
+				 */
+				pr_notice("power off failed\n");
+				WARN_ON_ONCE(1);
+				return;
+			}
+			udelay(1000);
+		} while (++retry);
+	} else {
+		pr_notice("scmi unavailable, skip ise power off handshake\n");
+	}
 #endif
 
 	ise_rel_dram();
@@ -299,7 +308,7 @@ static void ise_power_off(void)
 	if (ret)
 		pr_notice("pm_runtime_put_sync failed, ret=%d\n", ret);
 
-	/* reease APMCU wakelock */
+	/* release APMCU wakelock */
 	__pm_relax(ise_wakelock);
 }
 
@@ -309,6 +318,11 @@ static void ise_deinit(void)
 	struct scmi_tinysys_status rvalue;
 	struct ise_scmi_data_t ise_scmi_data;
 	uint32_t ret = 0, retry = 0, retry_limit = 5;
+
+	if (ise_scmi_init()) {
+		pr_notice("scmi unavailable, skip ise deinit\n");
+		return;
+	}
 
 	ise_scmi_data.cmd = SCMI_MBOX_CMD_ISE_BOOT_DEINIT;
 	do {
@@ -369,7 +383,6 @@ void ise_lpm_work_handle(struct work_struct *ws)
 	uint32_t ise_lpm_cmd = ise_lpm_ws->flags;
 	int ret;
 
-	ise_scmi_init();
 	pr_notice("%s cmd=%d\n", __func__, ise_lpm_cmd);
 	switch (ise_lpm_cmd) {
 	case ISE_LPM_FREERUN:
@@ -394,21 +407,36 @@ void ise_lpm_work_handle(struct work_struct *ws)
 	}
 }
 
-static void ise_scmi_init(void)
+static int ise_scmi_init(void)
 {
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
+	struct scmi_tinysys_info_st *tinfo;
 	unsigned int ret;
+	int id;
 
-	if (_tinfo)
-		return;
-	_tinfo = get_scmi_tinysys_info();
-	ret = of_property_read_u32(_tinfo->sdev->dev.of_node, "scmi-ise",
-			&ise_scmi_id);
+	if (_tinfo && _tinfo->sdev && _tinfo->ph)
+		return 0;
+
+	tinfo = get_scmi_tinysys_info();
+	if (!tinfo || !tinfo->sdev || !tinfo->sdev->dev.of_node || !tinfo->ph) {
+		pr_notice("tinysys scmi not ready\n");
+		return -ENODEV;
+	}
+
+	ret = of_property_read_u32(tinfo->sdev->dev.of_node, "scmi-ise", &id);
 	if (ret) {
 		pr_notice("get scmi-ise fail, ret %d\n", ret);
-		return;
+		return ret;
 	}
+
+	ise_scmi_id = id;
+	/* Publish info only after scmi-ise id is initialized */
+	smp_wmb();
+	_tinfo = tinfo;
 	pr_info("#@# %s(%d) scmi-ise_id %d\n", __func__, __LINE__, ise_scmi_id);
+	return 0;
+#else
+	return -ENODEV;
 #endif
 }
 

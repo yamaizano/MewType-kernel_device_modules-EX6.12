@@ -72,6 +72,11 @@ int qos_ipi_to_sspm_scmi_command(unsigned int cmd, unsigned int p1, unsigned int
 		goto error;
 	}
 
+	if (!_tinfo || !_tinfo->ph) {
+		pr_info("qos scmi info not ready, skip cmd=%d\n", cmd);
+		goto error;
+	}
+
 	switch (p4) {
 	case QOS_IPI_SCMI_SET:
 		ret = scmi_tinysys_common_set(_tinfo->ph, scmi_qos_id,
@@ -129,6 +134,12 @@ void qos_ipi_init(struct mtk_qos *qos)
 	unsigned int ret;
 
 	_tinfo = get_scmi_tinysys_info();
+	if (!_tinfo || !_tinfo->sdev || !_tinfo->sdev->dev.of_node ||
+	    !_tinfo->ph) {
+		pr_info("qos scmi tinysys not ready\n");
+		qos_sspm_ready = -2;
+		return;
+	}
 
 	ret = of_property_read_u32(_tinfo->sdev->dev.of_node, "scmi-qos",
 			&scmi_qos_id);

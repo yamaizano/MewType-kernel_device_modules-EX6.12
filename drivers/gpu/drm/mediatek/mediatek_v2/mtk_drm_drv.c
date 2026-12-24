@@ -294,7 +294,9 @@ void disp_plat_dbg_init(void)
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
 			tinfo = get_scmi_tinysys_info();
 #endif
-			if ((IS_ERR_OR_NULL(tinfo)) || (IS_ERR_OR_NULL(tinfo->ph))) {
+			if (IS_ERR_OR_NULL(tinfo) ||
+			    IS_ERR_OR_NULL(tinfo->sdev) ||
+			    IS_ERR_OR_NULL(tinfo->ph)) {
 				DDPMSG("%s: tinfo or tinfo->ph is wrong!!\n", __func__);
 				tinfo = NULL;
 				} else {

@@ -266,6 +266,13 @@ static bool mminfra_check_scmi_status(void)
 			return false;
 		}
 
+		if (IS_ERR_OR_NULL(tinfo->sdev) ||
+		    IS_ERR_OR_NULL(tinfo->sdev->dev.of_node)) {
+			pr_notice("%s: tinfo->sdev is wrong!!\n", __func__);
+			tinfo = NULL;
+			return false;
+		}
+
 		if (IS_ERR_OR_NULL(tinfo->ph)) {
 			pr_notice("%s: tinfo->ph is wrong!!\n", __func__);
 			tinfo = NULL;

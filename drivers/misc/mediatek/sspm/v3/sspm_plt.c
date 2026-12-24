@@ -58,10 +58,14 @@ static ssize_t sspm_alive_show(struct device *kobj,
 	struct device_attribute *attr, char *buf)
 {
 	struct plt_msg_s msg_data;
+	struct scmi_tinysys_info_st *tinfo;
 	int ret;
-	struct scmi_tinysys_info_st *tinfo = get_scmi_tinysys_info();
 
 	msg_data.cmd = 0xDEAD;
+
+	tinfo = get_scmi_tinysys_info();
+	if (!tinfo || !tinfo->sdev || !tinfo->ph)
+		return snprintf(buf, PAGE_SIZE, "Dead\n");
 
 	ret = scmi_tinysys_common_set(tinfo->ph, scmi_plt_id,
 		msg_data.cmd, 0, 0, 0, 0);
@@ -75,7 +79,7 @@ int __init sspm_plt_init(void)
 	phys_addr_t phys_addr, virt_addr, mem_sz;
 	struct plt_msg_s msg_data;
 	struct plt_ctrl_s *plt_ctl;
-	struct scmi_tinysys_info_st *tinfo = get_scmi_tinysys_info();
+	struct scmi_tinysys_info_st *tinfo;
 	int ret;
 	unsigned int last_ofs;
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_LOGGER_SUPPORT)
@@ -83,6 +87,12 @@ int __init sspm_plt_init(void)
 #endif
 	unsigned int *mark;
 	unsigned char *b;
+
+	tinfo = get_scmi_tinysys_info();
+	if (!tinfo || !tinfo->sdev || !tinfo->sdev->dev.of_node || !tinfo->ph) {
+		pr_err("SSPM: tinysys scmi not ready\n");
+		return -ENODEV;
+	}
 
 	ret = sspm_sysfs_create_file(&dev_attr_sspm_alive);
 	if (unlikely(ret != 0))
@@ -143,8 +153,12 @@ int __init sspm_plt_init(void)
 	msg_data.u.ctrl.phys = phys_addr;
 	msg_data.u.ctrl.size = mem_sz;
 
-	of_property_read_u32(tinfo->sdev->dev.of_node,
+	ret = of_property_read_u32(tinfo->sdev->dev.of_node,
 		"scmi-plt", &scmi_plt_id);
+	if (ret) {
+		pr_err("SSPM: get scmi-plt fail (ret=%d)\n", ret);
+		goto error;
+	}
 
 	ret = scmi_tinysys_common_set(tinfo->ph, scmi_plt_id,
 		msg_data.cmd, msg_data.u.ctrl.phys, msg_data.u.ctrl.size, 0, 0);

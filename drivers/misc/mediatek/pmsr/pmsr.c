@@ -78,7 +78,7 @@ static int pmsr_ipi_init(void)
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
 	tinfo = get_scmi_tinysys_info();
 
-	if (!tinfo) {
+	if (!tinfo || !tinfo->sdev || !tinfo->sdev->dev.of_node || !tinfo->ph) {
 		pr_info("get scmi info fail\n");
 		return ret;
 	}
@@ -123,7 +123,7 @@ static ssize_t remote_data_write(struct file *fp, const char __user *userbuf,
 	if (kstrtou32_from_user(userbuf, count, 10, v))
 		return -EFAULT;
 
-	if (!tinfo)
+	if (!tinfo || !tinfo->ph)
 		return -EFAULT;
 
 	if ((void *)v == (void *)&cfg.pause) {

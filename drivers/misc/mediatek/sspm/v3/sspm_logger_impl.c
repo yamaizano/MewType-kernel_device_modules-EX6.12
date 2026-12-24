@@ -152,10 +152,14 @@ static unsigned int sspm_log_enable_set(unsigned int enable)
 {
 	struct plt_msg_s msg_data;
 	int onoff, ret;
-	struct scmi_tinysys_info_st *tinfo = get_scmi_tinysys_info();
+	struct scmi_tinysys_info_st *tinfo;
 
 	onoff = enable ? 257 : 1;
 	if (sspm_logger_inited) {
+		tinfo = get_scmi_tinysys_info();
+		if (!tinfo || !tinfo->sdev || !tinfo->ph)
+			return 0;
+
 		msg_data.cmd = PLT_LOG_ENABLE;
 		msg_data.u.logger.enable = onoff;
 

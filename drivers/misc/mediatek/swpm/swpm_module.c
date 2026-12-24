@@ -84,20 +84,22 @@ static int swpm_scmi_init(void)
 
 	/* for AP to SSPM */
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
-	tinfo = get_scmi_tinysys_info();
+	struct scmi_tinysys_info_st *t;
 
-	if (!tinfo) {
+	t = get_scmi_tinysys_info();
+	if (!t || !t->sdev || !t->sdev->dev.of_node || !t->ph) {
 		pr_info("get scmi info fail\n");
-		return ret;
+		return -ENODEV;
 	}
 
-	ret = of_property_read_u32(tinfo->sdev->dev.of_node, "scmi-apmcupm",
+	ret = of_property_read_u32(t->sdev->dev.of_node, "scmi-apmcupm",
 			&scmi_apmcupm_id);
 	if (ret) {
 		pr_info("get scmi-apmcupm fail, ret %d\n", ret);
-		ret = -1;
-		return ret;
+		return -1;
 	}
+
+	tinfo = t;
 #endif
 	return ret;
 }
@@ -318,6 +320,8 @@ unsigned int swpm_set_cmd_v2(unsigned int uuid, unsigned int act,
 
 	if ((uuid >= APMCU_SCMI_UUID_SWPM_NUM) || (act >= SWPM_SCMI_ACT_NUM))
 		return 1;
+	if (!tinfo || !tinfo->ph)
+		return -ENODEV;
 #endif
 
 	swpm_lock(&swpm_mutex);
@@ -346,6 +350,8 @@ unsigned int swpm_get_cmd_v2(unsigned int uuid, unsigned int act,
 
 	if ((uuid >= APMCU_SCMI_UUID_SWPM_NUM) || (act >= SWPM_SCMI_ACT_NUM))
 		return 1;
+	if (!tinfo || !tinfo->ph)
+		return -ENODEV;
 #endif
 	swpm_lock(&swpm_mutex);
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT) && IS_ENABLED(CONFIG_MTK_PMSR)
