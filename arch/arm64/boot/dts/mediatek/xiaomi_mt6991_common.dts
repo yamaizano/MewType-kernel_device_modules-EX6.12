@@ -21788,10 +21788,6 @@ connsys_emi_config_hyp: connsys-emi-config-hyp {
 	/delete-property/ regulator-always-on;
 };
 
-&mt6373_vbuck4_ufs {
-	regulator-min-microvolt = <0>;
-};
-
 /* &mt6373_vrfio18_aif {
 	regulator-always-on;
 }; */
