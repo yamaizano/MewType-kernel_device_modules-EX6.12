@@ -309,7 +309,7 @@ struct mtk_pcie_data {
 	int (*post_init)(struct mtk_pcie_port *port);
 	int (*suspend_l12)(struct mtk_pcie_port *port);
 	int (*resume_l12)(struct mtk_pcie_port *port);
-	void (*clkbuf_control)(struct mtk_pcie_port *port, bool enable);
+	int (*clkbuf_control)(struct mtk_pcie_port *port, bool enable);
 	int (*control_vote)(struct mtk_pcie_port *port, bool hw_mode_en, u8 who);
 };
 
@@ -696,36 +696,52 @@ static void mtk_pcie_save_restore_cfg(struct mtk_pcie_port *port, bool save)
  *
  * SW mode will always on BBCK2, HW mode will be controlled by HW
  */
-static void mtk_pcie_clkbuf_force_bbck2(struct mtk_pcie_port *port, bool enable)
+static int mtk_pcie_clkbuf_force_bbck2(struct mtk_pcie_port *port, bool enable)
 {
 	static int count;
-	int err = 0;
+	int err;
 
 	if (!port)
-		return;
+		return -EINVAL;
 
 	if (enable) {
 		if (++count > 1) {
-			dev_info(port->dev, "PCIe BBCK2 already enabled, count = %d\n", count);
-			return;
+			dev_info(port->dev,
+				 "PCIe BBCK2 already enabled, count = %d\n",
+				 count);
+			return 0;
 		}
 	} else {
 		if (count == 0) {
 			dev_info(port->dev, "PCIe BBCK2 already disabled\n");
-			return;
+			return 0;
 		}
 
 		if (--count) {
-			dev_info(port->dev, "PCIe BBCK2 has user, count = %d\n", count);
-			return;
+			dev_info(port->dev,
+				 "PCIe BBCK2 has user, count = %d\n", count);
+			return 0;
 		}
 	}
 
 	dev_info(port->dev, "Current PCIe BBCK2 count = %d\n", count);
 	err = clkbuf_srclken_ctrl(enable ? "RC_FPM_REQ" : "RC_NONE_REQ",
 				  PCIE_CLKBUF_SUBSYS_ID);
-	if (err)
-		dev_info(port->dev, "PCIe fail to request BBCK2\n");
+	if (err) {
+		if (enable)
+			count--;
+		else
+			count++;
+
+		if (enable && err == -ENODEV)
+			return dev_err_probe(port->dev, -EPROBE_DEFER,
+					     "clkbuf not ready for BBCK2\n");
+
+		dev_err(port->dev, "PCIe fail to request BBCK2: %d\n", err);
+		return err;
+	}
+
+	return 0;
 }
 
 /*
@@ -736,18 +752,28 @@ static void mtk_pcie_clkbuf_force_bbck2(struct mtk_pcie_port *port, bool enable)
  * BBCK2 will always use HW mode, but force 26M request always on BBCK2.
  * If disable force 26M request, BBCK2 will be controlled by HW
  */
-static void mtk_pcie_clkbuf_force_26m(struct mtk_pcie_port *port, bool enable)
+static int mtk_pcie_clkbuf_force_26m(struct mtk_pcie_port *port, bool enable)
 {
-	u32 val;
+	u32 orig_val, val;
+	int err;
 
-	val = readl_relaxed(port->pextpcfg + PEXTP_REQ_CTRL);
+	if (!port || !port->pextpcfg)
+		return -EINVAL;
+
+	orig_val = readl_relaxed(port->pextpcfg + PEXTP_REQ_CTRL);
+	val = orig_val;
 
 	/* only port0 use BBCK2 in 6991 */
 	if (!port->port_num) {
 		/* keep BBCK2 request to 1 when swicth PMRC7 mode */
 		val |= PCIE_26M_REQ_FORCE_ON;
 		writel_relaxed(val, port->pextpcfg + PEXTP_REQ_CTRL);
-		mtk_pcie_clkbuf_force_bbck2(port, enable);
+		err = mtk_pcie_clkbuf_force_bbck2(port, enable);
+		if (err) {
+			writel_relaxed(orig_val,
+				       port->pextpcfg + PEXTP_REQ_CTRL);
+			return err;
+		}
 	}
 
 	if (enable)
@@ -758,6 +784,8 @@ static void mtk_pcie_clkbuf_force_26m(struct mtk_pcie_port *port, bool enable)
 	writel_relaxed(val, port->pextpcfg + PEXTP_REQ_CTRL);
 
 	mtk_pcie_dump_pextp_info(port);
+
+	return 0;
 }
 
 /*
@@ -856,7 +884,11 @@ static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 	val |= PCI_CLASS(PCI_CLASS_BRIDGE_PCI << 8);
 	writel_relaxed(val, port->base + PCIE_PCI_IDS_1);
 
-	port->data->clkbuf_control(port, true);
+	if (port->data && port->data->clkbuf_control) {
+		err = port->data->clkbuf_control(port, true);
+		if (err)
+			return err;
+	}
 
 	if (port->data && port->data->pre_init) {
 		err = port->data->pre_init(port);
@@ -1647,7 +1679,8 @@ static void mtk_pcie_power_down(struct mtk_pcie_port *port)
 	phy_power_off(port->phy);
 	phy_exit(port->phy);
 
-	port->data->clkbuf_control(port, false);
+	if (port->data && port->data->clkbuf_control)
+		port->data->clkbuf_control(port, false);
 
 	/* Disable clocks and assert reset after MTCOMS off
 	 * to ensure the MTCOMS off sequence
@@ -2802,7 +2835,11 @@ static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
 		if (err)
 			return err;
 
-		port->data->clkbuf_control(port, false);
+		if (port->data && port->data->clkbuf_control) {
+			err = port->data->clkbuf_control(port, false);
+			if (err)
+				return err;
+		}
 
 		mtk_pcie_dump_pextp_info(port);
 	} else {
@@ -2820,7 +2857,11 @@ static int __maybe_unused mtk_pcie_resume_noirq(struct device *dev)
 	int err;
 
 	if (port->suspend_mode == LINK_STATE_ASPM_L12) {
-		port->data->clkbuf_control(port, true);
+		if (port->data && port->data->clkbuf_control) {
+			err = port->data->clkbuf_control(port, true);
+			if (err)
+				return err;
+		}
 
 		/* Wait 450us for BBCK2 switch SW Mode ready */
 		udelay(450);
