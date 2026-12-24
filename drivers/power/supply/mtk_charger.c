@@ -3692,6 +3692,7 @@ static int mtk_charger_plug_out(struct mtk_charger *info)
 
 	mca_log_err("plug out\n");
 	info->chr_type = POWER_SUPPLY_TYPE_UNKNOWN;
+	info->usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
 	info->charger_thread_polling = false;
 	info->pd_reset = false;
 	info->pd_verify_done = false;
@@ -4928,8 +4929,7 @@ static int psy_charger_get_property(struct power_supply *psy,
 		val->intval = get_charger_zcv(info, chg);
 		break;
 	case POWER_SUPPLY_PROP_USB_TYPE:
-		//chr_debug("not yet\n");
-		val->intval = info->chr_type;
+		val->intval = info->usb_type;
 		break;
 	case POWER_SUPPLY_PROP_CHARGE_NOW:
 		ret = charger_dev_get_adc(info->chg1_dev,
