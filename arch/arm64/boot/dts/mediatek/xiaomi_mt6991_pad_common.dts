@@ -15674,8 +15674,6 @@ connsys_emi_config_hyp: connsys-emi-config-hyp {
 	};
 
 	clkbuf_ctrl: clkbuf-ctrl {
-			pmic-supply = <&mt6685_clkbuf>;
-
 			compatible = "mediatek,mt6991-clkbuf";
 			pmic = <&mt6685_clkbuf>;
 			srclken-rc = <&srclken_rc>;
