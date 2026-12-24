@@ -370,6 +370,21 @@ static int mtk_timer_probe(struct platform_device *pdev)
 {
 	int (*timer_init)(struct device_node *node);
 	struct device_node *np = pdev->dev.of_node;
+	int irq;
+
+	/*
+	 * CONFIG_MTK_TIMER also builds the timer driver into the kernel, which
+	 * has already claimed the timer IRQ at timer_initcall time.  Do not
+	 * request it again from the module and fail with -EBUSY; leave the
+	 * hardware to the built-in timer.
+	 */
+	irq = platform_get_irq_optional(pdev, 0);
+	if (irq > 0 && irq_has_action(irq)) {
+		dev_dbg(&pdev->dev, "IRQ %d already handled by built-in timer\n",
+			irq);
+		return -ENODEV;
+	}
+
 	timer_init = of_device_get_match_data(&pdev->dev);
 	return timer_init(np);
 }
