@@ -631,10 +631,6 @@ int aee_rr_curr_fiq_step(void)
 
 void aee_rr_rec_exp_type(unsigned int type)
 {
-	if (!mboot_params_init_done || !mboot_params_buffer)
-		return;
-	if (!LAST_RR_VAL(exp_type) && type < 16)
-		LAST_RR_SET(exp_type, MBOOT_PARAMS_EXP_TYPE_MAGIC | type);
 }
 
 unsigned int aee_rr_curr_exp_type(void)
