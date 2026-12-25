@@ -25,6 +25,7 @@
 #define DEFAULT_DELAY_MS		10
 
 #define MT6373_RG_RSV_SWREG_H		0xa09
+#define MT6373_VBUCK4_UFS_MASK		BIT(0)
 #define MT6373_PLG_CFG_ELR1		0x3ab
 #define MT6373_ELR_MASK			0xc
 
@@ -731,9 +732,15 @@ static int mt6373_of_parse_cb(struct device_node *np,
 	return 0;
 }
 
-static bool mt6373_bypass_register(struct mt6373_regulator_info *info)
+static bool mt6373_bypass_register(const struct mt6373_regulator_info *info,
+				   bool is_vbuck4_ufs)
 {
-	return info->desc.id == MT6373_ID_VBUCK4_UFS;
+	if (info->desc.id == MT6373_ID_VBUCK4)
+		return is_vbuck4_ufs;
+	if (info->desc.id == MT6373_ID_VBUCK4_UFS)
+		return !is_vbuck4_ufs;
+
+	return false;
 }
 
 static int mt6373_regulator_probe(struct platform_device *pdev)
@@ -744,6 +751,7 @@ static int mt6373_regulator_probe(struct platform_device *pdev)
 	int i, ret;
 	unsigned int val = 0;
 	bool is_mt6373_cw = false;
+	bool is_vbuck4_ufs = false;
 
 	config.dev = pdev->dev.parent;
 	config.regmap = dev_get_regmap(pdev->dev.parent, NULL);
@@ -754,19 +762,27 @@ static int mt6373_regulator_probe(struct platform_device *pdev)
 	else if ((val & MT6373_ELR_MASK) == 0x4)
 		is_mt6373_cw = true;
 
-	/* MT6373_RG_RSV_SWREG_H for checking 6989p */
-	ret = regmap_read(config.regmap, MT6373_RG_RSV_SWREG_H, &val);
+	if (!is_mt6373_cw) {
+		/* MT6373_RG_RSV_SWREG_H bit 0 selects VBUCK4_UFS (6989p) */
+		ret = regmap_read(config.regmap, MT6373_RG_RSV_SWREG_H, &val);
+		if (ret)
+			dev_notice(&pdev->dev,
+				   "failed to read RSV_SWREG_H, ret=%d\n",
+				   ret);
+		else if (val & MT6373_VBUCK4_UFS_MASK)
+			is_vbuck4_ufs = true;
+	}
 
 	for (i = 0; i < MT6373_MAX_REGULATOR; i++) {
 		info = &mt6373_regulators[i];
-		info->irq = platform_get_irq_byname_optional(pdev, info->desc.name);
-		config.driver_data = info;
-		if (is_mt6373_cw && mt6373_bypass_register(info))
-			continue;
-		if ((info->desc.id == MT6373_ID_VBUCK4) && (val & 0x1)) {
-			dev_info(&pdev->dev, "skip registering %s\n", info->desc.name);
+		if (mt6373_bypass_register(info, is_vbuck4_ufs)) {
+			dev_info(&pdev->dev, "skip registering %s\n",
+				 info->desc.name);
 			continue;
 		}
+		info->irq = platform_get_irq_byname_optional(pdev,
+							     info->desc.name);
+		config.driver_data = info;
 
 		rdev = devm_regulator_register(&pdev->dev, &info->desc, &config);
 		if (IS_ERR(rdev)) {
