@@ -343,19 +343,20 @@ static int __ghpm_ctrl(enum ghpm_state power, enum mfg0_off_state off_state)
 	}
 
 done_unlock:
+	if (ret != GHPM_SUCCESS) {
+		if (power == GHPM_ON)
+			atomic_dec(&g_power_count);
+		else if (power == GHPM_OFF)
+			atomic_inc(&g_power_count);
+	}
+
 	gpueb_log_d(GHPM_TAG, "EXIT, power=%d, g_progress_status=%d, g_power_count=%d",
 		power, atomic_read(&g_progress_status), atomic_read(&g_power_count));
 
 	raw_spin_unlock_irqrestore(&ghpm_lock, g_pwr_irq_flags);
 
-	if (ret != GHPM_SUCCESS) {
-		/* Roll back the power reference count so a later retry can work. */
-		if (power == GHPM_ON)
-			atomic_dec(&g_power_count);
-		else if (power == GHPM_OFF)
-			atomic_inc(&g_power_count);
+	if (ret != GHPM_SUCCESS)
 		__ghpm_assert();
-	}
 
 	return ret;
 }
