@@ -1710,12 +1710,22 @@ void bm_battery_service_init(struct mtk_battery_manager *bm)
 	bm->bs_data.psy =
 	power_supply_register(
 		bm->dev, &bm->bs_data.psd, &bm->bs_data.psy_cfg);
-	if (IS_ERR(bm->bs_data.psy))
+	if (IS_ERR(bm->bs_data.psy)) {
 		pr_err("[BAT_probe] power_supply_register Battery Fail !!\n");
+		return;
+	}
 
 	psy = bm->bs_data.psy;
 	psy->tzd = thermal_tripless_zone_device_register(psy->desc->name,
 		psy, &psy_tzd_ops, NULL);
+	if (!IS_ERR(psy->tzd)) {
+		int ret = thermal_zone_device_enable(psy->tzd);
+
+		if (ret) {
+			thermal_zone_device_unregister(psy->tzd);
+			psy->tzd = ERR_PTR(ret);
+		}
+	}
 
 	bm->gm1->fixed_uisoc = 0xffff;
 	bm->batt_temp = 0;
