@@ -379,6 +379,43 @@ static ssize_t test_mode_entered_store(struct device *dev,
 }
 static const DEVICE_ATTR_RW(test_mode_entered);
 
+static void mt6379_of_platform_depopulate(void *data)
+{
+	of_platform_depopulate(data);
+}
+
+static bool mt6379_is_dual_cell_child(struct device_node *np)
+{
+	return of_device_is_compatible(np, "mediatek,mt6379-auxadc-2") ||
+	       of_device_is_compatible(np, "mediatek,mt6379-gauge-2") ||
+	       of_device_is_compatible(np, "mediatek,mt6379-lbat-service-2") ||
+	       of_device_is_compatible(np,
+				       "mediatek,mt6379-battery-oc-throttling-2");
+}
+
+static int mt6379_populate_children(struct mt6379_data *data)
+{
+	struct device *dev = data->dev;
+	struct device_node *child;
+	unsigned int val = 0;
+	int ret;
+
+	ret = regmap_read(data->regmap, MT6379_REG_CORE_CTRL0, &val);
+	if (ret || (val & MT6379_MASK_CELL_COUNT))
+		return devm_of_platform_populate(dev);
+
+	for_each_available_child_of_node(dev->of_node, child) {
+		if (!of_property_present(child, "compatible") ||
+		    mt6379_is_dual_cell_child(child))
+			continue;
+
+		of_platform_device_create(child, NULL, dev);
+	}
+
+	return devm_add_action_or_reset(dev, mt6379_of_platform_depopulate,
+					dev);
+}
+
 int mt6379_device_init(struct mt6379_data *data)
 {
 	struct device *dev = data->dev;
@@ -412,5 +449,5 @@ int mt6379_device_init(struct mt6379_data *data)
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to create test_mode attribute\n");
 
-	return devm_of_platform_populate(dev);
+	return mt6379_populate_children(data);
 }
