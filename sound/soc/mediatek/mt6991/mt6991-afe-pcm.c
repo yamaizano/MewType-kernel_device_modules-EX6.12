@@ -1860,15 +1860,21 @@ static pid_t find_process_by_name(const char *name)
 {
 	struct task_struct *task;
 	struct task_struct *thread;
+	pid_t pid = -1;
 
+	rcu_read_lock();
 	for_each_process(task) {
 		for_each_thread(task, thread) {
-			if (strcmp(thread->comm, name) == 0)
-				return task->pid;
+			if (strcmp(thread->comm, name) == 0) {
+				pid = task->pid;
+				goto out;
+			}
 		}
 	}
 
-	return -1; // Process not found
+out:
+	rcu_read_unlock();
+	return pid;
 }
 
 static void set_swcodec_vip(const struct mtk_base_afe *afe,
@@ -1876,12 +1882,15 @@ static void set_swcodec_vip(const struct mtk_base_afe *afe,
 {
 	struct task_struct *task;
 	struct task_struct *thread;
+	bool found = false;
 
 	dev_info(afe->dev, "%s(), pid %d, enable %d\n", __func__, pid, enable);
+	rcu_read_lock();
 	for_each_process(task) {
-		if ( pid != task->pid)
+		if (pid != task->pid)
 			continue;
 
+		found = true;
 		for_each_thread(task, thread) {
 			if (strcmp(thread->comm, name) != 0)
 				continue;
@@ -1893,9 +1902,11 @@ static void set_swcodec_vip(const struct mtk_base_afe *afe,
 			dev_info(afe->dev, "%s(), Found thread, %s %d\n",
 				 __func__, thread->comm, thread->pid);
 		}
-		return;
+		break;
 	}
-	dev_info(afe->dev, "%s(), can't Found process\n", __func__);
+	rcu_read_unlock();
+	if (!found)
+		dev_info(afe->dev, "%s(), can't Found process\n", __func__);
 }
 
 static int mt6991_swcodec_vip_get(struct snd_kcontrol *kcontrol,
