@@ -160,13 +160,15 @@ static unsigned int find_next_max(struct cpufreq_frequency_table *table,
 	return max;
 }
 
+static void destory_thermal_cpu(void);
+
 static int cpu_thermal_init(void)
 {
-	int cpu, ret;
+	int cpu, ret = 0;
 	struct cpufreq_policy *policy;
 	struct freq_qos_request *req;
 
-	for_each_possible_cpu(cpu) {
+	for_each_online_cpu(cpu) {
 		unsigned int i;
 		unsigned int freq;
 		struct cpufreq_device *cpufreq_dev;
@@ -176,7 +178,12 @@ static int cpu_thermal_init(void)
 		if (!policy) {
 			pr_err("%s: cpufreq policy not found for cpu%d\n",
 					__func__, cpu);
-			return -ESRCH;
+			ret = -ESRCH;
+			goto err_cleanup;
+		}
+		if (policy->cpu != cpu) {
+			cpufreq_cpu_put(policy);
+			continue;
 		}
 		printk(KERN_ERR "%s cpu=%d\n", __func__, cpu);
 
@@ -184,12 +191,17 @@ static int cpu_thermal_init(void)
 		if (!i) {
 			pr_debug("%s: CPUFreq table not found or has no valid entries\n",
 					__func__);
-			return -ENODEV;
+			cpufreq_cpu_put(policy);
+			ret = -ENODEV;
+			goto err_cleanup;
 		}
 
 		cpufreq_dev = kzalloc(sizeof(*cpufreq_dev), GFP_KERNEL);
-		if (!cpufreq_dev)
-			return -ENOMEM;
+		if (!cpufreq_dev) {
+			cpufreq_cpu_put(policy);
+			ret = -ENOMEM;
+			goto err_cleanup;
+		}
 
 		cpufreq_dev->policy = policy;
 		cpufreq_dev->qos_req = req;
@@ -201,8 +213,12 @@ static int cpu_thermal_init(void)
 		cpufreq_dev->freq_table = kmalloc_array(i,
 				sizeof(*cpufreq_dev->freq_table),
 				GFP_KERNEL);
-		if (!cpufreq_dev->freq_table)
-			return -ENOMEM;
+		if (!cpufreq_dev->freq_table) {
+			kfree(cpufreq_dev);
+			cpufreq_cpu_put(policy);
+			ret = -ENOMEM;
+			goto err_cleanup;
+		}
 
 		/* Fill freq-table in descending order of frequencies */
 		for (i = 0, freq = -1; i <= cpufreq_dev->max_level; i++) {
@@ -222,24 +238,35 @@ static int cpu_thermal_init(void)
 		if (ret < 0) {
 			pr_err("%s: Failed to add freq constraint (%d)\n", __func__,
 					ret);
-			return ret;
+			kfree(cpufreq_dev->freq_table);
+			kfree(cpufreq_dev);
+			cpufreq_cpu_put(policy);
+			goto err_cleanup;
 		}
 		mutex_lock(&cpufreq_list_lock);
 		list_add(&cpufreq_dev->node, &cpufreq_dev_list);
 		mutex_unlock(&cpufreq_list_lock);
 	}
+	return 0;
+
+err_cleanup:
+	destory_thermal_cpu();
 	return ret;
 }
 
 static void destory_thermal_cpu(void)
 {
 	struct cpufreq_device *priv, *tmp;
+
+	mutex_lock(&cpufreq_list_lock);
 	list_for_each_entry_safe(priv, tmp, &cpufreq_dev_list, node) {
 		freq_qos_remove_request(priv->qos_req);
 		list_del(&priv->node);
+		cpufreq_cpu_put(priv->policy);
 		kfree(priv->freq_table);
 		kfree(priv);
 	}
+	mutex_unlock(&cpufreq_list_lock);
 }
 
 static ssize_t
@@ -1008,16 +1035,20 @@ static void create_thermal_message_node(void)
 				} else {
 					printk(KERN_ERR "%s:can not find thermal kobj\n", __func__);
 				}
+				kernfs_put(thermal_sd);
 			} else {
 				printk(KERN_ERR "%s:can not find thermal_sd\n", __func__);
 			}
+			kernfs_put(class_sd);
 		}
 	}
 	if (!mi_thermal_dev.class && cls) {
 		mi_thermal_dev.class = cls;
 		mi_thermal_dev.dev = device_create(mi_thermal_dev.class, NULL, 'H', NULL, "thermal_message");
-		if (!mi_thermal_dev.dev) {
+		if (IS_ERR(mi_thermal_dev.dev)) {
 			pr_err("%s create device dev err\n", __func__);
+			mi_thermal_dev.dev = NULL;
+			mi_thermal_dev.class = NULL;
 			return;
 		}
 		mi_thermal_dev.attrs.attrs = mi_thermal_dev_attr_group;
@@ -1056,16 +1087,20 @@ static void create_mi_powersave_node(void)
 				} else {
 					printk(KERN_ERR "%s:can not find thermal kobj\n", __func__);
 				}
+				kernfs_put(thermal_sd);
 			} else {
 				printk(KERN_ERR "%s:can not find thermal_sd\n", __func__);
 			}
+			kernfs_put(class_sd);
 		}
 	}
 	if (!mi_powersave_dev.class && cls) {
 		mi_powersave_dev.class = cls;
 		mi_powersave_dev.dev = device_create(mi_powersave_dev.class, NULL, 'H', NULL, "power_save");
-		if (!mi_powersave_dev.dev) {
+		if (IS_ERR(mi_powersave_dev.dev)) {
 			pr_err("%s create device dev err\n", __func__);
+			mi_powersave_dev.dev = NULL;
+			mi_powersave_dev.class = NULL;
 			return;
 		}
 		mi_powersave_dev.attrs.attrs = mi_powersave_dev_attr_group;
@@ -1080,9 +1115,12 @@ static void create_mi_powersave_node(void)
 static void destroy_thermal_message_node(void)
 {
 	printk(KERN_ERR "%s:destroy_thermal_message_node", __func__);
-	sysfs_remove_group(&mi_thermal_dev.dev->kobj, &mi_thermal_dev.attrs);
-	if (NULL != mi_thermal_dev.class){
-		device_destroy(mi_thermal_dev.class,'H');
+	if (mi_thermal_dev.dev) {
+		sysfs_remove_group(&mi_thermal_dev.dev->kobj, &mi_thermal_dev.attrs);
+		mi_thermal_dev.dev = NULL;
+	}
+	if (mi_thermal_dev.class) {
+		device_destroy(mi_thermal_dev.class, 'H');
 		mi_thermal_dev.class = NULL;
 	}
 }
@@ -1090,9 +1128,12 @@ static void destroy_thermal_message_node(void)
 static void destroy_mi_powersave_node(void)
 {
 	printk(KERN_ERR "%s:destroy_mi_powersave_node", __func__);
-	sysfs_remove_group(&mi_powersave_dev.dev->kobj, &mi_powersave_dev.attrs);
-	if (NULL != mi_powersave_dev.class){
-		device_destroy(mi_powersave_dev.class,'H');
+	if (mi_powersave_dev.dev) {
+		sysfs_remove_group(&mi_powersave_dev.dev->kobj, &mi_powersave_dev.attrs);
+		mi_powersave_dev.dev = NULL;
+	}
+	if (mi_powersave_dev.class) {
+		device_destroy(mi_powersave_dev.class, 'H');
 		mi_powersave_dev.class = NULL;
 	}
 }
@@ -1100,23 +1141,29 @@ static void destroy_mi_powersave_node(void)
 #ifdef CONFIG_MI_THERMAL_MULTI_CHARGE
 static void usb_online_work(struct work_struct *work)
 {
-	sysfs_notify(&mi_thermal_dev.dev->kobj, NULL, "usb_online");
+	if (mi_thermal_dev.dev)
+		sysfs_notify(&mi_thermal_dev.dev->kobj, NULL, "usb_online");
 }
 #endif
+
+static struct delayed_work cpu_thermal_retry_work;
+
+static void cpu_thermal_init_work_fn(struct work_struct *work)
+{
+	if (cpu_thermal_init() == -ESRCH)
+		schedule_delayed_work(&cpu_thermal_retry_work,
+				      msecs_to_jiffies(500));
+}
 
 static int __init mi_thermal_interface_init(void)
 {
 	int result;
 
-	#if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
-        sm.thermal_notifier.notifier_call = screen_state_for_thermal_callback;
-	result = mi_disp_register_client(&sm.thermal_notifier);
-	if (result < 0) {
-            printk(KERN_ERR"Thermal: register screen state callback failed\n");
-	}
-	#endif
+	INIT_DELAYED_WORK(&cpu_thermal_retry_work, cpu_thermal_init_work_fn);
+#ifdef CONFIG_MI_THERMAL_MULTI_CHARGE
+	INIT_DELAYED_WORK(&mi_thermal_dev.work, usb_online_work);
+#endif
 
-	cpu_thermal_init();
 	of_parse_thermal_message();
 	create_thermal_message_node();
 
@@ -1124,28 +1171,38 @@ static int __init mi_thermal_interface_init(void)
 		printk(KERN_ERR "%s:Thermal: Can not parse mi_powersave node, return %d\n", __func__, -EINVAL);
 	create_mi_powersave_node();
 
+	if (cpu_thermal_init() == -ESRCH)
+		schedule_delayed_work(&cpu_thermal_retry_work,
+				      msecs_to_jiffies(500));
+
+#if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
+	sm.thermal_notifier.notifier_call = screen_state_for_thermal_callback;
+	result = mi_disp_register_client(&sm.thermal_notifier);
+	if (result < 0)
+		printk(KERN_ERR "Thermal: register screen state callback failed\n");
+#endif
+
 #ifdef CONFIG_MI_THERMAL_MULTI_CHARGE
-	usb_state.psy_nb.notifier_call=usb_online_callback;
-	result =  power_supply_reg_notifier(&usb_state.psy_nb);
+	usb_state.psy_nb.notifier_call = usb_online_callback;
+	result = power_supply_reg_notifier(&usb_state.psy_nb);
 	if (result < 0) {
 		pr_err("usb online notifier registration error. return: %d\n",
 			result);
 	}
-
-	INIT_DELAYED_WORK(&mi_thermal_dev.work, usb_online_work);
 #endif
 	return 0;
 }
 
 static void __exit mi_thermal_interface_exit(void)
 {
-	#ifdef CONFIG_MI_THERMAL_MULTI_CHARGE
-	if (mi_thermal_dev.dev)
+	cancel_delayed_work_sync(&cpu_thermal_retry_work);
+#ifdef CONFIG_MI_THERMAL_MULTI_CHARGE
+	power_supply_unreg_notifier(&usb_state.psy_nb);
 	cancel_delayed_work_sync(&mi_thermal_dev.work);
-	#endif
-	#if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
+#endif
+#if IS_ENABLED(CONFIG_MI_DISP_NOTIFIER)
 	mi_disp_unregister_client(&sm.thermal_notifier);
-	#endif
+#endif
 	destroy_thermal_message_node();
 	destroy_mi_powersave_node();
 	destory_thermal_cpu();
