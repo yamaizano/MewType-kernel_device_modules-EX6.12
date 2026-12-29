@@ -107,8 +107,8 @@ static void get_tx_bytes(struct thermal_info *data)
 		data->stats[i].cur_tx_bytes = 0;
 
 	rcu_read_lock();
-	for_each_net(net) {
-		for_each_netdev(net, dev) {
+	for_each_net_rcu(net) {
+		for_each_netdev_rcu(net, dev) {
 			struct rtnl_link_stats64 temp;
 			struct rtnl_link_stats64 *stats;
 			struct tput_stats *tput_stat;
