@@ -800,7 +800,7 @@ void inc_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p,
 
 void dec_nr_over_thres_running(void *data, struct rq *rq, struct task_struct *p, int flags)
 {
-	if (!core_ctl_get_policy())
+	if (!p || !core_ctl_get_policy())
 		return;
 
 	irq_log_store();
