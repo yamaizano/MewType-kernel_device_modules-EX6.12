@@ -367,7 +367,7 @@ void *mtk_vcu_get_sec_buffer(struct device *dev, struct mtk_vcu_queue *vcu_queue
 	}
 	vcu_sec_buf->attach = attach;
 
-	sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
+	sgt = dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
 	if (IS_ERR(sgt)) {
 		pr_info("map failed, detach and return\n");
 		dma_buf_detach(vcu_sec_buf->dbuf, attach);
@@ -540,7 +540,7 @@ int mtk_vcu_free_sec_buffer(struct mtk_vcu_queue *vcu_queue,
 
 				/* decrease file count */
 				//free iova here
-				dma_buf_unmap_attachment(vcu_sec_buf->attach,
+				dma_buf_unmap_attachment_unlocked(vcu_sec_buf->attach,
 					vcu_sec_buf->sgt,
 					DMA_BIDIRECTIONAL);
 
