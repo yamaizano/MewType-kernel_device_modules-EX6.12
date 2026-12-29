@@ -1256,8 +1256,10 @@ int core_ctl_force_pause_request(unsigned int cpu, bool is_pause,
 	force_paused_req = cpu_stat->force_pause_req;
 	spin_unlock_irqrestore(&core_ctl_state_lock, flags);
 
-	if (!cluster)
+	if (!cluster) {
+		cpu_hotplug_enable();
 		return -ENODEV;
+	}
 
 	if (is_pause) {
 		test_req_mask = force_paused_req | request_mask;
