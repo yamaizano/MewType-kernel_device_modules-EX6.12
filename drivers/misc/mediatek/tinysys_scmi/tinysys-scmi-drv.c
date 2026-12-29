@@ -99,15 +99,16 @@ int scmi_tinysys_notifier_fn(struct notifier_block *nb,
 	return NOTIFY_OK;
 }
 
-static struct notifier_block tinysys_nb = {
-	.notifier_call = scmi_tinysys_notifier_fn,
-};
+static struct notifier_block tinysys_nb[SCMI_TINYSYS_CB_MAX];
 
 int scmi_tinysys_event_notify(u32 feature_id, u32 notify_enable)
 {
 	struct scmi_device *sdev;
 	int ret = 0;
 	int f_id = feature_id;
+
+	if (feature_id >= SCMI_TINYSYS_CB_MAX)
+		return -EINVAL;
 
 	if (!t_info || !t_info->sdev || !t_info->ph)
 		return -ENODEV;
@@ -117,16 +118,20 @@ int scmi_tinysys_event_notify(u32 feature_id, u32 notify_enable)
 		return -ENODEV;
 
 	if (notify_enable) {
-		ret = sdev->handle->notify_ops->devm_event_notifier_register(sdev,
-			 SCMI_PROTOCOL_TINYSYS, SCMI_EVENT_TINYSYS_NOTIFIER, &f_id, &tinysys_nb);
+		tinysys_nb[feature_id].notifier_call = scmi_tinysys_notifier_fn;
+		ret = sdev->handle->notify_ops->devm_event_notifier_register(
+			sdev, SCMI_PROTOCOL_TINYSYS,
+			SCMI_EVENT_TINYSYS_NOTIFIER, &f_id,
+			&tinysys_nb[feature_id]);
 		if (ret)
-			pr_notice("scmi register_event_notifier f_id:%d ret:%d\n", f_id, ret);
-
+			pr_notice("scmi register_event_notifier f_id:%d ret:%d\n",
+				  f_id, ret);
 	} else {
-		ret = sdev->handle->notify_ops->devm_event_notifier_unregister(sdev,
-			 &tinysys_nb);
+		ret = sdev->handle->notify_ops->devm_event_notifier_unregister(
+			sdev, &tinysys_nb[feature_id]);
 		if (ret)
-			pr_notice("scmi unregister_event_notifier f_id:%d ret:%d\n", f_id, ret);
+			pr_notice("scmi unregister_event_notifier f_id:%d ret:%d\n",
+				  f_id, ret);
 	}
 
 	return ret;
