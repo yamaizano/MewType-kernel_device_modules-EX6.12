@@ -447,6 +447,8 @@ int mtk_ipi_send(struct mtk_ipi_device *ipidev, int ipi_id,
 		if (mutex_is_locked(&pin->mutex_send)) {
 			pr_err_ratelimited("Error: IPI '%s' has been used in WAIT mode\n",
 				ipidev->table[ipi_id].rpchan->info.name);
+			if (ipidev->post_cb)
+				ipidev->post_cb(ipidev->prdata);
 			return IPI_PIN_BUSY;
 		}
 		spin_lock_irqsave(&pin->pin_lock, flags);
@@ -456,6 +458,8 @@ int mtk_ipi_send(struct mtk_ipi_device *ipidev, int ipi_id,
 			pr_err_ratelimited("IPI Error: %s pin# %d, atomic=%d, interrupt=%ld, irq disabled=%d\n",
 				ipidev->name, ipi_id, preempt_count(),
 				in_interrupt(), irqs_disabled());
+			if (ipidev->post_cb)
+				ipidev->post_cb(ipidev->prdata);
 			return IPI_DEV_ILLEGAL;
 		}
 		mutex_lock(&pin->mutex_send);
@@ -573,6 +577,8 @@ int mtk_ipi_send_compl(struct mtk_ipi_device *ipidev, int ipi_id,
 		if (mutex_is_locked(&pin_s->mutex_send)) {
 			pr_err_ratelimited("Error: IPI '%s' has been used in WAIT mode\n",
 				ipidev->table[ipi_id].rpchan->info.name);
+			if (ipidev->post_cb)
+				ipidev->post_cb(ipidev->prdata);
 			return IPI_PIN_BUSY;
 		}
 		spin_lock_irqsave(&pin_s->pin_lock, flags);
@@ -582,6 +588,8 @@ int mtk_ipi_send_compl(struct mtk_ipi_device *ipidev, int ipi_id,
 			pr_err_ratelimited("IPI Error: %s pin# %d, atomic=%d, interrupt=%ld, irq disabled=%d\n",
 				ipidev->name, ipi_id, preempt_count(),
 				in_interrupt(), irqs_disabled());
+			if (ipidev->post_cb)
+				ipidev->post_cb(ipidev->prdata);
 			return IPI_DEV_ILLEGAL;
 		}
 		mutex_lock(&pin_s->mutex_send);
