@@ -585,6 +585,9 @@ void flt_rvh_enqueue_task(void *data, struct rq *rq,
 	if (unlikely(flt_get_mode() == FLT_MODE_0))
 		return;
 
+	if (p->se.sched_delayed && !(flags & ENQUEUE_DELAYED))
+		return;
+
 	lockdep_assert_rq_held(rq);
 
 	if (task_cpu(p) != cpu_of(rq))
