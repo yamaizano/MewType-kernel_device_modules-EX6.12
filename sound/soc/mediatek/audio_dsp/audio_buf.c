@@ -647,14 +647,13 @@ void ringbuf_copyto_user_linear(struct iov_iter *buf, struct RingBuf *RingBuf1,
 				RingBuf1->pRead -= RingBuf1->bufLen;
 		} else {
 			ret = copy_to_iter(RingBuf1->pRead, r2e, buf);
-			if (ret != count)
+			if (ret != r2e)
 				AUD_LOG_D("%s copy_to_iter fail line %d\n",
 					  __func__, __LINE__);
-			ret = copy_to_iter(
-					   RingBuf1->pBufBase,
-					   count - r2e, buf + r2e);
-			if (ret != count)
-				AUD_LOG_D("%s copy_to_user fail line %d\n",
+			ret = copy_to_iter(RingBuf1->pBufBase,
+					   count - r2e, buf);
+			if (ret != count - r2e)
+				AUD_LOG_D("%s copy_to_iter fail line %d\n",
 					  __func__, __LINE__);
 			RingBuf1->pRead = RingBuf1->pBufBase + count - r2e;
 		}
