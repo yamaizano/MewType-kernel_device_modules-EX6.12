@@ -930,7 +930,8 @@ static int mtk_jpeg_qbuf(struct file *file, void *priv, struct v4l2_buffer *buf)
 	}
 
 	vq = v4l2_m2m_get_vq(fh->m2m_ctx, buf->type);
-	if (buf->index >= vq->max_num_buffers) {
+	vb = vb2_get_buffer(vq, buf->index);
+	if (!vb) {
 		pr_info("%s %d buf num is over %d\n", __func__, __LINE__, buf->index);
 		return -EINVAL;
 	}
@@ -941,7 +942,6 @@ static int mtk_jpeg_qbuf(struct file *file, void *priv, struct v4l2_buffer *buf)
 	}
 
 	if (strcmp((const char *)jpeg->variant->dev_name, "mtk-jpeg-dec") == 0) {
-		vb = vq->bufs[buf->index];
 		jpeg_src_buf = mtk_jpeg_vb2_to_srcbuf(vb);
 		if (IS_ERR_OR_NULL(jpeg_src_buf))
 			pr_info("%s %d jpeg_src_buf null\n", __func__, __LINE__);
