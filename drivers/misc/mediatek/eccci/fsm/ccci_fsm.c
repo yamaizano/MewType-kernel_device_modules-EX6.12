@@ -318,8 +318,8 @@ int fsm_append_event(struct ccci_fsm_ctl *ctl, enum CCCI_FSM_EVENT event_id,
 		atomic_set(&(ctl->fs_ongoing), 0);
 		return 0;
 	}
-	event = kmalloc(sizeof(struct ccci_fsm_event) + length,
-		in_interrupt() ? GFP_ATOMIC : GFP_KERNEL);
+	event = kmalloc(struct_size(event, data, length),
+			in_interrupt() ? GFP_ATOMIC : GFP_KERNEL);
 	if (!event) {
 		CCCI_ERROR_LOG(0, FSM,
 			"fail to alloc event%d\n", event_id);
