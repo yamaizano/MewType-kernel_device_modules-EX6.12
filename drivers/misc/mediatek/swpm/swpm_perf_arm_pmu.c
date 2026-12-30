@@ -374,13 +374,64 @@ static void dummy_handler(struct perf_event *event, struct perf_sample_data *dat
 	 */
 }
 
+static int swpm_dsu_pmu_resolve_type(void)
+{
+	struct perf_event_attr probe_attr = dsu_cycle_event_attr;
+	struct perf_event *event;
+	u32 type;
+
+	probe_attr.disabled = 1;
+
+	if (probe_attr.type >= PERF_TYPE_MAX) {
+		event = perf_event_create_kernel_counter(&probe_attr, 0, NULL,
+							 dummy_handler, NULL);
+		if (!IS_ERR(event)) {
+			bool match = event->pmu && event->pmu->name &&
+				     !strncmp(event->pmu->name, "arm_dsu", 7);
+
+			perf_event_release_kernel(event);
+			if (match)
+				return 0;
+		}
+	}
+
+	for (type = PERF_TYPE_MAX; type < 64; type++) {
+		bool match;
+
+		if (type == dsu_cycle_event_attr.type)
+			continue;
+		probe_attr.type = type;
+		event = perf_event_create_kernel_counter(&probe_attr, 0, NULL,
+							 dummy_handler, NULL);
+		if (IS_ERR(event))
+			continue;
+		match = event->pmu && event->pmu->name &&
+			!strncmp(event->pmu->name, "arm_dsu", 7);
+		perf_event_release_kernel(event);
+		if (match) {
+			pmu_dsu_type = type;
+			dsu_cycle_event_attr.type = type;
+			return 0;
+		}
+	}
+
+	return -ENOENT;
+}
+
 static int swpm_dsu_pmu_enable(int enable)
 {
 	struct perf_event *event;
 	struct perf_event *c_event = dsu_cycle_events;
+	int ret;
 
 	if (enable) {
 		if (!c_event) {
+			ret = swpm_dsu_pmu_resolve_type();
+			if (ret) {
+				pr_debug("resolve arm_dsu pmu type error (%d)\n",
+					 ret);
+				return ret;
+			}
 			event = perf_event_create_kernel_counter(
 				&dsu_cycle_event_attr, 0, NULL, dummy_handler, NULL);
 			if (IS_ERR(event)) {
