@@ -294,7 +294,7 @@ static int foursemi_parse_chipid(struct foursemi *foursemi)
 		usleep_range(2000, 3000);
 	}
 
-	return -EINVAL;
+	return -ENODEV;
 }
 
 static int foursemi_get_gpio_from_dt(struct foursemi *foursemi, struct device *dev, struct device_node *np)
