@@ -95,6 +95,7 @@ int audio_ipi_dma_alloc_region(const uint8_t task,
 
 int audio_ipi_dma_free_region(const uint8_t task);
 int audio_ipi_dma_free_region_all_task(uint32_t dsp_id);
+bool audio_ipi_dma_region_is_alloc(const uint8_t task);
 
 
 

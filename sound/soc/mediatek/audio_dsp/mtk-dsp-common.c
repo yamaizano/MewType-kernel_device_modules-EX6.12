@@ -691,15 +691,16 @@ int mtk_get_ipi_buf_scene_adsp(void)
 		return task_scene;
 
 	if (get_task_attr(AUDIO_TASK_CALL_FINAL_ID,
-			  ADSP_TASK_ATTR_RUNTIME) > 0)
+			  ADSP_TASK_ATTR_RUNTIME) > 0 &&
+	    audio_ipi_dma_region_is_alloc(TASK_SCENE_CALL_FINAL))
 		task_scene = TASK_SCENE_CALL_FINAL;
 	else if (get_task_attr(AUDIO_TASK_PLAYBACK_ID,
-			       ADSP_TASK_ATTR_RUNTIME) > 0)
+			       ADSP_TASK_ATTR_RUNTIME) > 0 &&
+		 audio_ipi_dma_region_is_alloc(TASK_SCENE_AUDPLAYBACK))
 		task_scene = TASK_SCENE_AUDPLAYBACK;
-	else {
-		pr_info("%s(), callfinal and playback are not enable\n",
-			__func__);
-	}
+	else
+		pr_debug("%s(), callfinal and playback are not enable\n",
+			 __func__);
 
 	return task_scene;
 }

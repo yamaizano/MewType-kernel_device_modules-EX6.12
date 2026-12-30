@@ -4,6 +4,7 @@
 
 #include <audio_ipi_dma.h>
 
+#include <linux/export.h>
 #include <linux/string.h>
 #include <linux/io.h>
 #include <linux/genalloc.h>
@@ -1115,6 +1116,21 @@ static int audio_region_drop(uint32_t dsp_id,
 	return 0;
 }
 
+
+bool audio_ipi_dma_region_is_alloc(const uint8_t task)
+{
+	bool alloc;
+
+	if (task >= TASK_SCENE_SIZE)
+		return false;
+
+	mutex_lock(&region_lock);
+	alloc = g_region_reg_flag[task];
+	mutex_unlock(&region_lock);
+
+	return alloc;
+}
+EXPORT_SYMBOL_GPL(audio_ipi_dma_region_is_alloc);
 
 int audio_ipi_dma_write_region(const uint8_t task,
 			       const void *data_buf,
