@@ -2682,7 +2682,7 @@ static int mt6991_mt6681_dev_probe(struct platform_device *pdev)
 			if (ret < 0) {
 				dev_info(&pdev->dev,
 					"Speaker Codec get_dai_link fail: %d\n", ret);
-				return -EINVAL;
+				return ret;
 			}
 		} else if (!strcmp(dai_link->name, "Speaker Codec Ref")) {
 			ret = snd_soc_of_get_dai_link_codecs(
@@ -2690,7 +2690,7 @@ static int mt6991_mt6681_dev_probe(struct platform_device *pdev)
 			if (ret < 0) {
 				dev_info(&pdev->dev,
 					"Speaker Codec Ref get_dai_link fail: %d\n", ret);
-				return -EINVAL;
+				return ret;
 			}
 		}
 	}
