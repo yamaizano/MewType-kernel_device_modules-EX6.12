@@ -9461,11 +9461,11 @@ static int mtk_charger_probe(struct platform_device *pdev)
 	info->polling_interval = CHARGING_INTERVAL;
 	mtk_charger_init_timer(info);
 #ifdef CONFIG_PM
+	info->pm_notifier.notifier_call = charger_pm_event;
 	if (register_pm_notifier(&info->pm_notifier)) {
 		chr_err("%s: register pm failed\n", __func__);
 		return -ENODEV;
 	}
-	info->pm_notifier.notifier_call = charger_pm_event;
 #endif /* CONFIG_PM */
 	srcu_init_notifier_head(&info->evt_nh);
 	mtk_charger_setup_files(pdev);
