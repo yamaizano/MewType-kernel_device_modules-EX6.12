@@ -162,8 +162,13 @@ static void qos_dram_init(struct device *dev)
 	if (!dev)
 		return;
 	net_icc_path = of_icc_get(dev, "icc-mdspd-bw");
-	if (!net_icc_path)
+	if (IS_ERR(net_icc_path)) {
+		pr_info("ccci: spd: Get icc-mdspd-bw path fail: %ld\n",
+			PTR_ERR(net_icc_path));
+		net_icc_path = NULL;
+	} else if (!net_icc_path) {
 		pr_info("ccci: spd: Get icc-mdspd-bw path fail\n");
+	}
 	np_node = dev->of_node;
 	if (!np_node) {
 		pr_info("ccci: spd: No md driver in dtsi\n");
