@@ -14,6 +14,6 @@ struct platform_device;
 #define WITH_SSHEAP_PROC 1
 
 int ssheap_init(struct platform_device *pdev);
-int ssheap_exit(struct platform_device *pdev);
+void ssheap_exit(struct platform_device *pdev);
 
 #endif

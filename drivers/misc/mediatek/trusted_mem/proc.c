@@ -344,8 +344,10 @@ static int trusted_mem_init(struct platform_device *pdev)
 static void trusted_mem_exit(struct platform_device *pdev)
 {
 #if WITH_SSHEAP_PROC
-	if (strncmp(dev_name(&pdev->dev), "ssheap", 6) == 0)
+	if (strncmp(dev_name(&pdev->dev), "ssheap", 6) == 0) {
+		ssheap_exit(pdev);
 		return;
+	}
 #endif
 
 #ifdef MTEE_DEVICES_SUPPORT
