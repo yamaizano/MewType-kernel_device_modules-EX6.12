@@ -341,7 +341,8 @@ done:
 	}
 
 	if (NAPI_GRO_CB(skb)->free)
-		kfree_skb_partial(skb, true);
+		kfree_skb_partial(skb, NAPI_GRO_CB(skb)->free ==
+				  NAPI_GRO_FREE_STOLEN_HEAD);
 	else
 		NAPI_GRO_CB(skb)->same_flow = 1;
 
