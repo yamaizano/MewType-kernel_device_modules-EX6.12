@@ -131,6 +131,9 @@ static int fuelgauge_strategy_get_rm(struct strategy_fg *fg);
 
 static bool battery_get_psy(struct strategy_fg *fg)
 {
+	if (fg->batt_psy)
+		return true;
+
 	fg->batt_psy = power_supply_get_by_name("battery");
 	if (!fg->batt_psy)
 		return false;
@@ -1112,7 +1115,12 @@ static int strategy_fg_probe(struct platform_device *pdev)
 
 static void strategy_fg_remove(struct platform_device *pdev)
 {
-	return;
+	struct strategy_fg *fg = platform_get_drvdata(pdev);
+
+	if (fg && fg->batt_psy) {
+		power_supply_put(fg->batt_psy);
+		fg->batt_psy = NULL;
+	}
 }
 
 static int strategy_fg_suspend(struct platform_device *pdev, pm_message_t state)

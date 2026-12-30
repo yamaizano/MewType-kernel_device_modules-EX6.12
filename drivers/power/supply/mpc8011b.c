@@ -1233,6 +1233,9 @@ static int fg_set_shutdown_mode(struct bq_fg_chip *bq)
 
 static bool battery_get_psy(struct bq_fg_chip *bq)
 {
+	if (bq->batt_psy)
+		return true;
+
 	bq->batt_psy = power_supply_get_by_name("battery");
 	if (!bq->batt_psy)
 		return false;
@@ -4490,6 +4493,10 @@ static void fg_remove(struct i2c_client *client)
 {
 	struct bq_fg_chip *bq = i2c_get_clientdata(client);
 
+	if (bq->batt_psy) {
+		power_supply_put(bq->batt_psy);
+		bq->batt_psy = NULL;
+	}
 	power_supply_unregister(bq->fg_psy);
 	mutex_destroy(&bq->data_lock);
 	mutex_destroy(&bq->i2c_rw_lock);
