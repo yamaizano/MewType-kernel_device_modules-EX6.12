@@ -9414,12 +9414,25 @@ static int mtk_charger_probe(struct platform_device *pdev)
 		struct device_node *bm_np;
 
 		bm_np = of_find_compatible_node(NULL, NULL,
-							"mediatek,battery manager");
+						"mediatek,battery manager");
 		if (bm_np) {
+			bool wait_bm = false;
+
+			if (of_device_is_available(bm_np)) {
+				struct device_node *gauge_np;
+
+				gauge_np = of_parse_phandle(bm_np, "gauge1", 0);
+				if (gauge_np) {
+					wait_bm = of_device_is_available(gauge_np);
+					of_node_put(gauge_np);
+				}
+			}
 			of_node_put(bm_np);
-			chr_debug("%s: battery manager not ready, defer\n",
-				  __func__);
-			return -EPROBE_DEFER;
+			if (wait_bm) {
+				chr_debug("%s: battery manager not ready, defer\n",
+					  __func__);
+				return -EPROBE_DEFER;
+			}
 		}
 		info->smart_chg = devm_kcalloc(&pdev->dev,
 					      SMART_CHG_FEATURE_MAX_NUM + 1,

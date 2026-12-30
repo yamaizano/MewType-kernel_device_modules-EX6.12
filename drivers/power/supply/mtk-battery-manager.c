@@ -2076,7 +2076,19 @@ static int mtk_bm_probe(struct platform_device *pdev)
 	psy = devm_power_supply_get_by_phandle(&pdev->dev,
 								 "gauge1");
 
-	if (psy == NULL || IS_ERR(psy)) {
+	if (!psy) {
+		struct device_node *gauge_np;
+
+		gauge_np = of_parse_phandle(pdev->dev.of_node, "gauge1", 0);
+		if (gauge_np) {
+			bool avail = of_device_is_available(gauge_np);
+
+			of_node_put(gauge_np);
+			if (avail)
+				return -EPROBE_DEFER;
+		}
+		pr_err("[%s]can not get gauge1 psy\n", __func__);
+	} else if (IS_ERR(psy)) {
 		pr_err("[%s]can not get gauge1 psy\n", __func__);
 	} else {
 		gauge = (struct mtk_gauge *)power_supply_get_drvdata(psy);
