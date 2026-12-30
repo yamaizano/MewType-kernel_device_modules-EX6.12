@@ -335,8 +335,11 @@ static int ps5170_set_conf(struct ps5170 *ps, u8 new_conf)
 		mdelay(20);
 	}
 	ret = ps5170_init(ps);
-	if (ret < 0)
+	if (ret < 0) {
+		if (ps->orientation == TYPEC_ORIENTATION_NONE)
+			ps5170_smc_request(ps, REDRIVER_DISABLE);
 		return ret;
+	}
 	mdelay(20);
 
 	ps->pin_assign = new_conf;
