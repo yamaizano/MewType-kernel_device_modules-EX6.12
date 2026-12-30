@@ -1583,7 +1583,7 @@ static int sys_comp_init(struct device *dev, struct mml_sys *sys,
 #else
 	of_property_for_each_u32(node, "dbg-reg-offsets", prop, p, value) {
 #endif
-		if (i > MML_MAX_SYS_DBG_REGS) {
+		if (i >= MML_MAX_SYS_DBG_REGS) {
 			dev_err(dev, "no dbg-reg-offsets or out of size in component %s: %d\n",
 				node->full_name, i);
 				return -EINVAL;
@@ -1595,7 +1595,7 @@ static int sys_comp_init(struct device *dev, struct mml_sys *sys,
 
 	i = 0;
 	of_property_for_each_string(node, "dbg-reg-names", prop, name) {
-		if (i > sys->dbg_reg_cnt) {
+		if (i >= sys->dbg_reg_cnt) {
 			dev_err(dev, "dbg-reg-names size over offsets size %s: %d\n",
 				node->full_name, i);
 				return -EINVAL;
