@@ -216,6 +216,7 @@ static int scmi_tinysys_probe(struct scmi_device *sdev)
 {
 	struct device *dev = &sdev->dev;
 	const struct scmi_handle *handle = sdev->handle;
+	const struct scmi_tinysys_proto_ops *ops;
 	struct scmi_protocol_handle *ph;
 	struct scmi_tinysys_info_st *info;
 	int ret;
@@ -227,9 +228,9 @@ static int scmi_tinysys_probe(struct scmi_device *sdev)
 	if (ret && ret != -EBUSY)
 		return ret;
 
-	tinysys_ops = handle->devm_protocol_get(sdev, SCMI_PROTOCOL_TINYSYS, &ph);
-	if (IS_ERR(tinysys_ops))
-		return PTR_ERR(tinysys_ops);
+	ops = handle->devm_protocol_get(sdev, SCMI_PROTOCOL_TINYSYS, &ph);
+	if (IS_ERR(ops))
+		return PTR_ERR(ops);
 
 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
 	if (!info)
@@ -237,6 +238,7 @@ static int scmi_tinysys_probe(struct scmi_device *sdev)
 
 	info->sdev = sdev;
 	info->ph = ph;
+	tinysys_ops = ops;
 	/* Publish info only after sdev and ph are initialized */
 	smp_wmb();
 	t_info = info;
