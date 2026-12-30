@@ -471,15 +471,23 @@ static int _mtk_oddmr_load_param(struct mtk_drm_oddmr_param *param)
 				tmp_size = mtk_oddmr_parse_od_table_basic_info(table_idx, p);
 			} else if (sub_head_id == OD_TABLE_GAIN_TABLE &&
 					data_type_id == ODDMR_OD_TABLE) {
-				/* p is now pointing to sub data_body */
-				uint32_t counts_fps = *(uint32_t *)p;
-				uint32_t counts_bl = *(uint32_t *)(p + 4);
+				uint32_t counts_fps;
+				uint32_t counts_bl;
 				uint64_t expect_size;
 
+				if (tmp_size < 8) {
+					DDPINFO("%s:%d, table%d 0x%x size error, size %d\n",
+						__func__, __LINE__, table_idx,
+						sub_head_id, tmp_size);
+					ret = -EFAULT;
+					goto fail;
+				}
+				counts_fps = *(uint32_t *)p;
+				counts_bl = *(uint32_t *)(p + 4);
 				expect_size = 8ULL + (uint64_t)counts_fps * 4 +
 					(uint64_t)counts_bl * 4 +
 					(uint64_t)counts_fps * counts_bl;
-				if (tmp_size < 8 || expect_size != tmp_size) {
+				if (expect_size != tmp_size) {
 					DDPINFO("%s:%d, table%d 0x%x size error,",
 						__func__, __LINE__, table_idx, sub_head_id);
 					DDPINFO("size %d,fps_cnt %d dbv_cnt %d\n",
