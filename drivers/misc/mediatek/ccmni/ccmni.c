@@ -1509,8 +1509,11 @@ static int ccmni_rx_callback(unsigned int ccmni_idx, struct sk_buff *skb,
 		} else {
 			/* tethering offload scene, small packets skip GRO,*/
 			/* and flush previous GROed packets, */
-			if (gro_if == 2)
+			if (gro_if == 2) {
+				spin_lock_bh(ccmni->spinlock);
 				napi_gro_list_flush(ccmni);
+				spin_unlock_bh(ccmni->spinlock);
+			}
 
 			/* non-tethering scene, just deliver it to stack */
 			netif_rx(skb);
