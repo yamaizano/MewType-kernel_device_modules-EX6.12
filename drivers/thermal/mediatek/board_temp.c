@@ -353,14 +353,18 @@ static int board_ntc_probe(struct platform_device *pdev)
 	ntc_info->data_reg = tia_reg;
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
-	tia_reg = devm_ioremap_resource(&pdev->dev, res);
-	if (!IS_ERR(tia_reg))
-		ntc_info->en_reg = tia_reg;
+	if (res) {
+		tia_reg = devm_ioremap_resource(&pdev->dev, res);
+		if (!IS_ERR(tia_reg))
+			ntc_info->en_reg = tia_reg;
+	}
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 2);
-	tia_reg = devm_ioremap_resource(&pdev->dev, res);
-	if (!IS_ERR(tia_reg))
-		ntc_info->dbg_reg = tia_reg;
+	if (res) {
+		tia_reg = devm_ioremap_resource(&pdev->dev, res);
+		if (!IS_ERR(tia_reg))
+			ntc_info->dbg_reg = tia_reg;
+	}
 
 	tz_dev = devm_thermal_of_zone_register(
 			&pdev->dev, 0, ntc_info, &board_ntc_ops);
