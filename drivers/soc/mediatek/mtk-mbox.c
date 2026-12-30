@@ -75,13 +75,15 @@ int mtk_mbox_write_hd(struct mtk_mbox_device *mbdev, unsigned int mbox,
 	base = minfo->base;
 	if (!base)
 		return MBOX_PLT_ERR;
-	slot_ofs = slot * MBOX_SLOT_SIZE;
 	size = minfo->slot;
+	if (slot >= size)
+		return MBOX_WRITE_SZ_ERR;
+	slot_ofs = slot * MBOX_SLOT_SIZE;
 	ipimsg = (struct mtk_ipi_msg *)msg;
 	len = ipimsg->ipihd.len;
 
-	if (slot_ofs + sizeof(struct mtk_ipi_msg_hd) + len
-		> (u64)size * MBOX_SLOT_SIZE)
+	if ((u64)slot_ofs + sizeof(struct mtk_ipi_msg_hd) + len >
+	    (u64)size * MBOX_SLOT_SIZE)
 		return MBOX_WRITE_SZ_ERR;
 
 	spin_lock_irqsave(&mbdev->info_table[mbox].mbox_lock, flags);
@@ -134,12 +136,17 @@ int mtk_mbox_read_hd(struct mtk_mbox_device *mbdev, unsigned int mbox,
 	base = minfo->base;
 	if (!base)
 		return MBOX_PLT_ERR;
-	slot_ofs = slot * MBOX_SLOT_SIZE;
 	size = minfo->slot;
-	ipihd = (struct mtk_ipi_msg_hd *)(base + slot_ofs);
+	if (slot >= size)
+		return MBOX_READ_SZ_ERR;
+	slot_ofs = slot * MBOX_SLOT_SIZE;
+	if ((u64)slot_ofs + sizeof(struct mtk_ipi_msg_hd) >
+	    (u64)size * MBOX_SLOT_SIZE)
+		return MBOX_READ_SZ_ERR;
 
-	if ((slot_ofs + sizeof(struct mtk_ipi_msg_hd) + ipihd->len)
-		> size * MBOX_SLOT_SIZE)
+	ipihd = (struct mtk_ipi_msg_hd *)(base + slot_ofs);
+	if ((u64)slot_ofs + sizeof(struct mtk_ipi_msg_hd) + ipihd->len >
+	    (u64)size * MBOX_SLOT_SIZE)
 		return MBOX_READ_SZ_ERR;
 
 	spin_lock_irqsave(&mbdev->info_table[mbox].mbox_lock, flags);
@@ -315,7 +322,7 @@ unsigned int mtk_mbox_check_send_irq(struct mtk_mbox_device *mbdev,
 	if (!mbdev || !mbdev->info_table)
 		return 0;
 
-	if (mbox >= mbdev->count)
+	if (mbox >= mbdev->count || pin_index >= BITS_PER_TYPE(unsigned int))
 		return 0;
 
 	minfo = &(mbdev->info_table[mbox]);
@@ -714,6 +721,8 @@ skip:
 	for (i = 0; i < mbdev->recv_count; i++) {
 		pin_recv = &(mbdev->pin_recv_table[i]);
 		if (pin_recv->mbox != mbox)
+			continue;
+		if (pin_recv->pin_index >= BITS_PER_TYPE(unsigned int))
 			continue;
 		/*recv irq trigger*/
 		if (((0x1 << pin_recv->pin_index) & irq_status) > 0x0) {
