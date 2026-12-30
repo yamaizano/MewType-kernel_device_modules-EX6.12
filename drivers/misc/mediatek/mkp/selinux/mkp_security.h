@@ -17,25 +17,20 @@
 #include "mkp_policycap.h"
 
 
-struct selinux_avc;
 struct selinux_policy;
 
 struct selinux_state {
-#if IS_ENABLED(CONFIG_SECURITY_SELINUX_DISABLE)
-	bool disabled;
-#endif
 #if IS_ENABLED(CONFIG_SECURITY_SELINUX_DEVELOP)
 	bool enforcing;
 #endif
-	bool checkreqprot;
 	bool initialized;
 	bool policycap[__POLICYDB_CAPABILITY_MAX];
 	bool android_netlink_route;
+	bool android_netlink_getneigh;
 
 	struct page *status_page;
 	struct mutex status_lock;
 
-	struct selinux_avc *avc;
 	struct selinux_policy __rcu *policy;
 	struct mutex policy_mutex;
 } __randomize_layout;

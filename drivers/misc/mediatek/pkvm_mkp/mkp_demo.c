@@ -58,7 +58,6 @@ int avc_array_sz __ro_after_init;
 int cred_array_sz __ro_after_init;
 int rem;
 static bool g_initialized;
-static struct selinux_avc *g_avc;
 static struct selinux_policy __rcu *g_policy;
 const struct selinux_state *g_selinux_state;
 
@@ -684,7 +683,6 @@ static void probe_android_rvh_selinux_is_initialized(void *ignore,
 	const struct selinux_state *state)
 {
 	g_initialized = state->initialized;
-	g_avc = state->avc;
 	g_policy = state->policy;
 	g_selinux_state = state;
 
@@ -708,18 +706,15 @@ static void check_selinux_state(struct ratelimit_state *rs)
 		return;
 	if (g_selinux_state &&
 		(g_selinux_state->initialized != g_initialized ||
-		g_selinux_state->avc != g_avc ||
 		g_selinux_state->policy != g_policy)) {
 		MKP_ERR("%s:%d: selinux_state is not matched\n", __func__, __LINE__);
 #if IS_ENABLED(CONFIG_MTK_VM_DEBUG)
-		MKP_ERR("CURRENT-%16lx:%16lx:%16lx\n",
-				(unsigned long)g_selinux_state->initialized,
-				(unsigned long)g_selinux_state->avc,
-				(unsigned long)g_selinux_state->policy);
-		MKP_ERR("@EXPECT-%16lx:%16lx:%16lx\n",
-				(unsigned long)g_initialized,
-				(unsigned long)g_avc,
-				(unsigned long)g_policy);
+		MKP_ERR("CURRENT-%16lx:%16lx\n",
+			(unsigned long)g_selinux_state->initialized,
+			(unsigned long)g_selinux_state->policy);
+		MKP_ERR("@EXPECT-%16lx:%16lx\n",
+			(unsigned long)g_initialized,
+			(unsigned long)g_policy);
 #endif
 		handle_mkp_err_action(MKP_POLICY_SELINUX_STATE);
 	}
