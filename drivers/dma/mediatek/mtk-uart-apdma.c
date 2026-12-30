@@ -1357,7 +1357,6 @@ static void mtk_uart_apdma_synchronize(struct dma_chan *chan)
 
 	if (!chan)
 		return;
-	dump_stack();
 	c = to_mtk_uart_apdma_chan(chan);
 	if (!c)
 		return ;
