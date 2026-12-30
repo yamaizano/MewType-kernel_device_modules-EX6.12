@@ -66,13 +66,12 @@ static unsigned int *mb_km;
 static u8 *mb_ktt;
 static u16 *mb_kti;
 
-static void *mb_abt_addr(void)
+static void *mb_abt_addr(void *ssa, unsigned long limit)
 {
-	void *ssa = (void *)(KV);
 	void *pos;
 	u8 abt[SM_SIZE];
 	int i;
-	u32 s_left;
+	unsigned long s_left;
 
 	for (i = 0; i < SM_SIZE; i++) {
 		if (i & 0x1)
@@ -81,98 +80,165 @@ static void *mb_abt_addr(void)
 			abt[i] = 0x61 + i / 2;
 	}
 
+	if ((unsigned long)ssa >= limit)
+		return NULL;
+
 	pos = ssa;
-	s_left = S_MAX;
-	while ((u64)pos < (u64)(ssa + S_MAX)) {
+	s_left = limit - (unsigned long)pos;
+	while ((unsigned long)pos < limit) {
 		pos = memchr(pos, 'a', s_left);
 
 		if (!pos) {
-			pr_info("fail at: 0x%lx @ 0x%x\n", ssa, s_left);
+			pr_info("fail at: 0x%lx @ 0x%lx\n",
+				(unsigned long)ssa, s_left);
 			return NULL;
 		}
-		s_left = ssa + S_MAX - pos;
+		s_left = limit - (unsigned long)pos;
+		if (s_left < sizeof(abt))
+			return NULL;
 
 		if (!memcmp(pos, (const void *)abt, sizeof(abt)))
 			return pos;
 
-		pos += 1;
+		pos = (char *)pos + 1;
+		s_left--;
 	}
 
-	pr_info("fail at end: 0x%lx @ 0x%x\n", ssa, s_left);
+	pr_info("fail at end: 0x%lx @ 0x%lx\n", (unsigned long)ssa, s_left);
 	return NULL;
 }
 
-static unsigned long *mb_krb_addr(void)
+static bool mb_find_names_table(unsigned long kimage, unsigned int cand,
+				u8 *ktt, unsigned int **out_kns,
+				u8 **out_kn, unsigned int **out_km)
 {
-	void *abt_addr = mb_abt_addr();
-	unsigned long *ssa;
-	int i;
+	unsigned int markers_cnt = (cand + 255) / 256;
+	unsigned long km_bytes = round_up(markers_cnt * sizeof(unsigned int), 8);
+	unsigned int *km;
+	unsigned int last_off, rem;
+	unsigned long scan_start, scan_min, cur;
 
-	if (!abt_addr)
-		return NULL;
+	if (!cand || (unsigned long)ktt < kimage + km_bytes)
+		return false;
 
-	ssa = (unsigned long *)round_up((unsigned long)abt_addr, 8);
+	km = (unsigned int *)(ktt - km_bytes);
+	if (km[0] != 0 || (markers_cnt > 1 && km[1] == 0))
+		return false;
 
-	for (i = 0; i < SZ_1M ; i++) {
-		if (*ssa == KV)
-			return ssa;
-		ssa--;
+	last_off = km[markers_cnt - 1];
+	rem = cand - (markers_cnt - 1) * 256;
+	if ((unsigned long)km < kimage + last_off + 8)
+		return false;
+
+	scan_start = round_down((unsigned long)km - last_off, 8);
+	scan_min = kimage + 8;
+	if (scan_start > scan_min + SZ_128K)
+		scan_min = scan_start - SZ_128K;
+
+	for (cur = scan_start; cur >= scan_min; cur -= 8) {
+		const u8 *p;
+		unsigned int j;
+
+		if (*(unsigned int *)(cur - 8) != cand)
+			continue;
+
+		p = (const u8 *)cur + last_off;
+		for (j = 0; j < rem && p < (const u8 *)km; j++) {
+			unsigned int len = *p++;
+
+			if (len & 0x80) {
+				if (p >= (const u8 *)km)
+					break;
+				len = (len & 0x7F) | (*p++ << 7);
+			}
+			p += len;
+		}
+		if (j == rem && round_up((unsigned long)p, 8) == (unsigned long)km) {
+			*out_kns = (unsigned int *)(cur - 8);
+			*out_kn = (u8 *)cur;
+			*out_km = km;
+			return true;
+		}
 	}
 
-	pr_info("krb not found: 0x%lx\n", ssa);
-	return NULL;
-}
-
-static unsigned int *mb_km_addr(void)
-{
-	const u8 *name = mb_kn;
-	unsigned int loop = *mb_kns;
-	int len;
-
-	while (loop--) {
-		len = *name;
-
-		if ((len & 0x80) != 0)
-			len = ((len & 0x7F) | (name[1] << 7)) + 1;
-
-		name = name + len + 1;
-	}
-
-	return (unsigned int *)round_up((unsigned long)name, 8);
-}
-
-static u16 *mb_kti_addr(void)
-{
-	const u8 *pch = mb_ktt;
-	int loop = TT_SIZE;
-
-	while (loop--) {
-		for (; *pch; pch++)
-			;
-		pch++;
-	}
-
-	return (u16 *)round_up((unsigned long)pch, 8);
+	return false;
 }
 
 int mb_ka_init(void)
 {
-	unsigned int kns;
+	unsigned long kimage = KV;
+	unsigned long limit;
+	void *ssa;
 
-	mb_krb = mb_krb_addr();
-	if (!mb_krb)
+	if (!kimage)
 		return -EINVAL;
 
-	mb_kns = (unsigned int *)(mb_krb + 1);
-	mb_kn = (u8 *)(mb_krb + 2);
-	kns = *mb_kns;
-	mb_ko = (int *)(mb_krb - (round_up(kns, 2) / 2));
-	mb_km = mb_km_addr();
-	mb_ktt = (u8 *)round_up((unsigned long)(mb_km +
-				    (round_up(kns, 256) / 256)), 8);
-	mb_kti = mb_kti_addr();
+	limit = kimage + S_MAX;
+	ssa = (void *)kimage;
 
-	return 0;
+	while ((unsigned long)ssa < limit) {
+		void *abt = mb_abt_addr(ssa, limit);
+		const u8 *pch;
+		u16 *kti;
+		u8 *ktt;
+		int *ko;
+		unsigned long *pos, *end_pos;
+		int loop;
+
+		if (!abt)
+			return -EINVAL;
+
+		ssa = (u8 *)abt + 1;
+		pch = abt;
+		loop = TT_SIZE - 'a';
+		while (loop-- && (unsigned long)pch < limit) {
+			while ((unsigned long)pch < limit && *pch)
+				pch++;
+			pch++;
+		}
+		if (loop >= 0)
+			continue;
+
+		kti = (u16 *)round_up((unsigned long)pch, 8);
+		if ((unsigned long)(kti + TT_SIZE) >= limit)
+			continue;
+		if (kti[0] != 0 || kti['a'] + 2 != kti['b'] ||
+		    kti['y'] + 2 != kti['z'])
+			continue;
+		if ((unsigned long)abt < kimage + kti['a'])
+			continue;
+
+		ktt = (u8 *)abt - kti['a'];
+		if (!IS_ALIGNED((unsigned long)ktt, 8))
+			continue;
+
+		ko = (int *)(kti + TT_SIZE);
+		end_pos = (unsigned long *)min(limit - sizeof(unsigned long),
+					       (unsigned long)ko + SZ_2M);
+		for (pos = (unsigned long *)ko; pos < end_pos; pos++) {
+			unsigned int max_kns, cand;
+			int delta;
+
+			if (*pos != kimage)
+				continue;
+
+			max_kns = ((unsigned long)pos - (unsigned long)ko) /
+				  sizeof(int);
+			for (delta = 0; delta <= 1; delta++) {
+				cand = max_kns - delta;
+				if (mb_find_names_table(kimage, cand, ktt,
+							&mb_kns, &mb_kn, &mb_km)) {
+					mb_ktt = ktt;
+					mb_kti = kti;
+					mb_ko = ko;
+					mb_krb = pos;
+					return 0;
+				}
+			}
+		}
+	}
+
+	return -EINVAL;
 }
 
 static unsigned int mb_checking_names(unsigned int off,

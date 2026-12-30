@@ -15,6 +15,7 @@ static u16 *tools_kti;
 
 void __init *tools_abt_addr(void *ssa)
 {
+	unsigned long limit = KV + S_MAX;
 	void *pos;
 	u8 abt[SM_SIZE];
 	int i;
@@ -27,120 +28,169 @@ void __init *tools_abt_addr(void *ssa)
 			abt[i] = 0x61 + i / 2;
 	}
 
-	if ((unsigned long)ssa >= KV + S_MAX) {
+	if ((unsigned long)ssa >= limit) {
 		pr_info("out of range: 0x%lx\n", (unsigned long)ssa);
 		return NULL;
 	}
 
 	pos = ssa;
-	s_left = KV + S_MAX - (unsigned long)ssa;
-	while ((u64)pos < (u64)(KV + S_MAX)) {
+	s_left = limit - (unsigned long)ssa;
+	while ((unsigned long)pos < limit) {
 		pos = memchr(pos, 'a', s_left);
 
 		if (!pos) {
-			pr_info("fail at: 0x%lx @ 0x%lx\n", (unsigned long)ssa, s_left);
+			pr_info("fail at: 0x%lx @ 0x%lx\n",
+				(unsigned long)ssa, s_left);
 			return NULL;
 		}
+		s_left = limit - (unsigned long)pos;
+		if (s_left < sizeof(abt))
+			return NULL;
 
 		if (!memcmp(pos, (const void *)abt, sizeof(abt)))
 			return pos;
 
 		pos = (char *)pos + 1;
-		s_left = KV + S_MAX - (unsigned long)pos;
+		s_left--;
 	}
 
 	pr_info("fail at end: 0x%lx @ 0x%lx\n", (unsigned long)ssa, s_left);
 	return NULL;
 }
 
-unsigned long __init *tools_krb_addr(void)
+static bool __init tools_find_names_table(unsigned long kimage,
+					  unsigned int cand, u8 *ktt,
+					  unsigned int **out_kns, u8 **out_kn,
+					  unsigned int **out_km)
 {
-	void *abt_addr = (void *)KV;
-	void *ssa = (void *)KV;
-	unsigned long *pos;
+	unsigned int markers_cnt = (cand + 255) / 256;
+	unsigned long km_bytes = round_up(markers_cnt * sizeof(unsigned int), 8);
+	unsigned int *km;
+	unsigned int last_off, rem;
+	unsigned long scan_start, scan_min, cur;
 
-	while ((u64)ssa < KV + S_MAX) {
-		abt_addr = tools_abt_addr(ssa);
-		if (!abt_addr) {
-			pr_info("krb not found: 0x%lx\n", (unsigned long)ssa);
-			return NULL;
+	if (!cand || (unsigned long)ktt < kimage + km_bytes)
+		return false;
+
+	km = (unsigned int *)(ktt - km_bytes);
+	if (km[0] != 0 || (markers_cnt > 1 && km[1] == 0))
+		return false;
+
+	last_off = km[markers_cnt - 1];
+	rem = cand - (markers_cnt - 1) * 256;
+	if ((unsigned long)km < kimage + last_off + 8)
+		return false;
+
+	scan_start = round_down((unsigned long)km - last_off, 8);
+	scan_min = kimage + 8;
+	if (scan_start > scan_min + SZ_128K)
+		scan_min = scan_start - SZ_128K;
+
+	for (cur = scan_start; cur >= scan_min; cur -= 8) {
+		const u8 *p;
+		unsigned int j;
+
+		if (*(unsigned int *)(cur - 8) != cand)
+			continue;
+
+		p = (const u8 *)cur + last_off;
+		for (j = 0; j < rem && p < (const u8 *)km; j++) {
+			unsigned int len = *p++;
+
+			if (len & 0x80) {
+				if (p >= (const u8 *)km)
+					break;
+				len = (len & 0x7F) | (*p++ << 7);
+			}
+			p += len;
 		}
-
-		abt_addr = (void *)round_up((unsigned long)abt_addr, 8);
-		for (pos = (unsigned long *)abt_addr;
-			(u64)pos > (u64)ssa ; pos--) {
-			/*
-			 * When kallsyms_relative_base scan at _stext, we
-			 * need to break. Because we already hit the start
-			 * of kernel image.
-			 */
-			if ((u64)pos == (u64)KV)
-				break;
-			/*
-			 * kallsyms_relative_base store the _text value.
-			 * _text is equal to kimage_vaddr. If we find the
-			 * value, this position is krb addr.
-			 */
-			if (*pos == mtk_kimage_vaddr())
-				return pos;
+		if (j == rem && round_up((unsigned long)p, 8) == (unsigned long)km) {
+			*out_kns = (unsigned int *)(cur - 8);
+			*out_kn = (u8 *)cur;
+			*out_km = km;
+			return true;
 		}
-		ssa = abt_addr + 1;
 	}
 
-	pr_info("krb not found: 0x%lx\n", (unsigned long)ssa);
-	return NULL;
-}
-
-unsigned int __init *tools_km_addr(void)
-{
-	const u8 *name = tools_kn;
-	unsigned int loop = *tools_kns;
-	int len;
-
-	while (loop--) {
-		len = *name;
-
-		if ((len & 0x80) != 0)
-			len = ((len & 0x7F) | (name[1] << 7)) + 1;
-
-		name = name + len + 1;
-	}
-
-	return (unsigned int *)round_up((unsigned long)name, 8);
-}
-
-u16 __init *tools_kti_addr(void)
-{
-	const u8 *pch = tools_ktt;
-	int loop = TT_SIZE;
-
-	while (loop--) {
-		for (; *pch; pch++)
-			;
-		pch++;
-	}
-
-	return (u16 *)round_up((unsigned long)pch, 8);
+	return false;
 }
 
 int __init tools_ka_init(void)
 {
-	unsigned int kns;
+	unsigned long kimage = mtk_kimage_vaddr();
+	unsigned long limit;
+	void *ssa;
 
-	tools_krb = tools_krb_addr();
-	if (!tools_krb)
+	if (!kimage)
 		return -EINVAL;
 
-	tools_kns = (unsigned int *)(tools_krb + 1);
-	tools_kn = (u8 *)(tools_krb + 2);
-	kns = *tools_kns;
-	tools_ko = (int *)(tools_krb - (round_up(kns, 2) / 2));
-	tools_km = tools_km_addr();
-	tools_ktt = (u8 *)round_up((unsigned long)(tools_km +
-				    (round_up(kns, 256) / 256)), 8);
-	tools_kti = tools_kti_addr();
+	limit = KV + S_MAX;
+	ssa = (void *)KV;
 
-	return 0;
+	while ((unsigned long)ssa < limit) {
+		void *abt = tools_abt_addr(ssa);
+		const u8 *pch;
+		u16 *kti;
+		u8 *ktt;
+		int *ko;
+		unsigned long *pos, *end_pos;
+		int loop;
+
+		if (!abt)
+			return -EINVAL;
+
+		ssa = (u8 *)abt + 1;
+		pch = abt;
+		loop = TT_SIZE - 'a';
+		while (loop-- && (unsigned long)pch < limit) {
+			while ((unsigned long)pch < limit && *pch)
+				pch++;
+			pch++;
+		}
+		if (loop >= 0)
+			continue;
+
+		kti = (u16 *)round_up((unsigned long)pch, 8);
+		if ((unsigned long)(kti + TT_SIZE) >= limit)
+			continue;
+		if (kti[0] != 0 || kti['a'] + 2 != kti['b'] ||
+		    kti['y'] + 2 != kti['z'])
+			continue;
+		if ((unsigned long)abt < kimage + kti['a'])
+			continue;
+
+		ktt = (u8 *)abt - kti['a'];
+		if (!IS_ALIGNED((unsigned long)ktt, 8))
+			continue;
+
+		ko = (int *)(kti + TT_SIZE);
+		end_pos = (unsigned long *)min(limit - sizeof(unsigned long),
+					       (unsigned long)ko + SZ_2M);
+		for (pos = (unsigned long *)ko; pos < end_pos; pos++) {
+			unsigned int max_kns, cand;
+			int delta;
+
+			if (*pos != kimage)
+				continue;
+
+			max_kns = ((unsigned long)pos - (unsigned long)ko) /
+				  sizeof(int);
+			for (delta = 0; delta <= 1; delta++) {
+				cand = max_kns - delta;
+				if (tools_find_names_table(kimage, cand, ktt,
+							   &tools_kns, &tools_kn,
+							   &tools_km)) {
+					tools_ktt = ktt;
+					tools_kti = kti;
+					tools_ko = ko;
+					tools_krb = pos;
+					return 0;
+				}
+			}
+		}
+	}
+
+	return -EINVAL;
 }
 
 unsigned int __init tools_checking_names(unsigned int off,
