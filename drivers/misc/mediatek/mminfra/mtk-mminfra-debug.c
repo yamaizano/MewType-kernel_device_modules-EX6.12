@@ -550,6 +550,8 @@ static int mminfra_voter_mon(void *data)
 	voter_addr = ioremap(dbg->mm_voter_base, 0x4);
 	if (!voter_addr) {
 		pr_notice("%s: ioremap voter base failed\n", __func__);
+		if (!has_infra_hfrp)
+			pm_runtime_put(dbg->comm_dev[0]);
 		return -ENOMEM;
 	}
 	while (!kthread_should_stop()) {
