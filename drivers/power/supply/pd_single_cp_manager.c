@@ -2038,6 +2038,34 @@ static const struct of_device_id pdm_of_match[] = {
 #endif
 MODULE_DEVICE_TABLE(of, pdm_of_match);
 
+static void pdm_put_resources(struct usbpd_pm *pdpm)
+{
+	if (pdpm->batt_psy) {
+		power_supply_put(pdpm->batt_psy);
+		pdpm->batt_psy = NULL;
+	}
+	if (pdpm->bms_psy) {
+		power_supply_put(pdpm->bms_psy);
+		pdpm->bms_psy = NULL;
+	}
+	if (pdpm->usb_psy) {
+		power_supply_put(pdpm->usb_psy);
+		pdpm->usb_psy = NULL;
+	}
+	if (pdpm->load_switch_dev) {
+		put_device(&pdpm->load_switch_dev->dev);
+		pdpm->load_switch_dev = NULL;
+	}
+	if (pdpm->charger_dev) {
+		put_device(&pdpm->charger_dev->dev);
+		pdpm->charger_dev = NULL;
+	}
+	if (pdpm->master_dev) {
+		put_device(&pdpm->master_dev->dev);
+		pdpm->master_dev = NULL;
+	}
+}
+
 static int pdm_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -2071,16 +2099,19 @@ static int pdm_probe(struct platform_device *pdev)
 
 	if (!pdm_check_cp_dev(pdpm)) {
 		dev_dbg(dev, "charger devices not ready, defer probe\n");
+		pdm_put_resources(pdpm);
 		return -EPROBE_DEFER;
 	}
 
 	if (!pdm_check_psy(pdpm)) {
 		dev_dbg(dev, "power supplies not ready, defer probe\n");
+		pdm_put_resources(pdpm);
 		return -EPROBE_DEFER;
 	}
 
 	if (!pdm_check_votable(pdpm)) {
 		dev_dbg(dev, "votables not ready, defer probe\n");
+		pdm_put_resources(pdpm);
 		return -EPROBE_DEFER;
 	}
 
@@ -2109,6 +2140,8 @@ static int pdm_probe(struct platform_device *pdev)
 	ret = sysfs_create_group(&pdpm->dev->kobj, &pdm_attr_group);
 	if (ret) {
 		pdm_err("failed to register sysfs\n");
+		power_supply_unreg_notifier(&pdpm->nb);
+		pdm_put_resources(pdpm);
 		return ret;
 	}
 
@@ -2126,6 +2159,7 @@ static void pdm_remove(struct platform_device *pdev)
 	cancel_delayed_work_sync(&pdpm->main_sm_work);
 	cancel_delayed_work_sync(&pdpm->vbat_monitor_work);
 	cancel_work_sync(&pdpm->psy_change_work);
+	pdm_put_resources(pdpm);
 
 	return;
 }
