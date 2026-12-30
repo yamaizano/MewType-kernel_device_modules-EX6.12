@@ -1191,67 +1191,75 @@ struct cmdq_pkt_buffer *cmdq_pkt_alloc_buf(struct cmdq_pkt *pkt)
 }
 EXPORT_SYMBOL(cmdq_pkt_alloc_buf);
 
-void cmdq_pkt_free_buf(struct cmdq_pkt *pkt)
+static void cmdq_pkt_free_one_buf(struct cmdq_pkt *pkt,
+				  struct cmdq_pkt_buffer *buf)
 {
 	struct cmdq_client *cl = (struct cmdq_client *)pkt->cl;
-	struct cmdq_pkt_buffer *buf, *tmp;
 #ifdef CMDQ_DCACHE_INVAL
 	void *va;
 #endif
 
-	list_for_each_entry_safe(buf, tmp, &pkt->buf, list_entry) {
-		list_del(&buf->list_entry);
-		pkt->buf_cnt -= 1;
-		if (!pkt->dev || !buf->va_base || !CMDQ_BUF_ADDR(buf))
-			cmdq_err("pkt:0x%p pa:%pa iova:%pa",
-			pkt, &buf->pa_base, &buf->iova_base);
+	list_del(&buf->list_entry);
+	pkt->buf_cnt -= 1;
+	if (!pkt->dev || !buf->va_base || !CMDQ_BUF_ADDR(buf))
+		cmdq_err("pkt:0x%p pa:%pa iova:%pa",
+			 pkt, &buf->pa_base, &buf->iova_base);
 #ifdef CMDQ_DCACHE_INVAL
-		va = phys_to_virt((unsigned long)buf->pa_base);
-		set_memory_valid((unsigned long)va, 1, true);
+	va = phys_to_virt((unsigned long)buf->pa_base);
+	set_memory_valid((unsigned long)va, 1, true);
 #endif
-		if (buf->iova_base) {
-			struct iommu_domain *domain = iommu_get_domain_for_dev(
-						pkt->share_dev);
+	if (buf->iova_base) {
+		struct iommu_domain *domain;
 
-			if (domain) {
-				dma_addr_t pa_base =
-					iommu_iova_to_phys(domain, buf->iova_base);
+		domain = iommu_get_domain_for_dev(pkt->share_dev);
+		if (domain) {
+			dma_addr_t pa_base =
+				iommu_iova_to_phys(domain, buf->iova_base);
 
-				if (!pa_base)
-					cmdq_err("unmap iova: pool:%d pa:%pa->%pa iova:%pa",
-						buf->use_pool,
-						&buf->pa_base, &pa_base, &buf->iova_base);
-			} else
-				cmdq_err("cannot get dev:%p domain", pkt->dev);
+			if (!pa_base)
+				cmdq_err("unmap iova: pool:%d pa:%pa->%pa iova:%pa",
+					 buf->use_pool,
+					 &buf->pa_base, &pa_base,
+					 &buf->iova_base);
+		} else {
+			cmdq_err("cannot get dev:%p domain", pkt->dev);
 		}
-
-		buf->alloc_time = 0;
-		if (!buf->va_base) {
-			kfree(buf);
-			return;
-		}
-
-		if (buf->use_pool) {
-			if (pkt->cur_pool.pool)
-				cmdq_mbox_pool_free_impl(pkt->cur_pool.pool,
-					buf->va_base,
-					CMDQ_BUF_ADDR(buf),
-					pkt->cur_pool.cnt);
-			else {
-				cmdq_err("free pool:%s dev:%#lx pa:%pa iova:%pa cl:%p",
-					buf->use_pool ? "true" : "false",
-					(unsigned long)pkt->dev,
-					&buf->pa_base, &buf->iova_base, cl);
-				cmdq_mbox_pool_free(cl, buf->va_base,
-					CMDQ_BUF_ADDR(buf));
-			}
-		} else if (pkt->dev)
-			cmdq_mbox_buf_free_dev(
-				pkt->share_dev, buf->va_base,
-				CMDQ_BUF_ADDR(buf));
-		kfree(buf);
-		cmdq_set_buffer_size(cl, false);
 	}
+
+	buf->alloc_time = 0;
+	if (!buf->va_base) {
+		kfree(buf);
+		return;
+	}
+
+	if (buf->use_pool) {
+		if (pkt->cur_pool.pool) {
+			cmdq_mbox_pool_free_impl(pkt->cur_pool.pool,
+						 buf->va_base,
+						 CMDQ_BUF_ADDR(buf),
+						 pkt->cur_pool.cnt);
+		} else {
+			cmdq_err("free pool:%s dev:%#lx pa:%pa iova:%pa cl:%p",
+				 buf->use_pool ? "true" : "false",
+				 (unsigned long)pkt->dev,
+				 &buf->pa_base, &buf->iova_base, cl);
+			cmdq_mbox_pool_free(cl, buf->va_base,
+					    CMDQ_BUF_ADDR(buf));
+		}
+	} else if (pkt->dev) {
+		cmdq_mbox_buf_free_dev(pkt->share_dev, buf->va_base,
+				       CMDQ_BUF_ADDR(buf));
+	}
+	kfree(buf);
+	cmdq_set_buffer_size(cl, false);
+}
+
+void cmdq_pkt_free_buf(struct cmdq_pkt *pkt)
+{
+	struct cmdq_pkt_buffer *buf, *tmp;
+
+	list_for_each_entry_safe(buf, tmp, &pkt->buf, list_entry)
+		cmdq_pkt_free_one_buf(pkt, buf);
 }
 
 s32 cmdq_pkt_add_cmd_buffer(struct cmdq_pkt *pkt)
@@ -1294,6 +1302,10 @@ s32 cmdq_pkt_add_cmd_buffer(struct cmdq_pkt *pkt)
 	if (*prev_va != (((u64)(CMDQ_CODE_JUMP << 24 | 1) << 32) |
 		(CMDQ_REG_SHIFT_ADDR(CMDQ_BUF_ADDR(buf)) & 0xFFFFFFFF))) {
 		cmdq_err("insert jump fail, prev inst:%#llx", *prev_va);
+		*prev_va = *((u64 *)buf->va_base);
+		pkt->avail_buf_size -= CMDQ_CMD_BUFFER_SIZE;
+		pkt->buf_size -= CMDQ_CMD_BUFFER_SIZE;
+		cmdq_pkt_free_one_buf(pkt, buf);
 		return -EIO;
 	}
 
