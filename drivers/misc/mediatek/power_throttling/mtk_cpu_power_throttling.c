@@ -402,7 +402,7 @@ static int cpu_pt_cpufreq_ready(void)
 {
 	unsigned int cpu;
 
-	for_each_possible_cpu(cpu) {
+	for_each_online_cpu(cpu) {
 		struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
 
 		if (!policy)
