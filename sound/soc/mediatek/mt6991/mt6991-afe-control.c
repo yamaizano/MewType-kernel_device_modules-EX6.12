@@ -312,7 +312,8 @@ void mt6991_aud_update_power_scenario(void)
 	codec_component = afe_priv->codec_component;
 
 	if (!codec_component) {
-		dev_info(local_afe->dev, "%s(), codec_component is NULL ptr\n", __func__);
+		dev_dbg(local_afe->dev, "%s(), codec_component is NULL ptr\n",
+			__func__);
 		goto exit;
 	}
 
