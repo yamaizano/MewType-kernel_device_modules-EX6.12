@@ -726,6 +726,9 @@ static int optee_ffa_shm_unregister(struct tee_context *ctx,
 		if (call_rc) {
 			pr_err("%s: Unregister SHM id 0x%llx rc %d\n",
 			       __func__, global_handle, call_rc);
+		} else if (msg_arg->ret == TEEC_ERROR_BAD_PARAMETERS) {
+			pr_debug("%s: secure unregister SHM id 0x%llx ret %#x\n",
+				 __func__, global_handle, msg_arg->ret);
 		} else if (msg_arg->ret != TEEC_SUCCESS) {
 			pr_warn_ratelimited("%s: secure unregister SHM id 0x%llx ret %#x\n",
 					    __func__, global_handle,
