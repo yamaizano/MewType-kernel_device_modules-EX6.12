@@ -70,9 +70,7 @@ static void bus_tracer_remove(struct platform_device *pdev)
 	pr_debug("%s:%d: enter\n", __func__, __LINE__);
 
 	if (plt && plt->ops && plt->ops->remove)
-		return;
-
-	return;
+		plt->ops->remove(plt, pdev);
 }
 
 static int bus_tracer_suspend(struct platform_device *pdev, pm_message_t state)
