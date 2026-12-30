@@ -44,7 +44,6 @@ static const struct proc_ops pmic_tia_fops = {
 	.proc_open	= pmic_tia_open,
 	.proc_read	= pmic_tia_read,
 	.proc_release	= pmic_tia_release,
-	.proc_lseek	= noop_llseek,
 };
 
 static int mtk_pmic_tia_probe(struct platform_device *pdev)

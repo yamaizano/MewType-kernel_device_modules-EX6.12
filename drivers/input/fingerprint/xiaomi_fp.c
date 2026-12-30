@@ -693,7 +693,6 @@ static const struct file_operations fp_fops = {
 	.poll = fp_poll,
 	.unlocked_ioctl = fp_ioctl,
 	.compat_ioctl = fp_compat_ioctl,
-	.llseek = noop_llseek,
 };
 
 static ssize_t intr2_show(struct device *dev, struct device_attribute *attr,
