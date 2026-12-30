@@ -320,6 +320,7 @@ static long gpu_pdma_unlocked_ioctl(struct file *file, unsigned int cmd,
 			if (init_ccmd_hw()) {
 				pr_err("Config ring buffer PA fail. pid/tid: %d/%d (%d)\n",
 					current->tgid, current->pid, hw_lock.in.kctx_id);
+				mutex_unlock(&gHwLockMutex);
 				return -EFAULT;
 			}
 
