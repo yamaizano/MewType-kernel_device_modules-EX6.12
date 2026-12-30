@@ -5440,9 +5440,9 @@ static int clk_mt6991_pll_registration(enum subsys_id id,
 		return -EINVAL;
 
 	base = devm_ioremap(&pdev->dev, res->start, resource_size(res));
-	if (IS_ERR(base)) {
+	if (!base) {
 		pr_err("%s(): ioremap failed\n", __func__);
-		return PTR_ERR(base);
+		return -ENOMEM;
 	}
 
 	clk_data = mtk_alloc_clk_data(num_plls);
@@ -5718,9 +5718,9 @@ static int clk_mt6991_vlp_ck_probe(struct platform_device *pdev)
 		return -EINVAL;
 
 	base = devm_ioremap(&pdev->dev, res->start, resource_size(res));
-	if (IS_ERR(base)) {
+	if (!base) {
 		pr_err("%s(): ioremap failed\n", __func__);
-		return PTR_ERR(base);
+		return -ENOMEM;
 	}
 
 	clk_data = mtk_alloc_clk_data(CLK_VLP_CK_NR_CLK);
