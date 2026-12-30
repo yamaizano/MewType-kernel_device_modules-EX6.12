@@ -326,7 +326,8 @@ static long ged_dispatch(struct file *pFile,
 			break;
 		case GED_BRIDGE_COMMAND_GE_ALLOC:
 			VALIDATE_ARG(GE_ALLOC, GE_ALLOC);
-			ret = ged_bridge_ge_alloc(pvIn, pvOut);
+			ret = ged_bridge_ge_alloc(pvIn, pvOut,
+						  psBridgePackageKM->i32InBufferSize);
 			break;
 		case GED_BRIDGE_COMMAND_GE_GET:
 			VALIDATE_ARG(GE_GET, GE_GET);

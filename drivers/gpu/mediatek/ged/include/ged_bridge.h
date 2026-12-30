@@ -83,7 +83,8 @@ int ged_bridge_hint_frame_info(
 
 int ged_bridge_ge_alloc(
 	struct GED_BRIDGE_IN_GE_ALLOC *psALLOC_IN,
-	struct GED_BRIDGE_OUT_GE_ALLOC *psALLOC_OUT);
+	struct GED_BRIDGE_OUT_GE_ALLOC *psALLOC_OUT,
+	int input_buffer_size);
 
 int ged_bridge_ge_get(
 	struct GED_BRIDGE_IN_GE_GET *psGET_IN,

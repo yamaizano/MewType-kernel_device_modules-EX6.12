@@ -353,8 +353,18 @@ int ged_dmabuf_set_name(int32_t share_fd, char *name)
 
 int ged_bridge_ge_alloc(
 	struct GED_BRIDGE_IN_GE_ALLOC *psALLOC_IN,
-	struct GED_BRIDGE_OUT_GE_ALLOC *psALLOC_OUT)
+	struct GED_BRIDGE_OUT_GE_ALLOC *psALLOC_OUT,
+	int input_buffer_size)
 {
+	size_t min_size = sizeof(struct GED_BRIDGE_IN_GE_ALLOC) +
+			  GE_ALLOC_STRUCT_NUM * sizeof(uint32_t);
+
+	if (input_buffer_size < 0 || (size_t)input_buffer_size < min_size) {
+		GED_PDEBUG("[%s] input_buffer_size (%d byte) < required (%zu byte)",
+			   __func__, input_buffer_size, min_size);
+		return -EFAULT;
+	}
+
 	psALLOC_OUT->ge_fd =
 		ged_ge_alloc(psALLOC_IN->region_num, psALLOC_IN->region_sizes);
 	psALLOC_OUT->eError = !!(psALLOC_OUT->ge_fd) ? GED_OK : GED_ERROR_OOM;
