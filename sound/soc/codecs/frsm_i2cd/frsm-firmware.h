@@ -49,6 +49,7 @@ static int frsm_get_fwm_string(struct frsm_dev *frsm_dev,
 	table = frsm_get_fwm_table(frsm_dev, INDEX_STRING);
 	if (table == NULL) {
 		dev_err(frsm_dev->dev, "Failed to get string table!\n");
+		frsm_dev->fwm_data = NULL;
 		return -EINVAL;
 	}
 
@@ -267,6 +268,7 @@ static int frsm_firmware_parser(struct frsm_dev *frsm_dev,
 	table = frsm_get_fwm_table(frsm_dev, INDEX_STRING);
 	if (table == NULL) {
 		dev_err(frsm_dev->dev, "Failed to get string table!\n");
+		frsm_dev->fwm_data = NULL;
 		return -EINVAL;
 	}
 
@@ -302,6 +304,8 @@ static void frsm_firmware_inited(const struct firmware *cont, void *context)
 	ret = frsm_firmware_parser(frsm_dev, hdr);
 	if (ret) {
 		dev_err(frsm_dev->dev, "Failed to parse firmware: %d\n", ret);
+		if (frsm_dev->fwm_data == hdr)
+			frsm_dev->fwm_data = NULL;
 		devm_kfree(frsm_dev->dev, hdr);
 		return;
 	}
@@ -313,6 +317,7 @@ static void frsm_firmware_inited(const struct firmware *cont, void *context)
 	ret = frsm_send_event(frsm_dev, EVENT_DEV_INIT);
 	if (ret) {
 		dev_err(frsm_dev->dev, "Failed to init device: %d\n", ret);
+		frsm_dev->fwm_data = NULL;
 		devm_kfree(frsm_dev->dev, hdr);
 		return;
 	}
