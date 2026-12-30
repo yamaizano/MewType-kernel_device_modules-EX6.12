@@ -582,10 +582,7 @@ static void tcpc_event_init_work(struct work_struct *work)
 	retval = power_supply_reg_notifier(&tcpc->bat_nb);
 	if (retval < 0)
 		pr_err("%s register power supply notifier fail\n", __func__);
-	tcpc->bat_psy = power_supply_get_by_name("battery");
-	if (!tcpc->bat_psy)
-		TCPC_DBG("%s battery psy not ready, defer until registration\n",
-			 __func__);
+	schedule_delayed_work(&tcpc->bat_update_work, 0);
 #endif /* CONFIG_USB_PD_REV30 */
 
 #endif /* CONFIG_USB_POWER_DELIVERY */
