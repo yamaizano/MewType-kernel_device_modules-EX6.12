@@ -506,12 +506,14 @@ static int set_genpd_notify(void)
 				r = snprintf(pd_dev_name, DEVN_LEN, "power-domain-chk-%d", i);
 			if (r < 0) {
 				pr_info("%s snprintf error(%d)\n", __func__, r);
+				of_node_put(node);
 				return r;
 			}
 			pd_pdev[i] = platform_device_alloc(pd_dev_name, 0);
 
 			if (!pd_pdev[i]) {
 				pr_notice("create pd-%d device fail\n", i);
+				of_node_put(node);
 				return -ENOMEM;
 			}
 
@@ -554,6 +556,7 @@ static int set_genpd_notify(void)
 			pr_notice("%d\n", node_cnt);
 		}
 	} while (node && i < MAX_PD_NUM);
+	of_node_put(node);
 
 	if (!node_cnt) {
 		pr_notice("no power domain defined at dts node\n");
